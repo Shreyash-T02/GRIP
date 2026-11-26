@@ -1,0 +1,151 @@
+{
+ "all_eligible": {
+  "gripper": {
+   "n": 171,
+   "covered": 151,
+   "coverage": 0.883,
+   "accuracy": 0.9669,
+   "kappa": 0.8528,
+   "confusion_true_rows_pred_cols": [
+    [
+     129,
+     3
+    ],
+    [
+     2,
+     17
+    ]
+   ]
+  },
+  "vision": {
+   "n": 171,
+   "covered": 167,
+   "coverage": 0.9766,
+   "accuracy": 0.982,
+   "kappa": 0.9129,
+   "confusion_true_rows_pred_cols": [
+    [
+     146,
+     2
+    ],
+    [
+     1,
+     18
+    ]
+   ]
+  },
+  "timing": {
+   "n": 171,
+   "covered": 122,
+   "coverage": 0.7135,
+   "accuracy": 0.7049,
+   "kappa": 0.3579,
+   "confusion_true_rows_pred_cols": [
+    [
+     68,
+     36
+    ],
+    [
+     0,
+     18
+    ]
+   ]
+  },
+  "label_auto": {
+   "n": 171,
+   "covered": 168,
+   "coverage": 0.9825,
+   "accuracy": 0.9821,
+   "kappa": 0.9089,
+   "confusion_true_rows_pred_cols": [
+    [
+     148,
+     2
+    ],
+    [
+     1,
+     17
+    ]
+   ]
+  },
+  "gold_counts": {
+   "exclude": 112,
+   "fail": 40,
+   "success": 19
+  }
+ },
+ "real_attempts": {
+  "gripper": {
+   "n": 59,
+   "covered": 56,
+   "coverage": 0.9492,
+   "accuracy": 0.9286,
+   "kappa": 0.8407,
+   "confusion_true_rows_pred_cols": [
+    [
+     35,
+     2
+    ],
+    [
+     2,
+     17
+    ]
+   ]
+  },
+  "vision": {
+   "n": 59,
+   "covered": 55,
+   "coverage": 0.9322,
+   "accuracy": 0.9455,
+   "kappa": 0.8809,
+   "confusion_true_rows_pred_cols": [
+    [
+     34,
+     2
+    ],
+    [
+     1,
+     18
+    ]
+   ]
+  },
+  "timing": {
+   "n": 59,
+   "covered": 49,
+   "coverage": 0.8305,
+   "accuracy": 0.8776,
+   "kappa": 0.7538,
+   "confusion_true_rows_pred_cols": [
+    [
+     25,
+     6
+    ],
+    [
+     0,
+     18
+    ]
+   ]
+  },
+  "label_auto": {
+   "n": 59,
+   "covered": 57,
+   "coverage": 0.9661,
+   "accuracy": 0.9474,
+   "kappa": 0.88,
+   "confusion_true_rows_pred_cols": [
+    [
+     37,
+     2
+    ],
+    [
+     1,
+     17
+    ]
+   ]
+  },
+  "gold_counts": {
+   "fail": 40,
+   "success": 19
+  }
+ }
+}

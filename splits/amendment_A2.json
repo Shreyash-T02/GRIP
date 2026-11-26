@@ -1,0 +1,36 @@
+{
+  "id": "A2",
+  "written": "2026-11-03 19:22:48 PST",
+  "status": "approved by owner",
+  "section": "FINAL-2 \u00a75",
+  "amends_protocol_sha256": "357c52257f3744b40bc493e8b26c8bfedceacb93af647a97c3d982521f5b67a6",
+  "finding": "not_attempt was used 0 times in clips 1-252 and 36 times in clips 253-353 (labeling order; change at 18:57:04, after a break). Clips are in random episode order, so this reflects a change in how the rule was applied.",
+  "rule": "not_attempt = the gripper closes at rest, after the drop, or clearly away from the cube. Aimed at the cube but missed or pushed it = real attempt, stays fail.",
+  "wording_note": "The signed agreement says 'closed at rest or after the drop'; 'not aimed at the cube' appeared only on the label tool's screen. The report must state this rule.",
+  "action": "Owner reviews the 215 fail labels saved before the first not_attempt label, answering only not_attempt vs real attempt. Done before any model was trained on real labels.",
+  "method": {
+    "order_seed": 4671,
+    "mode": "label_tool.py serve --mode review",
+    "answer_any_time": true,
+    "post_load_lock_ms": 400,
+    "logged_per_answer": [
+      "view_ms",
+      "video_t"
+    ]
+  },
+  "deviations": [
+    "Labeling goes past the 90-minute budget; review time is reported separately.",
+    "The earlier label is not displayed, but every clip in the queue was a fail, so the review is not fully blind to the prior label.",
+    "At owner's request the review does not require watching the clip to the end; viewing time is logged per answer. Recheck keeps the watch-to-end requirement.",
+    "Successes from clips 1-252 are not reviewed: a lifted, held cube is an attempt by definition."
+  ],
+  "audit": "label_log.jsonl is append-only; labels_initial.csv stays raw; labels_final.csv rows changed here have source=review_A2 unless later adjudicated.",
+  "tool_sha256_at_amendment": "e6e0f2846b901884d769500e911b0aaba4af1a12aab3a0be88a129d7012066f7",
+  "tool_sha256_at_freeze": "6f5c2c51983549478c144661d474aed719b9cc81bfc8c5151072838dec872219",
+  "modelling_choices_confirmed": [
+    "PCA components standardized",
+    "MLP weight decay = sklearn alpha",
+    "no MLP class weight",
+    "inner selection = mean inner-fold balanced accuracy, ties -> first in grid"
+  ]
+}

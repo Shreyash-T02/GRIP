@@ -1,0 +1,14 @@
+run,subset,auroc,lo,hi,n,pos
+constant_h0.5,all_eligible,0.4704,0.3623,0.5847,1400,184
+constant_h0.5,predicted_attempts,0.4449,0.3619,0.5365,421,182
+logreg_mid_h0.5,all_eligible,0.7064,0.5888,0.8049,1400,184
+logreg_mid_h0.5,predicted_attempts,0.5979,0.5017,0.7073,421,182
+mlp_mid_h0.5,all_eligible,0.6663,0.5626,0.7583,1400,184
+mlp_mid_h0.5,predicted_attempts,0.5529,0.4529,0.6692,421,182
+logreg_mv_h0.5,all_eligible,0.9159,0.8809,0.9483,1400,184
+logreg_mv_h0.5,predicted_attempts,0.8191,0.7542,0.8836,421,182
+tmv_h0.5,all_eligible,0.9404,0.9133,0.965,1400,184
+tmv_h0.5,predicted_attempts,0.822,0.7727,0.8773,421,182
+tmv_h0.5_train_attempts,predicted_attempts,0.814,0.7635,0.8699,421,182
+tmv_h0.5,gold_real_attempts,0.8449,0.7693,0.9165,144,46
+tmv_h0.5_train_attempts,gold_real_attempts,0.8294,0.7363,0.9171,144,46

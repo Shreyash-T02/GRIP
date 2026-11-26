@@ -1,0 +1,11 @@
+anon,attempt_id,set,episode_index,attempt_k,group,label_rank,label,reason,t0_ok,note,time
+c0000,actS_e042_a0,actS,42,0,S05,0,success,,True,,2026-11-02 23:37:30
+c0002,smolS_e118_a0,smolS,118,0,S12,1,success,,True,,2026-11-02 23:37:53
+c0004,actU_e035_a0,actU,35,0,U04,2,exclude,truncated,True,,2026-11-02 23:45:27
+c0005,actU_e035_a1,actU,35,1,U04,2,success,,True,,2026-11-02 23:45:46
+c0007,act100U_e036_a0,act100U,36,0,U04,3,fail,,True,,2026-11-02 23:46:08
+c0008,act100U_e036_a1,act100U,36,1,U04,3,fail,,True,,2026-11-02 23:46:32
+c0010,actS_e083_a0,actS,83,0,S09,4,fail,,False,,2026-11-02 23:47:05
+c0011,actS_e083_a1,actS,83,1,S09,4,fail,,True,,2026-11-02 23:47:30
+c0013,smolS_e056_a0,smolS,56,0,S06,5,fail,,True,,2026-11-02 23:47:40
+c0014,smolS_e056_a1,smolS,56,1,S06,5,fail,,True,,2026-11-02 23:37:18

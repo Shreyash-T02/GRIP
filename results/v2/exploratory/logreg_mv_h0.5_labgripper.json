@@ -1,0 +1,55 @@
+{
+ "name": "logreg_mv_h0.5_labgripper",
+ "written": "2026-11-25 20:30:45 PST",
+ "args": {
+  "model": "logreg_mv",
+  "h": 0.5,
+  "cams": [
+   0,
+   1,
+   2
+  ],
+  "enc": "dino",
+  "W": 8,
+  "no_img": false,
+  "no_prop": false,
+  "frac": 1.0,
+  "shuffle_labels": false,
+  "seeds": 3,
+  "tag": null,
+  "force": false,
+  "random_folds": false,
+  "labels": "gripper"
+ },
+ "sel": [
+  {
+   "fold": 0,
+   "best": "0.1",
+   "inner_auc": 0.913950361524633
+  },
+  {
+   "fold": 1,
+   "best": "0.1",
+   "inner_auc": 0.8767476428267615
+  },
+  {
+   "fold": 2,
+   "best": "0.1",
+   "inner_auc": 0.9176097436008984
+  },
+  {
+   "fold": 3,
+   "best": "0.01",
+   "inner_auc": 0.9148357073600034
+  },
+  {
+   "fold": 4,
+   "best": "0.01",
+   "inner_auc": 0.9463128437861962
+  }
+ ],
+ "seconds": 41.3,
+ "labels_sha256": "d8880992c4e49bdd7e4913401ff599d6a171ef16a79aaee099530d3fbd41f382",
+ "script_sha256": "fa5523fcb35ffcc963f36a43f9f3625d8deaca860298c295ec5a0dc52660614c",
+ "auc": 0.9098773848998523
+}

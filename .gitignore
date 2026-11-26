@@ -1,0 +1,32 @@
+# ---- large / re-downloadable data (see README "Data") ----
+datasets/
+features/
+features_v2/
+exports/
+backups/
+incoming/
+annotations/clips/
+annotations/previews/
+results/vision_probe/
+report/*.zip
+# ---- private / not part of the project any more ----
+annotations/v2_keys.json
+annotations/v2_public_url.txt
+annotations/v2_offline_B.csv
+start_tunnel.sh
+logs/tunnel.log
+# ---- environments & caches ----
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# ---- hardware: third-party robot model is fetched by hardware/setup_assets.py ----
+hardware/assets/so_arm100/
+hardware/sim/assets/
+hardware/sim/calib_test/
+hardware/sim/*.png
+hardware/sim/*.csv
+# server-side scratch runs (laptop runs in hardware/runs/ ARE committed so we can review them)
+runs/
+*.log

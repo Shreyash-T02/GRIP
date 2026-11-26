@@ -1,0 +1,13 @@
+split,model,auroc,lo,hi,n,pos,in_dist_auroc
+ACT->SmolVLA,tmv,0.8646,0.7755,0.9227,202,98,0.8707
+ACT->SmolVLA,logreg_mv,0.8788,0.7926,0.9412,202,98,0.8488
+ACT->SmolVLA,logreg_mid,0.4299,0.2277,0.6702,202,98,0.4751
+SmolVLA->ACT,tmv,0.9018,0.8609,0.9419,1198,86,0.9386
+SmolVLA->ACT,logreg_mv,0.7575,0.66,0.8507,1198,86,0.8955
+SmolVLA->ACT,logreg_mid,0.6025,0.495,0.7089,1198,86,0.6864
+seen->unseen pos,tmv,0.9424,0.9014,0.9852,789,55,0.9339
+seen->unseen pos,logreg_mv,0.9181,0.8502,0.9789,789,55,0.9117
+seen->unseen pos,logreg_mid,0.7289,0.6047,0.8605,789,55,0.7336
+unseen->seen pos,tmv,0.8412,0.7974,0.8978,611,129,0.9331
+unseen->seen pos,logreg_mv,0.9208,0.887,0.9547,611,129,0.8984
+unseen->seen pos,logreg_mid,0.6158,0.5115,0.7074,611,129,0.6772

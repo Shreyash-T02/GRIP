@@ -1,0 +1,5 @@
+model,mean,std,min,max
+diff_tmv_minus_logreg_mid,0.2142,0.0163,0.189,0.234
+logreg_mid,0.7221,0.0138,0.7064,0.7439
+logreg_mv,0.923,0.0054,0.9159,0.9294
+tmv,0.9362,0.0059,0.9298,0.9442

@@ -1,0 +1,64 @@
+{
+ "name": "check_tmv",
+ "written": "2026-11-25 20:12:25 PST",
+ "args": {
+  "model": "tmv",
+  "h": 0.5,
+  "cams": [
+   0,
+   1,
+   2
+  ],
+  "enc": "dino",
+  "W": 8,
+  "no_img": false,
+  "no_prop": false,
+  "frac": 1.0,
+  "shuffle_labels": true,
+  "seeds": 1,
+  "tag": "check_tmv",
+  "force": true,
+  "random_folds": false
+ },
+ "sel": [
+  {
+   "seed": 0,
+   "fold": 0,
+   "best_val_loss": 1.3205959796905518,
+   "epochs": 17,
+   "n_train": 894
+  },
+  {
+   "seed": 0,
+   "fold": 1,
+   "best_val_loss": 1.2024900913238525,
+   "epochs": 13,
+   "n_train": 900
+  },
+  {
+   "seed": 0,
+   "fold": 2,
+   "best_val_loss": 1.2861604690551758,
+   "epochs": 16,
+   "n_train": 899
+  },
+  {
+   "seed": 0,
+   "fold": 3,
+   "best_val_loss": 1.1771572828292847,
+   "epochs": 22,
+   "n_train": 898
+  },
+  {
+   "seed": 0,
+   "fold": 4,
+   "best_val_loss": 1.2799540758132935,
+   "epochs": 20,
+   "n_train": 934
+  }
+ ],
+ "seconds": 11.9,
+ "labels_sha256": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+ "script_sha256": "64ab10fbbf3cc00a1f010aaffa08964c523a1c33b1847402938a9a0923e105a0",
+ "auc": 0.5005363272311214
+}

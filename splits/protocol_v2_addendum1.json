@@ -1,0 +1,22 @@
+{
+ "id": "GRIP-V2-ADDENDUM-1",
+ "written": "2026-11-25 20:39:57 PST",
+ "status": "written before any addendum analysis was run; all are SECONDARY/EXPLORATORY relative to protocol_v2.json",
+ "amends": {
+  "protocol_v2_sha256": "2ea831aaa3196cafd48cb6c4725a35a54c518f3e4f28d26b1254afa5b87f1315"
+ },
+ "code_change": "train_v2.py gained hooks (train-label override, train subset, custom folds, fold seed, Platt calibration, model capture). Defaults verified to reproduce registered tmv_h0.5 / logreg_mv_h0.5 / constant_h0.5 predictions (max |dp| 4e-8). New script sha256=9ea97442444ac9e06dd53cb5ed87b4db614d1180268158cb4321667dd87fc864",
+ "analyses": {
+  "A1_attempt_sensitivity": "Attempt detector: standardized LogReg (C=0.5) on 15 label-free features (pre-close wrist cube proximity/visibility, post-close wrist visibility, gripper readings, timing) trained on gold DEV (attempt = human success/fail vs not_attempt), scored once on gold HOLDOUT (AUROC, bacc @0.5). Apply @0.5 to all eligible closes. Report registered-model AUROC on the predicted-attempt subset (no retraining), and tmv_h0.5 retrained on predicted attempts only, scored on that subset and on gold real attempts.",
+  "A2_calibration": "tmv_h0.5 with Platt scaling fit on each fold's early-stopping split only. Report ECE (10 equal-width bins), Brier, reliability, AUROC, before vs after, on auto labels and gold real attempts.",
+  "A3_repeated_cv": "Fold seeds 1-4 (StratifiedGroupKFold(5) over cube-position groups, same procedure) for tmv, logreg_mv, logreg_mid at h=0.5. Report AUROC mean, sd, min over 5 fold assignments (seed 4672 = registered) and the paired tmv-logreg_mid difference per assignment.",
+  "A4_generalization": "Train/test splits: (a) policy shift: ACT sets {actS,actU,act100U} -> SmolVLA {smolS}, and smolS -> ACT sets; (b) position shift: seen-position sets {actS,smolS} -> unseen {actU,act100U}, and reverse. Models tmv, logreg_mv, logreg_mid, h=0.5, same hyperparameters. Compare with in-distribution OOF AUROC of the registered runs on the same test rows. CI: group bootstrap on test rows.",
+  "A5_label_quality_quantity": "Outer folds_v2. Train conditions within each training fold: Q_human = human labels on gold clips only; Q_auto_gold = automatic labels on the same gold clips; Q_auto_all = automatic labels on all clips (registered); noise: Q_auto_all with symmetric label flips at 5/10/20/30% of training rows (seed 4672). Models tmv and logreg_mv, h=0.5. Evaluate on test-fold gold clips vs human labels (gold_all and real attempts) and, for noise, also vs automatic labels.",
+  "A6_occlusion_saliency": "tmv_h0.5 models (seed 0) trained per fold; for test-fold attempts, occlude the wrist frame at t_p with a gray 32-px patch (stride 16, 224-px input, same DINOv2 preprocessing as features_v2), re-encode, and record the drop in logit. Report the mean map over 120 random test attempts and per-case maps for 2 TP / 2 TN / 2 FP / 2 FN. Descriptive only.",
+  "A7_utility": "Abort-and-retry monitor simulated on calibrated tmv_h0.5 OOF probabilities (A2) with pre-specified thresholds tau in {0.02, 0.05, 0.1, 0.2, 0.3, 0.5}: abort if p < tau. Report share of failed closes caught, share of held grasps wrongly aborted, precision of aborts, and mean time from t_p to the policy's next close for caught failures (upper bound on time saved). On all eligible closes and on gold real attempts."
+ },
+ "multiplicity": "secondary/exploratory; no correction; reported as such",
+ "deviations": [
+  "A3: StratifiedGroupKFold(shuffle) only shuffles groups with tied class profiles, so fold seeds 3 and 4 gave the identical assignment. Rule applied after seeing this (no metrics consulted): use seeds 1,2,... skipping any seed that reproduces an already-used assignment -> [1, 2, 3, 5]."
+ ]
+}

@@ -1,0 +1,113 @@
+"""Config, real<->sim joint mapping, safety checks and the streaming motion controller.
+
+Everything above the I/O layer works in SIM radians (6 values: 5 arm joints + gripper), so the same
+controller code drives the MuJoCo twin (io_sim.SimIO) and the real SO-101 (io_real.RealIO).
+"""
+import json, time
+from pathlib import Path
+import numpy as np
+
+from .kin import Arm, load_model, ARM, min_jerk
+
+HW = Path(__file__).resolve().parents[1]
+CFG = HW / "config" / "cell.json"
+G_LO, G_HI = -0.17453, 1.74533          # sim gripper joint range [rad]
+
+
+def load_cfg(path=CFG):
+    return json.loads(Path(path).read_text())
+
+
+def save_cfg(cfg, path=CFG):
+    Path(path).write_text(json.dumps(cfg, indent=2) + "\n")
+
+
+class JointMap:
+    """LeRobot so101_follower (use_degrees=True: arm in degrees, gripper 0..100) <-> sim radians."""
+
+    def __init__(self, jm):
+        self.sign = np.array(jm["sign"], float); self.off = np.radians(np.array(jm["offset_deg"], float))
+        self.gc, self.go = float(jm["gripper_closed"]), float(jm["gripper_open"])
+
+    def to_sim(self, deg5, grip):
+        q = self.sign * np.radians(np.asarray(deg5, float)) + self.off
+        g = G_LO + (grip - self.gc) / (self.go - self.gc) * (G_HI - G_LO)
+        return np.r_[q, g]
+
+    def to_real(self, q6):
+        deg = np.degrees((np.asarray(q6[:5], float) - self.off) * self.sign)
+        grip = self.gc + (q6[5] - G_LO) / (G_HI - G_LO) * (self.go - self.gc)
+        return deg, float(np.clip(grip, min(self.gc, self.go), max(self.gc, self.go)))
+
+
+class SafetyError(RuntimeError):
+    pass
+
+
+class Safety:
+    def __init__(self, sc, arm: Arm):
+        self.s, self.arm = sc, arm
+        self.wrist = arm.m.body("wrist").id
+
+    def check(self, q6):
+        """Raise SafetyError if the commanded pose is outside joint limits or the workspace."""
+        q5 = np.asarray(q6[:5])
+        if not self.arm.in_limits(q5, np.radians(self.s["joint_margin_deg"])):
+            raise SafetyError(f"joint limit: {np.degrees(q5).round(1)}")
+        tip, _ = self.arm.fk(q5); wr, _ = self.arm.fk(q5, body="wrist")
+        r = float(np.hypot(tip[0], tip[1]))
+        if tip[2] < self.s["tip_z_min"]: raise SafetyError(f"tip too low z={tip[2]:.3f}")
+        if wr[2] < self.s["wrist_z_min"]: raise SafetyError(f"wrist too low z={wr[2]:.3f}")
+        if not (self.s["r_min"] <= r <= self.s["r_max"]): raise SafetyError(f"tip radius {r:.3f} outside workspace")
+        return tip
+
+
+class Controller:
+    """Streams min-jerk joint trajectories at `fps`, checking every waypoint; holds on any error."""
+
+    def __init__(self, io, cfg, check_safety=True):
+        self.io, self.cfg = io, cfg
+        m, d = load_model(); self.arm = Arm(m, d)
+        self.safety = Safety(cfg["safety"], self.arm); self.check_safety = check_safety
+        self.fps = cfg["robot"]["fps"]; self.vmax = np.radians(cfg["robot"]["max_speed_deg_s"])
+
+    def q(self):
+        return self.io.read()
+
+    def hold(self):
+        try: self.io.write(self.io.read())
+        except Exception: pass
+
+    def path_ok(self, q6, q0=None):
+        """True if the straight joint-space path from the current (or given) pose to q6 passes the safety check."""
+        q0 = self.io.read() if q0 is None else np.asarray(q0)
+        try:
+            for w in min_jerk(q0, np.asarray(q6, float), 40): self.safety.check(w)
+            return True
+        except SafetyError:
+            return False
+
+    def move_to(self, q6, duration=None, settle_tol=np.radians(2.5), settle_s=1.5, log=None):
+        q0 = self.io.read(); q6 = np.asarray(q6, float)
+        need = np.max(np.abs(q6[:5] - q0[:5])) / self.vmax          # time at max speed
+        T = max(duration or 0.0, 1.875 * need, 0.3)                   # min-jerk peak speed = 1.875 * mean
+        n = max(2, int(round(T * self.fps)))
+        traj = min_jerk(q0, q6, n)
+        if self.check_safety:
+            for w in traj[:: max(1, n // 20)].tolist() + [q6]: self.safety.check(w)   # whole path first
+        trk = np.radians(self.cfg["safety"]["max_track_err_deg"])
+        try:
+            for w in traj:
+                t0 = time.perf_counter()
+                self.io.write(w); qm = self.io.read()
+                if log is not None: log.append((time.time(), qm, w))
+                if np.max(np.abs(qm[:5] - w[:5])) > trk:
+                    raise SafetyError(f"tracking error {np.degrees(np.abs(qm[:5] - w[:5])).round(1)} deg")
+                self.io.sleep(max(0.0, 1 / self.fps - (time.perf_counter() - t0)))
+            for _ in range(int(settle_s * self.fps)):                  # settle (io.sleep steps the sim)
+                qm = self.io.read()
+                if np.max(np.abs(qm[:5] - q6[:5])) < settle_tol: break
+                self.io.write(q6); self.io.sleep(1 / self.fps)
+        except BaseException:
+            self.hold(); raise
+        return self.io.read()

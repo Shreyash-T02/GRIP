@@ -1,0 +1,44 @@
+{
+ "written": "2026-11-03 21:24:41 PST",
+ "labels": "/home/thorats/grip/annotations/labels_final.csv",
+ "labels_sha256": "26b8f50e9ac2b24f23315ff3bf106c7b4be749d89d606d56dada918b08e36085",
+ "n_labelled": 148,
+ "n_success": 49,
+ "n_fail": 99,
+ "G_f": 25,
+ "G_s": 21,
+ "k_initial": 5,
+ "k": 5,
+ "seed": 467,
+ "tries": [
+  {
+   "k": 5,
+   "seed": 467,
+   "ok": true
+  }
+ ],
+ "verdict": "full_binary_evaluation",
+ "folds_sha256": "2a665751a2cc574fccb1be320d884166388ffd638dbcc5fe8ec9a0e657da60a4",
+ "per_fold": {
+  "0": {
+   "fail": 19,
+   "success": 10
+  },
+  "1": {
+   "fail": 21,
+   "success": 10
+  },
+  "2": {
+   "fail": 21,
+   "success": 10
+  },
+  "3": {
+   "fail": 19,
+   "success": 10
+  },
+  "4": {
+   "fail": 19,
+   "success": 9
+  }
+ }
+}

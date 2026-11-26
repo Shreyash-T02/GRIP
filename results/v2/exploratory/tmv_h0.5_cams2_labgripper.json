@@ -1,0 +1,133 @@
+{
+ "name": "tmv_h0.5_cams2_labgripper",
+ "written": "2026-11-25 20:30:04 PST",
+ "args": {
+  "model": "tmv",
+  "h": 0.5,
+  "cams": [
+   2
+  ],
+  "enc": "dino",
+  "W": 8,
+  "no_img": false,
+  "no_prop": false,
+  "frac": 1.0,
+  "shuffle_labels": false,
+  "seeds": 3,
+  "tag": null,
+  "force": false,
+  "random_folds": false,
+  "labels": "gripper"
+ },
+ "sel": [
+  {
+   "seed": 0,
+   "fold": 0,
+   "best_val_loss": 0.5821819305419922,
+   "epochs": 13,
+   "n_train": 804
+  },
+  {
+   "seed": 0,
+   "fold": 1,
+   "best_val_loss": 0.538480818271637,
+   "epochs": 16,
+   "n_train": 785
+  },
+  {
+   "seed": 0,
+   "fold": 2,
+   "best_val_loss": 0.5610689520835876,
+   "epochs": 16,
+   "n_train": 774
+  },
+  {
+   "seed": 0,
+   "fold": 3,
+   "best_val_loss": 0.4400807321071625,
+   "epochs": 14,
+   "n_train": 799
+  },
+  {
+   "seed": 0,
+   "fold": 4,
+   "best_val_loss": 0.5332328081130981,
+   "epochs": 14,
+   "n_train": 805
+  },
+  {
+   "seed": 1,
+   "fold": 0,
+   "best_val_loss": 0.5623102784156799,
+   "epochs": 13,
+   "n_train": 804
+  },
+  {
+   "seed": 1,
+   "fold": 1,
+   "best_val_loss": 0.47053200006484985,
+   "epochs": 31,
+   "n_train": 785
+  },
+  {
+   "seed": 1,
+   "fold": 2,
+   "best_val_loss": 0.6167936325073242,
+   "epochs": 15,
+   "n_train": 774
+  },
+  {
+   "seed": 1,
+   "fold": 3,
+   "best_val_loss": 0.5205932855606079,
+   "epochs": 14,
+   "n_train": 799
+  },
+  {
+   "seed": 1,
+   "fold": 4,
+   "best_val_loss": 0.7109445929527283,
+   "epochs": 13,
+   "n_train": 805
+  },
+  {
+   "seed": 2,
+   "fold": 0,
+   "best_val_loss": 0.5549624562263489,
+   "epochs": 15,
+   "n_train": 804
+  },
+  {
+   "seed": 2,
+   "fold": 1,
+   "best_val_loss": 0.5819246768951416,
+   "epochs": 24,
+   "n_train": 789
+  },
+  {
+   "seed": 2,
+   "fold": 2,
+   "best_val_loss": 0.5730755925178528,
+   "epochs": 18,
+   "n_train": 774
+  },
+  {
+   "seed": 2,
+   "fold": 3,
+   "best_val_loss": 0.4859338402748108,
+   "epochs": 14,
+   "n_train": 799
+  },
+  {
+   "seed": 2,
+   "fold": 4,
+   "best_val_loss": 0.48947614431381226,
+   "epochs": 15,
+   "n_train": 805
+  }
+ ],
+ "seconds": 16.5,
+ "labels_sha256": "d8880992c4e49bdd7e4913401ff599d6a171ef16a79aaee099530d3fbd41f382",
+ "script_sha256": "fa5523fcb35ffcc963f36a43f9f3625d8deaca860298c295ec5a0dc52660614c",
+ "auc": 0.9327218073073228
+}

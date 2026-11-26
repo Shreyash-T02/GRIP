@@ -1,0 +1,331 @@
+{
+  "protocol": "GRIP-FINAL-2",
+  "status": "draft (freeze after pilot, \u00a75)",
+  "written": "2026-11-02 23:07:13 PST",
+  "segmenter": {
+    "path": "/home/thorats/grip/pipeline/segment_alkatt.py",
+    "sha256": "24b90c9170413b9b85b855909df98f11000c3cc442528e60549881ae690eef0c"
+  },
+  "params": {
+    "fps": 30,
+    "seed": 467,
+    "t0_offset_s": 2.0,
+    "delta_s": 0.3,
+    "outcome_window_s": 4.0,
+    "hold_s": 1.0,
+    "hyst_hi_frac": 0.6,
+    "hyst_lo_frac": 0.35,
+    "min_closed_s": 0.3,
+    "min_open_fr": 5,
+    "settle_win_fr": 5,
+    "settle_tol": 1.0,
+    "settle_max_s": 1.0,
+    "short_window_flag_s": 0.5,
+    "block_size": 10,
+    "match_factor": 3.0
+  },
+  "thresholds": {
+    "actS": {
+      "revision": "66357121f6e07ebbbb5ab9bd2e36cd65b4f3dd37",
+      "closed_level": 0.072,
+      "open_level": 24.266,
+      "T_lo": 8.54,
+      "T_hi": 14.588
+    },
+    "smolS": {
+      "revision": "62060f742a0f7a9b7b5778d9d36512368b22444d",
+      "closed_level": 0.144,
+      "open_level": 23.366,
+      "T_lo": 8.271,
+      "T_hi": 14.077
+    },
+    "actU": {
+      "revision": "4e9ee1d7510dfc52ed3d1becbb707ae4eb5d09cf",
+      "closed_level": 0.056,
+      "open_level": 23.912,
+      "T_lo": 8.405,
+      "T_hi": 14.369
+    },
+    "act100U": {
+      "revision": "ae35c31473606c2fd9b11e8aa2e3aac1e213c886",
+      "closed_level": 0.185,
+      "open_level": 23.242,
+      "T_lo": 8.255,
+      "T_hi": 14.019
+    }
+  },
+  "position_match": {
+    "within_block_spread": 2.33,
+    "threshold": 15.627,
+    "pairs": [
+      {
+        "ref": "actS",
+        "ref_block": 0,
+        "other": "smolS",
+        "other_block": 0,
+        "dist": 12.21,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 1,
+        "other": "smolS",
+        "other_block": 1,
+        "dist": 29.73,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 2,
+        "other": "smolS",
+        "other_block": 2,
+        "dist": 24.88,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 3,
+        "other": "smolS",
+        "other_block": 3,
+        "dist": 24.58,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 4,
+        "other": "smolS",
+        "other_block": 4,
+        "dist": 12.58,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 5,
+        "other": "smolS",
+        "other_block": 5,
+        "dist": 23.18,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 6,
+        "other": "smolS",
+        "other_block": 6,
+        "dist": 26.9,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 7,
+        "other": "smolS",
+        "other_block": 7,
+        "dist": 25.01,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 8,
+        "other": "smolS",
+        "other_block": 8,
+        "dist": 16.04,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 9,
+        "other": "smolS",
+        "other_block": 9,
+        "dist": 5.65,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 10,
+        "other": "smolS",
+        "other_block": 10,
+        "dist": 17.55,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 11,
+        "other": "smolS",
+        "other_block": 11,
+        "dist": 11.44,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actS",
+        "ref_block": 12,
+        "other": "smolS",
+        "other_block": 12,
+        "dist": 3.65,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 0,
+        "other": "act100U",
+        "other_block": 0,
+        "dist": 14.62,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 1,
+        "other": "act100U",
+        "other_block": 1,
+        "dist": 13.99,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 2,
+        "other": "act100U",
+        "other_block": 2,
+        "dist": 32.17,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 3,
+        "other": "act100U",
+        "other_block": 3,
+        "dist": 9.25,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 4,
+        "other": "act100U",
+        "other_block": 4,
+        "dist": 13.23,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 5,
+        "other": "act100U",
+        "other_block": 5,
+        "dist": 7.76,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 6,
+        "other": "act100U",
+        "other_block": 6,
+        "dist": 18.69,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 7,
+        "other": "act100U",
+        "other_block": 7,
+        "dist": 15.75,
+        "same_position": false,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 8,
+        "other": "act100U",
+        "other_block": 8,
+        "dist": 8.48,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 9,
+        "other": "act100U",
+        "other_block": 9,
+        "dist": 7.18,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 10,
+        "other": "act100U",
+        "other_block": 10,
+        "dist": 9.57,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 11,
+        "other": "act100U",
+        "other_block": 11,
+        "dist": 8.15,
+        "same_position": true,
+        "same_block_index": true
+      },
+      {
+        "ref": "actU",
+        "ref_block": 12,
+        "other": "act100U",
+        "other_block": 12,
+        "dist": 7.61,
+        "same_position": true,
+        "same_block_index": true
+      }
+    ]
+  },
+  "camera": {
+    "model_input": "camera2",
+    "label_views": [
+      "camera2",
+      "camera1",
+      "camera3"
+    ],
+    "image_preprocessing": {
+      "method": "pad_to_square_then_resize",
+      "pad": "black, centered, 640x640",
+      "resize": "224x224 bilinear (PIL), antialias",
+      "color": "RGB uint8 -> float/255 -> ImageNet mean/std",
+      "encoder": "torchvision resnet18 IMAGENET1K_V1, eval, no grad, global-avg-pool 512-D"
+    },
+    "why": "camera2 = fixed front scene camera, matches the final-report setup (one fixed scene camera); padding keeps edge cubes that center-crop (~110 px/side) removes"
+  },
+  "changes": [
+    {
+      "id": "A1",
+      "when": "2026-11-02 23:00:30 PST",
+      "section": "FINAL-2 \u00a76",
+      "status": "approved by owner 2026-11-02 23:13:37 PST",
+      "change": "groups = block index within each set pair (26 groups) instead of pose-threshold matching (37 groups)",
+      "why": "Hungarian matching pairs every block with its same index (26/26) but cross-policy grasp poses differ (SmolVLA lift -10, elbow +13), so pose can't confirm identity; splitting is the leak-prone direction, merging is conservative"
+    },
+    {
+      "id": "D-cam",
+      "when": "2026-11-02 23:13:37 PST",
+      "section": "FINAL-2 \u00a78 / EXEC-1 Phase B",
+      "status": "approved by owner",
+      "change": "model camera = camera2; preprocessing = pad-to-square + resize 224 (not center crop); labeling shows all 3 cameras",
+      "why": "consistency with later fixed scene camera; center crop cuts edge cubes; more views -> better labels, model input unchanged"
+    }
+  ]
+}

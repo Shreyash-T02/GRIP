@@ -1,0 +1,20 @@
+{
+ "frozen": "2026-11-25 20:02:01 PST",
+ "target": "held: cube held >= 1 s within 4 s after close; all eligible closes (owner decision 2026-11-25)",
+ "note": "Rules designed on gold dev only. The OWLv2 probe on 2026-11-25 (before the split existed) looked at all 145 human success/fail clips once to place the in-hand zone; this is disclosed. Holdout scored once after this file.",
+ "sha256": {
+  "pipeline/vision_detect.py": "f58819c2b23121cc1d20b24934c7399edd50e6db070a668bf4131a67128b70d3",
+  "pipeline/vision_rule.py": "718c8bedfc9d5e1eaa9f608503e29358417f9b953bd6006bb819277410b3c6a9",
+  "pipeline/gripper_rule.py": "9de22027a2654c4a2e1de3ebfa97c18e5464c2f19abe964f367d20295920f700",
+  "pipeline/timing_rule.py": "6d6ac642f3db983ace0d4b2a29ebb5ce464b322bf05da0a02b27fe6fe7e48ba7",
+  "pipeline/label_model.py": "5d6b771c9197b8ad6a47bd2fcfbba95b34a7f72983fcc6e707af0bcda961bd89",
+  "pipeline/label_audit.py": "c2cac40862574ec8064b5f824ecfc14e3ebcec15c3d8636add1b6ac1175e8508",
+  "annotations/vision_boxes.parquet": "672e7dc03802b739419faf8bd85a06042090d8c00c0814c4e43aead19d40027b",
+  "annotations/vision_rule.csv": "2b14e173d4c6438b15a0f79b5e83d6c0b8aad24881a07bd8b60f2c78b9c17d2d",
+  "annotations/gripper_rule.csv": "d8880992c4e49bdd7e4913401ff599d6a171ef16a79aaee099530d3fbd41f382",
+  "annotations/timing_rule.csv": "2232e65bc2555a0f88f5d6a0babd4e1b51f00d0879f44fb390da6ddc6ee6ffd9",
+  "annotations/labels_v2_auto.csv": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+  "annotations/label_model_params.json": "1e8f953fb8c419d5dbf094fd38e30e07be08f3197e8b6f6a8ba73d2ab621d87f",
+  "annotations/gold_v2.csv": "9136a2ea94a3b15efde298c290a3afeae3c890e81020d4bfd78546038bcca9c7"
+ }
+}

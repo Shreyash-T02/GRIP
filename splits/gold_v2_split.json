@@ -1,0 +1,23 @@
+{
+ "created": "2026-11-25",
+ "seed": 4672,
+ "source": "labels_final.csv, every human decision (source in human, review_A2, adjudicated; 353 clips); auto_rule rows (truncated/video_mismatch) are mechanical and not gold",
+ "dev_groups": [
+  "S01",
+  "S04",
+  "S05",
+  "S07",
+  "S08",
+  "S10",
+  "U03",
+  "U05",
+  "U06",
+  "U07",
+  "U08",
+  "U12",
+  "U13"
+ ],
+ "rule": "labelers may be tuned ONLY on dev; holdout is scored once after freezing",
+ "sha256": "9136a2ea94a3b15efde298c290a3afeae3c890e81020d4bfd78546038bcca9c7",
+ "revised": "2026-11-25: extended from 182 source==human rows to all 353 human decisions; same dev groups"
+}

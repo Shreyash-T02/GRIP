@@ -1,0 +1,41 @@
+{
+  "robot": {
+    "port": "COM5",
+    "id": "follower1",
+    "max_relative_target_deg": 8.0,
+    "max_speed_deg_s": 30.0,
+    "fps": 30
+  },
+  "jointmap": {
+    "_doc": "q_sim[rad] = sign * radians(lerobot_deg) + radians(offset_deg). gripper: lerobot 0..100 mapped linearly so gripper_closed -> -0.1745 rad, gripper_open -> 1.7453 rad. 'verified' is set by joint_check.py; calibrate.py refines offset_deg for shoulder_lift, elbow_flex, wrist_flex.",
+    "sign": [1, 1, 1, 1, 1],
+    "offset_deg": [0.0, 0.0, 0.0, 0.0, 0.0],
+    "gripper_closed": 0.0,
+    "gripper_open": 100.0,
+    "verified": false
+  },
+  "cameras": {
+    "d415": {"serial": "", "width": 640, "height": 480, "fps": 30, "depth": true},
+    "d435": {"serial": "", "width": 640, "height": 480, "fps": 30, "depth": false}
+  },
+  "safety": {
+    "_doc": "Checked on EVERY streamed command via FK (sim convention). z of the fixed-jaw tip and of the wrist above the table; radial reach of the tip; joint-limit margin; abort if tracking error exceeds max_track_err_deg.",
+    "tip_z_min": 0.006,
+    "wrist_z_min": 0.04,
+    "r_min": 0.10,
+    "r_max": 0.34,
+    "joint_margin_deg": 3.0,
+    "max_track_err_deg": 20.0
+  },
+  "poses": {
+    "_doc": "sim radians, 5 arm joints + gripper",
+    "rest": [0.0, -1.55, 1.50, 0.75, 0.0, 0.0],
+    "ready": [0.0, -1.2, 1.2, 0.6, 0.0, 1.2]
+  },
+  "marker": {
+    "_doc": "ArUco taped flat on the -y side face of the gripper (wrist-roll) housing; size = black square edge.",
+    "dict": "DICT_4X4_50",
+    "id": 7,
+    "size_m": 0.04
+  }
+}

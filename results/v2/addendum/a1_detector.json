@@ -1,0 +1,35 @@
+{
+ "n_dev": 171,
+ "n_holdout": 181,
+ "holdout_auroc": 0.8141182217879824,
+ "holdout_bacc": 0.7214826575476307,
+ "holdout_confusion": [
+  [
+   79,
+   13
+  ],
+  [
+   37,
+   52
+  ]
+ ],
+ "coef": {
+  "attempt_k": -0.059,
+  "prev_gap": 0.522,
+  "gap_s": -0.447,
+  "tail_s": -0.163,
+  "pre_mind": -0.973,
+  "pre_nvis": 0.608,
+  "pre_maxs": -0.458,
+  "pre_maxw": -0.492,
+  "pre_mind_last": -0.468,
+  "post_mind0": 0.534,
+  "post_nvis": 0.04,
+  "g_close": 0.356,
+  "g05": 0.072,
+  "gmin": 0.619,
+  "gap05": 0.786
+ },
+ "eligible_predicted_attempts": 421,
+ "eligible": 1400
+}

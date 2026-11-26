@@ -1,0 +1,27 @@
+group,ref,ref_block,other,other_block,pose_dist_5d,pose_within_threshold,same_block_index,visual_check,decision,evidence
+S01,actS,0,smolS,0,12.21,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S02,actS,1,smolS,1,29.73,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S03,actS,2,smolS,2,24.88,False,True,cube hidden by arm at frame 30 in both; not visually checked,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S04,actS,3,smolS,3,24.58,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S05,actS,4,smolS,4,12.58,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S06,actS,5,smolS,5,23.18,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S07,actS,6,smolS,6,26.9,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S08,actS,7,smolS,7,25.01,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S09,actS,8,smolS,8,16.04,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S10,actS,9,smolS,9,5.65,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S11,actS,10,smolS,10,17.55,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S12,actS,11,smolS,11,11.44,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+S13,actS,12,smolS,12,3.65,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U01,actU,0,act100U,0,14.62,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U02,actU,1,act100U,1,13.99,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U03,actU,2,act100U,2,32.17,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U04,actU,3,act100U,3,9.25,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U05,actU,4,act100U,4,13.23,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U06,actU,5,act100U,5,7.76,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U07,actU,6,act100U,6,18.69,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U08,actU,7,act100U,7,15.75,False,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U09,actU,8,act100U,8,8.48,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U10,actU,9,act100U,9,7.18,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U11,actU,10,act100U,10,9.57,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U12,actU,11,act100U,11,8.15,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6
+U13,actU,12,act100U,12,7.61,True,True,same cube location in both sets,merge (A1),overhead camera1 frame 30 of first episode in block (annotations/previews/group_sheet_*); within-block pose std ~2.6

@@ -1,0 +1,7 @@
+attempt_id,set,group,label,reason,source,gripper,vision,timing,label_auto,p_success,kind
+actU_e037_a0,actU,U04,success,,human,fail,success,fail,fail,0.0131567302807936,disagree
+smolS_e112_a1,smolS,S12,success,,human,fail,fail,success,fail,0.0002633642791884,disagree
+actU_e005_a0,actU,U01,success,,human,fail,fail,uncertain,fail,9.39396539988129e-05,disagree
+actU_e005_a1,actU,U01,success,,human,success,fail,success,uncertain,0.771281704498381,uncertain
+act100U_e088_a1,act100U,U09,success,,human,fail,success,uncertain,uncertain,0.4412827097339752,uncertain
+act100U_e103_a3,act100U,U11,exclude,not_attempt,human,success,fail,success,uncertain,0.771281704498381,uncertain

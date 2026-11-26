@@ -1,0 +1,133 @@
+{
+ "written": "2026-11-03 21:25:53 PST",
+ "all_pass": true,
+ "labels_sha256": "26b8f50e9ac2b24f23315ff3bf106c7b4be749d89d606d56dada918b08e36085",
+ "folds_sha256": "2a665751a2cc574fccb1be320d884166388ffd638dbcc5fe8ec9a0e657da60a4",
+ "checks": {
+  "labels hash == folds_meta": {
+   "ok": true,
+   "detail": ""
+  },
+  "folds hash == folds_meta": {
+   "ok": true,
+   "detail": ""
+  },
+  "protocol hash == frozen": {
+   "ok": true,
+   "detail": ""
+  },
+  "feature arrays == manifest": {
+   "ok": true,
+   "detail": ""
+  },
+  "no model has been run": {
+   "ok": true,
+   "detail": ""
+  },
+  "fold rows == final success/fail rows": {
+   "ok": true,
+   "detail": "148 rows"
+  },
+  "each attempt once": {
+   "ok": true,
+   "detail": ""
+  },
+  "excluded attempts absent": {
+   "ok": true,
+   "detail": ""
+  },
+  "fold labels == final labels": {
+   "ok": true,
+   "detail": ""
+  },
+  "group == segmenter's group": {
+   "ok": true,
+   "detail": ""
+  },
+  "episode == segmenter's episode": {
+   "ok": true,
+   "detail": ""
+  },
+  "all attempts have features": {
+   "ok": true,
+   "detail": ""
+  },
+  "no cube position in two folds": {
+   "ok": true,
+   "detail": "26 positions"
+  },
+  "no episode in two folds": {
+   "ok": true,
+   "detail": "97 episodes"
+  },
+  "positions shared by 2 sets stay together": {
+   "ok": true,
+   "detail": "23 span 2 sets"
+  },
+  "k == min(5,|G_f|,|G_s|)": {
+   "ok": true,
+   "detail": "k=5, G_f=25, G_s=21"
+  },
+  "go/no-go: k>=3 and >=15 fails": {
+   "ok": true,
+   "detail": "99 fails, 49 successes"
+  },
+  "both classes in every held-out and train part": {
+   "ok": true,
+   "detail": ""
+  },
+  "folds reproduce from seed": {
+   "ok": true,
+   "detail": "seed 467"
+  },
+  "valid grouped inner CV in every outer fold": {
+   "ok": true,
+   "detail": "{0: {'k_inner': 3, 'seed': 467, 'val_success_min': 12}, 1: {'k_inner': 3, 'seed': 467, 'val_success_min': 13}, 2: {'k_inner': 3, 'seed': 467, 'val_success_min': 12}, 3: {'k_inner': 3, 'seed': 467, 'val_success_min': 12}, 4: {'k_inner': 3, 'seed': 467, 'val_success_min': 13}}"
+  },
+  "t0 < t_close < act_end": {
+   "ok": true,
+   "detail": ""
+  },
+  "feature windows == segmenter": {
+   "ok": true,
+   "detail": ""
+  },
+  "every final vs initial change has a source": {
+   "ok": true,
+   "detail": "170 changed"
+  }
+ },
+ "closest_cross_fold_poses": [
+  [
+   6.6,
+   "S12",
+   "U11"
+  ],
+  [
+   7.3,
+   "S05",
+   "U04"
+  ],
+  [
+   9.1,
+   "S04",
+   "U06"
+  ],
+  [
+   9.3,
+   "S08",
+   "U09"
+  ],
+  [
+   9.4,
+   "S10",
+   "U10"
+  ],
+  [
+   10.3,
+   "S06",
+   "U07"
+  ]
+ ],
+ "cross_fold_pairs_under_8": 2
+}

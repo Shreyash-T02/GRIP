@@ -1,0 +1,54 @@
+{
+  "id": "A3",
+  "written": "2026-11-03 21:11:18 PST",
+  "status": "owner decisions logged",
+  "section": "FINAL-2 \u00a75",
+  "amends_protocol_sha256": "357c52257f3744b40bc493e8b26c8bfedceacb93af647a97c3d982521f5b67a6",
+  "decisions": [
+    {
+      "topic": "52 later fail labels (clips after the A2 cutoff)",
+      "decision": "not reviewed; labels stay as saved",
+      "by": "owner",
+      "evidence": "not_attempt rate 163/215 (76%) in A2 review vs 36/88 (41%) in later clips; recheck flipped 4/4 later fails to not_attempt",
+      "report_must_disclose": "the fail class mixes two thresholds; later fails were likely under-called as attempts"
+    },
+    {
+      "topic": "adjudication scope",
+      "decision": "owner adjudicates all recheck disagreements and the adjudicated label is final",
+      "by": "owner",
+      "deviation_from": "FINAL-2 \u00a75: second label decides only for ambiguous; other disagreements are only reported",
+      "note": "adjudication is not blind: both earlier labels are shown"
+    }
+  ],
+  "recheck_before_adjudication": {
+    "n": 36,
+    "agree": 27,
+    "agreement": 0.75,
+    "cohen_kappa_3class": 0.55,
+    "matrix_rows_first_cols_recheck": {
+      "order": [
+        "fail",
+        "success",
+        "exclude"
+      ],
+      "counts": [
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          18
+        ]
+      ]
+    }
+  },
+  "tool_sha256": "e6e0f2846b901884d769500e911b0aaba4af1a12aab3a0be88a129d7012066f7"
+}

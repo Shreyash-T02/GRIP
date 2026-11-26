@@ -1,0 +1,236 @@
+{
+ "id": "GRIP-V2-PROTOCOL",
+ "written": "2026-11-25 20:12:50 PST",
+ "target": "held: cube held between the fingers >= 1 s within 4 s after the close (labels_v2_auto.csv, frozen in labels_v2_freeze.json); uncertain dropped",
+ "inputs": "W=8 frames 0.25 s apart ending at t_p = t_close - h (2 s of history); 3 cams DINOv2-B [CLS;meanpatch] (ResNet18 for *_mid and the encoder ablation), measured joints, commanded actions. Causality asserted in code.",
+ "primary": {
+  "h": 0.5,
+  "metric": "AUROC on out-of-fold predictions vs automatic labels, all eligible closes",
+  "hypothesis": "tmv_h0.5 > logreg_mid_h0.5 (paired group-bootstrap 95% CI of AUROC difference excludes 0)"
+ },
+ "secondary": [
+  "AUPRC, balanced accuracy at 0.5, Brier",
+  "the same OOF predictions scored against human gold labels: gold_all (held vs not) and gold_real_attempts (human success vs fail, comparable to the midterm n=148)",
+  "horizon sweep",
+  "ablations",
+  "learning curve",
+  "shuffled-label control (expect AUROC ~0.5)"
+ ],
+ "folds": {
+  "file": "splits/folds_v2.csv",
+  "sha256": "d9091f50bec5538a3116e8aa26f8b023249331cdcfae19db224d7ff33510dc31",
+  "method": "StratifiedGroupKFold(5, seed 4672) over 26 cube-position groups"
+ },
+ "model_selection": "sklearn: inner 3-fold group CV over a fixed grid, scored by AUROC. tmv: fixed hyperparameters (TMV dict in script), early stopping on 1/5 of training groups by val BCE; 3 seeds, probabilities averaged.",
+ "ci": "cluster bootstrap over cube-position groups, 2000 resamples, percentile 95%",
+ "deviations_from_midterm": [
+  "inputs strictly causal (midterm actions ran to t_close+0.3 s)",
+  "target held-vs-not over all eligible closes, automatic labels",
+  "prediction time defined relative to the close (h) instead of fixed t0 = t_close - 2 s; h=2.0 is the closest analogue"
+ ],
+ "runs": [
+  {
+   "model": "constant",
+   "h": 0.5
+  },
+  {
+   "model": "logreg_mid",
+   "h": 0.5
+  },
+  {
+   "model": "mlp_mid",
+   "h": 0.5
+  },
+  {
+   "model": "logreg_mv",
+   "h": 0.5
+  },
+  {
+   "model": "tmv",
+   "h": 0.5
+  },
+  {
+   "model": "constant",
+   "h": 0.25
+  },
+  {
+   "model": "logreg_mid",
+   "h": 0.25
+  },
+  {
+   "model": "logreg_mv",
+   "h": 0.25
+  },
+  {
+   "model": "tmv",
+   "h": 0.25
+  },
+  {
+   "model": "constant",
+   "h": 1.0
+  },
+  {
+   "model": "logreg_mid",
+   "h": 1.0
+  },
+  {
+   "model": "logreg_mv",
+   "h": 1.0
+  },
+  {
+   "model": "tmv",
+   "h": 1.0
+  },
+  {
+   "model": "constant",
+   "h": 1.5
+  },
+  {
+   "model": "logreg_mid",
+   "h": 1.5
+  },
+  {
+   "model": "logreg_mv",
+   "h": 1.5
+  },
+  {
+   "model": "tmv",
+   "h": 1.5
+  },
+  {
+   "model": "constant",
+   "h": 2.0
+  },
+  {
+   "model": "logreg_mid",
+   "h": 2.0
+  },
+  {
+   "model": "logreg_mv",
+   "h": 2.0
+  },
+  {
+   "model": "tmv",
+   "h": 2.0
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "cams": [
+    2
+   ]
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "cams": [
+    1
+   ]
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "cams": [
+    0
+   ]
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "cams": [
+    0,
+    1
+   ]
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "enc": "resnet"
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "W": 1
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "W": 4
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "no_img": true
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "no_prop": true
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "frac": 0.25
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "frac": 0.5
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "shuffle_labels": true
+  },
+  {
+   "model": "logreg_mv",
+   "h": 0.5,
+   "no_img": true
+  }
+ ],
+ "paired": [
+  [
+   "tmv_h0.5",
+   "logreg_mid_h0.5"
+  ],
+  [
+   "tmv_h0.5",
+   "logreg_mv_h0.5"
+  ],
+  [
+   "logreg_mv_h0.5",
+   "logreg_mid_h0.5"
+  ],
+  [
+   "tmv_h0.5",
+   "tmv_h0.5_noimg"
+  ],
+  [
+   "tmv_h0.5",
+   "tmv_h0.5_cams01"
+  ],
+  [
+   "tmv_h0.5",
+   "tmv_h0.5_cams2"
+  ],
+  [
+   "tmv_h0.5",
+   "tmv_h0.5_W1"
+  ],
+  [
+   "tmv_h0.5",
+   "tmv_h0.5_resnet"
+  ],
+  [
+   "tmv_h0.5",
+   "tmv_h0.5_noprop"
+  ],
+  [
+   "tmv_h2.0",
+   "logreg_mid_h2.0"
+  ]
+ ],
+ "script_sha256": "4b154faf1008e5ca10b56ef5e048d7a62e8331881eb7ab3bb0c95f1d4abf146d",
+ "labels_sha256": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+ "features_manifest_sha256": "4a5a10cae271c7851a4515d473ae5ccfd2f80a41c62b7fb045fea57128cf2016"
+}

@@ -1,0 +1,7 @@
+# Install INTO the existing LeRobot 0.6.1 conda env on the laptop (see ~/so101-windows-setup.md equivalent in HANDOFF.md):
+#   conda activate lerobot
+#   pip install -r hardware/requirements-laptop.txt
+# lerobot[core-scripts,feetech,intelrealsense]==0.6.1 already provides torch, numpy, opencv (with aruco), pyrealsense2.
+mujoco==4.0.1          # same version as the server sim (MjSpec API is version-specific)
+scipy
+pillow

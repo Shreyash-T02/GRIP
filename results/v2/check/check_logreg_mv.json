@@ -1,0 +1,54 @@
+{
+ "name": "check_logreg_mv",
+ "written": "2026-11-25 20:12:13 PST",
+ "args": {
+  "model": "logreg_mv",
+  "h": 0.5,
+  "cams": [
+   0,
+   1,
+   2
+  ],
+  "enc": "dino",
+  "W": 8,
+  "no_img": false,
+  "no_prop": false,
+  "frac": 1.0,
+  "shuffle_labels": true,
+  "seeds": 1,
+  "tag": "check_logreg_mv",
+  "force": true,
+  "random_folds": false
+ },
+ "sel": [
+  {
+   "fold": 0,
+   "best": "0.1",
+   "inner_auc": 0.4950489924254475
+  },
+  {
+   "fold": 1,
+   "best": "0.001",
+   "inner_auc": 0.46734166836419194
+  },
+  {
+   "fold": 2,
+   "best": "0.01",
+   "inner_auc": 0.4590035624166619
+  },
+  {
+   "fold": 3,
+   "best": "0.001",
+   "inner_auc": 0.5442022234678383
+  },
+  {
+   "fold": 4,
+   "best": "0.001",
+   "inner_auc": 0.5134519125774423
+  }
+ ],
+ "seconds": 41.5,
+ "labels_sha256": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+ "script_sha256": "64ab10fbbf3cc00a1f010aaffa08964c523a1c33b1847402938a9a0923e105a0",
+ "auc": 0.49386352259725397
+}
