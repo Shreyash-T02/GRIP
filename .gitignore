@@ -18,6 +18,7 @@ logs/tunnel.log
 # ---- environments & caches ----
 .venv/
 **/.venv/
+**/.venv-lr/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -28,5 +29,6 @@ hardware/sim/calib_test/
 hardware/sim/*.png
 hardware/sim/*.csv
 # server-side scratch runs (laptop runs in hardware/runs/ ARE committed so we can review them)
-runs/
+/runs/
 *.log
+hardware/runs/sim/

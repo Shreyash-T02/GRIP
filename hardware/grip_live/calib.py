@@ -1,6 +1,6 @@
 """Joint kinematic + D415 extrinsic calibration from an ArUco marker on the gripper.
 
-Unknowns (15): T_cam_base (6), T_gripper_marker (6), zero offsets of shoulder_lift, elbow_flex, wrist_flex (3).
+Unknowns (15, +1 optional marker scale): T_cam_base (6), T_gripper_marker (6), zero offsets of shoulder_lift, elbow_flex, wrist_flex (3).
   shoulder_pan's offset is absorbed by T_cam_base (rotation about base z) and wrist_roll's by T_gripper_marker
   (rotation about the roll axis), so both are unobservable here and fixed to 0; the roll zero is checked later
   from the wrist camera / grasp yaw.
@@ -101,8 +101,8 @@ def collect(ctrl, cam, det, mk, poses, out_dir, n_frames=3, settle=0.6, verbose=
 
 # ----------------------------------------------------------------------------------- solver
 class Problem:
-    def __init__(self, arm: Arm, data):
-        k = data["ok"]; self.arm = arm
+    def __init__(self, arm: Arm, data, fit_size=False):
+        k = data["ok"]; self.arm = arm; self.fit_size = fit_size
         self.q = data["q"][k]; self.uv = data["corners"][k]; self.K = data["K"]; self.dist = data["dist"]
         self.obj = marker_obj(float(data["size"])); self.n = len(self.q)
 
@@ -113,11 +113,14 @@ class Problem:
         dq = np.zeros(5); dq[EST_J] = x[12:15]
         return T_from(x[0:3], x[3:6]), T_from(x[6:9], x[9:12]), dq
 
+    def scale(self, x):
+        return x[15] if self.fit_size else 1.0
+
     def project(self, x, idx):
-        Tcb, Tgm, dq = self.unpack(x); out = []
+        Tcb, Tgm, dq = self.unpack(x); out = []; obj = self.obj * self.scale(x)
         for i in idx:
             Tcm = Tcb @ self.T_base_grip(self.q[i, :5] + dq) @ Tgm
-            uv, _ = cv2.projectPoints(self.obj, cv2.Rodrigues(Tcm[:3, :3])[0], Tcm[:3, 3], self.K, self.dist)
+            uv, _ = cv2.projectPoints(obj, cv2.Rodrigues(Tcm[:3, :3])[0], Tcm[:3, 3], self.K, self.dist)
             out.append(uv.reshape(4, 2))
         return np.array(out)
 
@@ -136,7 +139,7 @@ class Problem:
         Tgms = [np.linalg.inv(self.T_base_grip(self.q[i, :5])) @ np.linalg.inv(Tcb) @ Tcm for i, Tcm in zip(idx, Tcm_list)]
         Rm = Rot.from_matrix(np.array([T[:3, :3] for T in Tgms])).mean().as_rotvec(); tm = np.mean([T[:3, 3] for T in Tgms], 0)
         rc, tc = to_rv_t(Tcb)
-        return np.r_[rc, tc, Rm, tm, np.zeros(3)]
+        return np.r_[rc, tc, Rm, tm, np.zeros(3)] if not self.fit_size else np.r_[rc, tc, Rm, tm, np.zeros(3), 1.0]
 
     def fit(self, idx=None):
         idx = np.arange(self.n) if idx is None else np.asarray(idx)
@@ -145,8 +148,9 @@ class Problem:
         return r
 
 
-def solve(arm, data, folds=5, seed=0):
-    pr = Problem(arm, data)
+def solve(arm, data, folds=5, seed=0, fit_size=False):
+    """fit_size=True also estimates the printed marker's true size (a check on the configured size_m)."""
+    pr = Problem(arm, data, fit_size)
     r = pr.fit(); x = r.x
     res = pr.resid(x, np.arange(pr.n)).reshape(pr.n, 4, 2)
     per_pose = np.sqrt((res ** 2).sum(-1).mean(-1))
@@ -169,6 +173,7 @@ def solve(arm, data, folds=5, seed=0):
                joint_offset_deg={n: float(np.degrees(dq[j])) for j, n in zip(EST_J, ["shoulder_lift", "elbow_flex", "wrist_flex"])},
                joint_offset_sd_deg=[float(np.degrees(s)) for s in sd[12:15]],
                cam_pos_sd_mm=[float(s * 1000) for s in sd[3:6]],
+               marker_size_fit_m=float(data["size"]) * float(pr.scale(x)),
                T_cam_base=Tcb.tolist(), T_gripper_marker=Tgm.tolist(),
                cam_pos_in_base=(-Tcb[:3, :3].T @ Tcb[:3, 3]).tolist(),
                time=time.strftime("%Y-%m-%d %H:%M:%S"))

@@ -1,0 +1,54 @@
+{
+ "name": "tmv_h0.5_gen_ACT_to_SmolVLA",
+ "written": "2026-11-25 20:45:09 PST",
+ "args": {
+  "model": "tmv",
+  "h": 0.5,
+  "cams": [
+   0,
+   1,
+   2
+  ],
+  "enc": "dino",
+  "W": 8,
+  "no_img": false,
+  "no_prop": false,
+  "frac": 1.0,
+  "shuffle_labels": false,
+  "seeds": 3,
+  "tag": "tmv_h0.5_gen_ACT_to_SmolVLA",
+  "force": false,
+  "random_folds": false,
+  "labels": "auto",
+  "only_folds": [
+   0
+  ]
+ },
+ "sel": [
+  {
+   "seed": 0,
+   "fold": 0,
+   "best_val_loss": 1.057755470275879,
+   "epochs": 17,
+   "n_train": 981
+  },
+  {
+   "seed": 1,
+   "fold": 0,
+   "best_val_loss": 2.321322202682495,
+   "epochs": 17,
+   "n_train": 975
+  },
+  {
+   "seed": 2,
+   "fold": 0,
+   "best_val_loss": 1.1896655559539795,
+   "epochs": 13,
+   "n_train": 975
+  }
+ ],
+ "seconds": 5.1,
+ "labels_sha256": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+ "script_sha256": "9ea97442444ac9e06dd53cb5ed87b4db614d1180268158cb4321667dd87fc864",
+ "auc": 0.8645996860282574
+}

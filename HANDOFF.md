@@ -16,7 +16,7 @@ This file is the single source of truth for "where are we, why, and what's next"
 | Final report text | **Not started** (rubric still needed) |
 | GRIP-Live: sim twin, IK, scripted grasp, safety layer | **Done, tested in sim** |
 | GRIP-Live: joint check (`hardware/joint_check.py`) | **Done, tested in sim; next: run on the real arm** |
-| GRIP-Live: kinematic + D415 calibration (`grip_live/calib.py`) | **Solver done and tested in sim**; the `calibrate.py` command-line wrapper is the next piece of code |
+| GRIP-Live: kinematic + D415 calibration (`hardware/calibrate.py`) | **Done, tested in sim** (incl. noise, wrong sign, wrong marker size, off-nominal camera); next: run on the real arm |
 | Cube localization, recorder, auto-label, live monitor, closed-loop experiment | Planned (section 6) |
 
 ---
@@ -43,16 +43,18 @@ hardware/            GRIP-Live (robot)
     core.py          config, real<->sim joint mapping, Safety, streaming Controller
     io_sim.py        MuJoCo "robot" + cameras (same interface as real), ArUco plate on the gripper
     io_real.py       LeRobot SO101Follower (with safe torque-enable) + RealSense via pyrealsense2
-    calib.py         pose planning, collection, 15-parameter calibration solver, table-plane fit
+    calib.py         pose planning, collection, 15(+1)-parameter calibration solver, table-plane fit
   joint_check.py     step 1 on hardware (signs, gripper direction)
+  calibrate.py       step 2 on hardware: plan | collect | solve | verify | apply (all accept --sim)
   sim_harness.py     sim stand-ins so hardware scripts run with --sim
   sim/twin.py        MuJoCo twin of the cell (table, cube, D415, D435), scripted grasp trial
-  sim/*.py           tests: test_grasp, sweep, batch, offset_search, test_marker, test_calib
+  sim/*.py           tests: test_grasp, sweep, batch, offset_search, test_marker, test_calib, test_calib_robust,
+                     test_cam_placement, test_depth_align, test_urdf_fk
   config/cell.json   ALL hardware settings (ports, camera serials, joint map, safety limits, marker)
   config/aruco_marker_print.pdf   print at 100 %
   setup_assets.py    fetches the SO-101 model (TheRobotStudio/SO-ARM100, pinned commit)
   requirements-laptop.txt
-  runs/              outputs from the laptop (commit them so they can be reviewed on the server)
+  runs/              outputs from the laptop (commit them so they can be reviewed on the server); runs/sim/ = sim runs, git-ignored
 ```
 
 Not in git (too big / re-creatable): `datasets/` (6.5 GB, `pipeline/download_sources.py`), `features*/`
@@ -259,6 +261,51 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
 
   This is noise-free sim; expect a few mm on real hardware.
 
+### 5.2b Alignment with official LeRobot / SO-101 resources (checked 2026-11-26)
+- **Robot model:** MJCF and URDF from TheRobotStudio/SO-ARM100, pinned commit (`setup_assets.py`).
+  - `sim/test_urdf_fk.py` shows our MuJoCo kinematics match the official `so101_new_calib.urdf` (the file LeRobot's
+    `RobotKinematics` uses, with target frame `gripper_frame_link`): position within 0.004 mm over 200 random
+    poses, identical joint limits.
+  - Orientation differs only by a fixed axis relabelling: our approach axis is URDF +z, our closing axis is URDF −x.
+- **Zero convention:** SO-ARM100 README: "new calibration: each joint's virtual zero is set to the middle of its
+  joint range". That is what LeRobot's `use_degrees=True` gives after `lerobot-calibrate`: (min + max) / 2 of the
+  swept range.
+- **Gripper:** SO-ARM100 README: LeRobot gripper 0 = fully closed, 100 = fully open (our default; joint_check
+  still verifies it).
+- **Arm I/O:** official `SO101Follower` / `SO101FollowerConfig` (use_degrees, max_relative_target,
+  disable_torque_on_disconnect).
+  - The only change is `_safe_configure`: identical to LeRobot 0.6.1's `configure()` plus a goal-position sync.
+    It refuses to run with any other LeRobot version.
+- **Cameras:** official `lerobot.cameras.realsense.RealSenseCamera` / `RealSenseCameraConfig`, the same class
+  `lerobot-record` uses.
+  - LeRobot does **not** align depth to colour (its depth is raw uint16 mm in the depth sensor's frame), so we read
+    the factory intrinsics, depth→colour extrinsics and depth scale from its `rs_profile` (Intel pyrealsense2)
+    and reproject.
+  - Test (`sim/test_depth_align.py`): 0.4 mm median error, against about 20 mm if LeRobot depth is used as-is.
+- **Official docs used:** huggingface.co/docs/lerobot/so101 (calibration: start with all joints mid-range, then
+  sweep each joint through its full range), /cameras (RealSense config, `lerobot-find-cameras realsense`),
+  /phone_teleop (URDF + `gripper_frame_link`).
+
+### 5.2c Calibration robustness (sim, `sim/test_calib_robust.py`, `sim/test_cam_placement.py`)
+- With 0.5 px corner noise, 0.15° encoder noise and 1-tick quantisation, the **end-to-end fingertip error** (cube
+  seen by the camera, then calibrated IK, then the real joints) is **1.0 mm mean, 2.3 mm worst** over 27 grasp
+  poses × 10 runs. The grasp tolerates about ±5 mm.
+  - The camera pose and the joint offsets are individually less certain (~2 mm, ~0.5°), but their errors cancel
+    in the workspace.
+- The quality gates catch:
+  - a wrong joint sign (rms 48 px → FAIL);
+  - a wrong `marker.size_m` (fitted size 39.8 vs configured 42 → FAIL).
+- The planned poses still see the marker in 53–60 of 60 poses with the D415 up to 10 cm off the planned spot.
+- Default: 60 poses at ≤ 20°/s, about 8 minutes.
+
+**Test environment on the server:** `hardware/.venv-lr`, a venv layered on `~/lerobot-env` (via a .pth file),
+plus mujoco 4.0.1 and the pyrealsense2 version LeRobot pins. It mirrors the laptop env;
+`hardware/.venv` is the plain sim venv.
+```bash
+cd ~/grip/hardware; export MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1
+.venv-lr/bin/python calibrate.py plan --sim && .venv-lr/bin/python calibrate.py collect --sim && .venv-lr/bin/python calibrate.py solve --sim
+```
+
 ### 5.3 Laptop setup (Windows), once
 1. LeRobot env as in the earlier notes:
    ```
@@ -302,14 +349,18 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
    - Each joint moves 8° and back at 8°/s; you confirm the direction.
    - Writes signs and gripper direction to cell.json.
    - **Commit and push `hardware/runs/joint_check_*`.**
-2. Calibration (`calibrate.py`, being written next):
-   - plan ~30 poses in sim;
-   - visit them (marker detections + joint readings);
-   - solve;
-   - write `config/calib_d415.json` + refined joint offsets;
-   - verify: overlay the model on the live D415 image, plus a table-plane check (should be ~0 mm, normal
-     ~ +z);
-   - check: if the reprojection error is large, a sign is wrong, so go back to step 1.
+2. Calibration:
+   ```
+   python hardware/calibrate.py plan       # (already done; re-run only if marker/camera spot changes; uses cameras.d415.nominal_pos)
+   python hardware/calibrate.py collect    # arm visits 60 poses, ~8 min; type 'go'
+   python hardware/calibrate.py solve      # must print PASS for all gates
+   python hardware/calibrate.py verify     # overlay + table plane; look at runs/calib_*/verify_overlay.jpg
+   python hardware/calibrate.py apply      # writes config/calib_d415.json + joint offsets into cell.json
+   python hardware/calibrate.py collect && python hardware/calibrate.py solve   # 2nd round: corrections ~0
+   ```
+   - Then commit and push `hardware/runs/calib_*` and `hardware/config/`.
+   - A FAIL with huge residuals means a sign is wrong (back to step 1). A size FAIL means: measure the printed
+     marker.
 3. Touch test: the fingertip goes to 5 points 2 cm above marked table spots; measure the error with a ruler
    (target < 5 mm).
 4. Cube localization (D415 depth: table-plane removal plus a colour mask, giving cube x, y, yaw), verified
@@ -318,29 +369,27 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
    (session 0, pre-registered rule).
 
 ### 5.6 Still to build (in this order)
-1. `hardware/calibrate.py`: command-line wrapper (plan / collect / solve / verify / apply) around
-   `grip_live/calib.py`, with `--sim` mode.
-2. `cube_localize.py`: D415 depth plane fit + colour mask, giving cube pose in the base frame; tested in sim
+1. `cube_localize.py`: D415 depth plane fit + colour mask, giving cube pose in the base frame; tested in sim
    with the rendered depth.
-3. `grasp_executor.py`: real version of `twin.grasp_trial`.
+2. `grasp_executor.py`: real version of `twin.grasp_trial`.
    - Each trial: localize, perturb, approach, close, lift, hold, label (D415 depth: cube top above the table
      after the lift), release, reset.
-4. Recorder: per trial, store both RGB streams, D415 depth, joints, commands, phase timestamps,
+3. Recorder: per trial, store both RGB streams, D415 depth, joints, commands, phase timestamps,
    perturbation and auto-label. Use a LeRobot-style folder with parquet + mp4.
-5. Data collection: ~1,000+ trials over several sessions with varying lighting and cube positions.
-6. Models:
+4. Data collection: ~1,000+ trials over several sessions with varying lighting and cube positions.
+5. Models:
    - zero-shot transfer of the Alkatt-trained tmv (wrist view only);
    - fine-tuning;
    - training from scratch;
    - adding depth tokens;
    - same baselines and protocol as v2 (pre-register first).
-7. Live monitor on the laptop:
+6. Live monitor on the laptop:
    - DINOv2-B features per new frame into a 16-frame ring buffer;
    - tmv at t_close − h;
    - Platt calibration;
    - if p(held) < τ, don't close: re-localize and retry (max 3 tries).
    - Measure latency (target: well under 1/30 s per frame on the RTX 4060).
-8. Closed-loop experiment (pre-registered; arm order randomized and blocked):
+7. Closed-loop experiment (pre-registered; arm order randomized and blocked):
 
    | Arm | Abort/retry rule |
    |---|---|

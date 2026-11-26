@@ -41,8 +41,8 @@ class SimRawIO(SimIO):
         return not self._ginv
 
 
-def make_sim_raw_io(cfg, flip=(), true_offset_deg=(0, 0, 0, 0, 0), grip_inverted=False, start=None):
-    m, d = build_with_marker(cfg)
+def make_sim_raw_io(cfg, flip=(), true_offset_deg=(0, 0, 0, 0, 0), grip_inverted=False, start=None, **build_kw):
+    m, d = build_with_marker(cfg, **build_kw)
     io = SimRawIO(m, d, cfg, flip, true_offset_deg, grip_inverted)
     q0 = np.array(start if start is not None else cfg["poses"]["ready"], float)
     io.set_q(q0)          # PHYSICAL pose (the user places the arm by hand); readings follow the TRUE map

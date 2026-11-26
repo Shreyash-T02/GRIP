@@ -94,7 +94,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--sim", action="store_true")
     ap.add_argument("--sim-flip", default="", help="sim test: comma-separated joint indices whose sign is wrong")
     a = ap.parse_args()
-    cfg = load_cfg(); out = HW / "runs" / time.strftime("joint_check_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
+    cfg = load_cfg(); out = HW / "runs" / ("sim" if a.sim else "") / time.strftime("joint_check_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
     m, d = load_model(); arm = Arm(m, d)
     cam_pos = cfg["cameras"]["d415"].get("nominal_pos", [0.30, -0.42, 0.32])
     cam_tgt = cfg["cameras"]["d415"].get("nominal_target", [0.18, 0.0, 0.06])

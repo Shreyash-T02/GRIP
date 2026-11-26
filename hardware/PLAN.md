@@ -57,9 +57,9 @@ Every new motion runs in the MuJoCo twin first. On hardware:
 
 ## Status
 - [x] SO-101 MJCF/URDF (TheRobotStudio SO-ARM100), sim venv `hardware/.venv` (MuJoCo 4.0.1)
-- [ ] sim twin: scene + cameras + IK + scripted grasp + auto-label, run in sim
+- [x] sim twin: scene + cameras + IK + scripted grasp + auto-label, run in sim
 - [ ] laptop: calibrate follower, D415 + D435 streaming test
-- [ ] calibration tools (ArUco extrinsics, joint-zero check)
+- [x] joint check + calibration tools (sim-tested; aligned with official LeRobot/SO-101 resources) -> run on hardware
 - [ ] recorder + data collection
 - [ ] training / transfer
 - [ ] live monitor + closed-loop experiment

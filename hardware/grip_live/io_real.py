@@ -5,6 +5,7 @@ read() -> (rgb uint8 HxWx3, depth_m float32 HxW or None), K (3x3), dist (5,).
 """
 import time, types
 import numpy as np
+import cv2
 
 from .core import JointMap
 from .kin import ARM
@@ -35,7 +36,10 @@ class RealIO:
     simulated = False
 
     def __init__(self, cfg):
+        import lerobot
         from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
+        if lerobot.__version__ != "0.6.1":     # _safe_configure mirrors 0.6.1's SOFollower.configure()
+            raise RuntimeError(f"tested with lerobot 0.6.1, found {lerobot.__version__}; re-check io_real._safe_configure")
         rc = cfg["robot"]
         self.jm = JointMap(cfg["jointmap"])
         self.robot = SO101Follower(SO101FollowerConfig(port=rc["port"], id=rc["id"], use_degrees=True,
@@ -68,29 +72,59 @@ class RealIO:
 
 
 class RSCamera:
-    """Intel RealSense (D415 / D435) colour, optionally with depth aligned to colour."""
+    """Intel RealSense through LeRobot's official RealSenseCamera (the same class lerobot-record uses).
 
-    def __init__(self, serial, width=640, height=480, fps=30, depth=True, warmup=30):
+    LeRobot streams colour and depth at the same resolution but does NOT align them: depth stays in the
+    depth sensor's frame. We read the factory calibration from the running pipeline profile
+    (pyrealsense2: colour/depth intrinsics, depth->colour extrinsics, depth scale) and reproject depth
+    into the colour camera, so read() returns (rgb, depth_m aligned to rgb) like the sim camera.
+    """
+
+    def __init__(self, serial, width=640, height=480, fps=30, depth=True, warmup_s=2):
         import pyrealsense2 as rs
-        self.rs = rs; self.pipe = rs.pipeline(); c = rs.config()
-        if serial: c.enable_device(str(serial))
-        c.enable_stream(rs.stream.color, width, height, rs.format.rgb8, fps)
-        self.use_depth = depth
-        if depth: c.enable_stream(rs.stream.depth, width, height, rs.format.z16, fps)
-        prof = self.pipe.start(c)
-        self.align = rs.align(rs.stream.color) if depth else None
-        self.scale = prof.get_device().first_depth_sensor().get_depth_scale() if depth else None
-        intr = prof.get_stream(rs.stream.color).as_video_stream_profile().get_intrinsics()
-        self.K = np.array([[intr.fx, 0, intr.ppx], [0, intr.fy, intr.ppy], [0, 0, 1.0]]); self.dist = np.array(intr.coeffs[:5], float)
-        self.serial = prof.get_device().get_info(rs.camera_info.serial_number)
-        for _ in range(warmup): self.pipe.wait_for_frames()        # auto-exposure settle
+        from lerobot.cameras.realsense import RealSenseCamera, RealSenseCameraConfig
+        self.cam = RealSenseCamera(RealSenseCameraConfig(serial_number_or_name=str(serial), fps=fps, width=width,
+                                                         height=height, use_depth=depth, warmup_s=warmup_s))
+        self.cam.connect()
+        prof = self.cam.rs_profile; self.use_depth = depth; self.serial = str(serial)
+        cs = prof.get_stream(rs.stream.color).as_video_stream_profile(); ci = cs.get_intrinsics()
+        self.K = np.array([[ci.fx, 0, ci.ppx], [0, ci.fy, ci.ppy], [0, 0, 1.0]]); self.dist = np.array(ci.coeffs[:5], float)
+        self.color_model = str(ci.model); self.w, self.h = ci.width, ci.height
+        if depth:
+            ds = prof.get_stream(rs.stream.depth).as_video_stream_profile(); di = ds.get_intrinsics()
+            self.Kd = np.array([[di.fx, 0, di.ppx], [0, di.fy, di.ppy], [0, 0, 1.0]]); self.dist_d = np.array(di.coeffs[:5], float)
+            ex = ds.get_extrinsics_to(cs)
+            self.R_dc = np.array(ex.rotation, float).reshape(3, 3).T      # librealsense stores column-major
+            self.t_dc = np.array(ex.translation, float)
+            self.scale = prof.get_device().first_depth_sensor().get_depth_scale()
+            v, u = np.mgrid[0:di.height, 0:di.width]
+            self._rays = np.stack([(u - di.ppx) / di.fx, (v - di.ppy) / di.fy, np.ones_like(u, float)], -1).reshape(-1, 3)
+
+    def info(self):
+        d = dict(serial=self.serial, K=self.K.tolist(), dist=self.dist.tolist(), color_model=self.color_model)
+        if self.use_depth:
+            d.update(Kd=self.Kd.tolist(), R_depth_to_color=self.R_dc.tolist(), t_depth_to_color=self.t_dc.tolist(), depth_scale=self.scale)
+        return d
+
+    def depth_points(self, raw):
+        """raw uint16 depth (H,W[,1]) -> Nx3 points [m] in the COLOUR camera frame (OpenCV axes)."""
+        z = raw.reshape(-1).astype(np.float64) * self.scale; ok = z > 0
+        P = self._rays[ok] * z[ok, None]
+        return P @ self.R_dc.T + self.t_dc
+
+    def align(self, raw):
+        """Depth reprojected into the colour image (z-buffer; 0 = no data)."""
+        P = self.depth_points(raw)
+        uv, _ = cv2.projectPoints(P, np.zeros(3), np.zeros(3), self.K, self.dist); uv = np.round(uv.reshape(-1, 2)).astype(int)
+        ok = (uv[:, 0] >= 0) & (uv[:, 0] < self.w) & (uv[:, 1] >= 0) & (uv[:, 1] < self.h)
+        flat = uv[ok, 1] * self.w + uv[ok, 0]; out = np.full(self.w * self.h, np.inf)
+        np.minimum.at(out, flat, P[ok, 2]); out[np.isinf(out)] = 0
+        return out.reshape(self.h, self.w).astype(np.float32)
 
     def read(self):
-        f = self.pipe.wait_for_frames()
-        if self.align is not None: f = self.align.process(f)
-        rgb = np.asanyarray(f.get_color_frame().get_data()).copy()
-        dep = np.asanyarray(f.get_depth_frame().get_data()).astype(np.float32) * self.scale if self.use_depth else None
+        rgb = self.cam.read()
+        dep = self.align(self.cam.read_latest_depth()) if self.use_depth else None
         return rgb, dep
 
     def close(self):
-        self.pipe.stop()
+        self.cam.disconnect()

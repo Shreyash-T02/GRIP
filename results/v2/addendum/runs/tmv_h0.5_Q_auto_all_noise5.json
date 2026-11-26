@@ -1,0 +1,135 @@
+{
+ "name": "tmv_h0.5_Q_auto_all_noise5",
+ "written": "2026-11-25 20:46:22 PST",
+ "args": {
+  "model": "tmv",
+  "h": 0.5,
+  "cams": [
+   0,
+   1,
+   2
+  ],
+  "enc": "dino",
+  "W": 8,
+  "no_img": false,
+  "no_prop": false,
+  "frac": 1.0,
+  "shuffle_labels": false,
+  "seeds": 3,
+  "tag": "tmv_h0.5_Q_auto_all_noise5",
+  "force": false,
+  "random_folds": false,
+  "labels": "auto"
+ },
+ "sel": [
+  {
+   "seed": 0,
+   "fold": 0,
+   "best_val_loss": 0.7179522514343262,
+   "epochs": 16,
+   "n_train": 903
+  },
+  {
+   "seed": 0,
+   "fold": 1,
+   "best_val_loss": 0.9093326330184937,
+   "epochs": 18,
+   "n_train": 891
+  },
+  {
+   "seed": 0,
+   "fold": 2,
+   "best_val_loss": 0.8069552183151245,
+   "epochs": 18,
+   "n_train": 878
+  },
+  {
+   "seed": 0,
+   "fold": 3,
+   "best_val_loss": 0.8397068977355957,
+   "epochs": 17,
+   "n_train": 891
+  },
+  {
+   "seed": 0,
+   "fold": 4,
+   "best_val_loss": 0.7214663028717041,
+   "epochs": 24,
+   "n_train": 899
+  },
+  {
+   "seed": 1,
+   "fold": 0,
+   "best_val_loss": 0.7821772694587708,
+   "epochs": 16,
+   "n_train": 905
+  },
+  {
+   "seed": 1,
+   "fold": 1,
+   "best_val_loss": 0.7215824723243713,
+   "epochs": 23,
+   "n_train": 889
+  },
+  {
+   "seed": 1,
+   "fold": 2,
+   "best_val_loss": 0.6842426657676697,
+   "epochs": 19,
+   "n_train": 876
+  },
+  {
+   "seed": 1,
+   "fold": 3,
+   "best_val_loss": 0.8661130666732788,
+   "epochs": 18,
+   "n_train": 891
+  },
+  {
+   "seed": 1,
+   "fold": 4,
+   "best_val_loss": 0.7737258076667786,
+   "epochs": 15,
+   "n_train": 899
+  },
+  {
+   "seed": 2,
+   "fold": 0,
+   "best_val_loss": 0.8279505968093872,
+   "epochs": 19,
+   "n_train": 905
+  },
+  {
+   "seed": 2,
+   "fold": 1,
+   "best_val_loss": 0.9119029641151428,
+   "epochs": 16,
+   "n_train": 891
+  },
+  {
+   "seed": 2,
+   "fold": 2,
+   "best_val_loss": 0.8983325958251953,
+   "epochs": 16,
+   "n_train": 878
+  },
+  {
+   "seed": 2,
+   "fold": 3,
+   "best_val_loss": 0.8857985734939575,
+   "epochs": 15,
+   "n_train": 891
+  },
+  {
+   "seed": 2,
+   "fold": 4,
+   "best_val_loss": 0.6724298000335693,
+   "epochs": 20,
+   "n_train": 899
+  }
+ ],
+ "seconds": 22.8,
+ "labels_sha256": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+ "script_sha256": "9ea97442444ac9e06dd53cb5ed87b4db614d1180268158cb4321667dd87fc864",
+ "auc": 0.9327088100686498
+}

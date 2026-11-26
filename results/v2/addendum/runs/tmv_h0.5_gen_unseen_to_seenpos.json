@@ -1,0 +1,54 @@
+{
+ "name": "tmv_h0.5_gen_unseen_to_seenpos",
+ "written": "2026-11-25 20:45:36 PST",
+ "args": {
+  "model": "tmv",
+  "h": 0.5,
+  "cams": [
+   0,
+   1,
+   2
+  ],
+  "enc": "dino",
+  "W": 8,
+  "no_img": false,
+  "no_prop": false,
+  "frac": 1.0,
+  "shuffle_labels": false,
+  "seeds": 3,
+  "tag": "tmv_h0.5_gen_unseen_to_seenpos",
+  "force": false,
+  "random_folds": false,
+  "labels": "auto",
+  "only_folds": [
+   0
+  ]
+ },
+ "sel": [
+  {
+   "seed": 0,
+   "fold": 0,
+   "best_val_loss": 1.3055453300476074,
+   "epochs": 14,
+   "n_train": 643
+  },
+  {
+   "seed": 1,
+   "fold": 0,
+   "best_val_loss": 1.3874382972717285,
+   "epochs": 13,
+   "n_train": 643
+  },
+  {
+   "seed": 2,
+   "fold": 0,
+   "best_val_loss": 0.978367030620575,
+   "epochs": 13,
+   "n_train": 643
+  }
+ ],
+ "seconds": 2.9,
+ "labels_sha256": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+ "script_sha256": "9ea97442444ac9e06dd53cb5ed87b4db614d1180268158cb4321667dd87fc864",
+ "auc": 0.8411978513300524
+}
