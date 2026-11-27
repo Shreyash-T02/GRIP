@@ -3,6 +3,7 @@
 #
 #   bash repro/reproduce.sh [WORKDIR]        # default WORKDIR=~/grip_repro_home ; ~1.5 h on one GPU
 #   python repro/compare.py WORKDIR/grip     # then: regenerated outputs vs the committed ones
+#   FROM=grid bash repro/reproduce.sh WORKDIR   # resume an existing clone at a step (after `git pull` in the clone)
 #
 # How it stays isolated: the pipeline scripts use ~/grip as their root (and the frozen label rules are hashed, so
 # they are not edited). The run therefore sets HOME=WORKDIR, so ~/grip == WORKDIR/grip (the clone) and the real
@@ -18,6 +19,11 @@ W="${1:-$REAL_HOME/grip_repro_home}"
 SRC="$REAL_HOME/grip"
 PY="$REAL_HOME/lerobot-env/bin/python"
 GPU="${GPU:-0}"
+FROM="${FROM:-}"
+if [ -n "$FROM" ]; then
+  [ -d "$W/grip" ] || { echo "FROM=$FROM needs an existing clone in $W/grip"; exit 1; }
+  C="$W/grip"; cd "$C"; echo "== resume at '$FROM' in $C ($(git rev-parse --short HEAD))"
+else
 [ -e "$W/grip" ] && { echo "$W/grip exists; remove it or pick another WORKDIR"; exit 1; }
 mkdir -p "$W"
 
@@ -37,18 +43,21 @@ for f in alkatt_attempts.csv alkatt_positions.csv alkatt_triage.csv gripper_rule
 done
 git mv results results_ref && mkdir results
 git mv splits/folds_v2.csv splits/folds_v2.ref.csv
+fi
 
 export HOME="$W" HF_HOME="$REAL_HOME/.cache/huggingface" TORCH_HOME="$REAL_HOME/.cache/torch" \
        MPLCONFIGDIR="$W/.mpl" CUDA_VISIBLE_DEVICES="$GPU" OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 LOG="$C/repro_logs"; mkdir -p "$LOG"
-step() { local name="$1"; shift; local t0=$SECONDS; echo "== $name  $(date +%H:%M:%S)"
+step() { local name="$1"; shift; local t0=$SECONDS
+         if [ -n "$FROM" ]; then [ "$name" = "$FROM" ] && FROM="" || { echo "   skip $name"; return 0; }; fi
+         echo "== $name  $(date +%H:%M:%S)"
          nice -n 10 "$@" > "$LOG/$name.log" 2>&1 || { echo "FAILED: $name (see $LOG/$name.log)"; tail -20 "$LOG/$name.log"; exit 1; }
          echo "   ok $((SECONDS - t0)) s"; }
 
 step audit        "$PY" -I pipeline/audit_sources.py
-mv splits/protocol.json splits/protocol.frozen.json         # segment refuses to overwrite a frozen protocol (by design):
+[ -z "$FROM" ] && mv splits/protocol.json splits/protocol.frozen.json         # segment refuses to overwrite a frozen protocol (by design):
 step segment      "$PY" -I pipeline/segment_alkatt.py        # regenerate it aside, keep it for compare.py, restore the frozen one
-mv splits/protocol.json splits/protocol.regen.json; mv splits/protocol.frozen.json splits/protocol.json
+[ -f splits/protocol.frozen.json ] && { mv splits/protocol.json splits/protocol.regen.json; mv splits/protocol.frozen.json splits/protocol.json; }
 step gripper_rule "$PY" -I pipeline/gripper_rule.py
 step vision_det   "$PY" -I pipeline/vision_detect.py
 step vision_pre   "$PY" -I pipeline/vision_detect.py --pre

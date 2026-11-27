@@ -205,7 +205,7 @@ def run_tmv(a, d, F, folds):
             tr, te = np.where((folds != f) & ok)[0], np.where(folds == f)[0]
             if a.frac < 1.0:   # learning curve: subsample whole groups of the training fold
                 gs = np.unique(g[tr]); rng = np.random.default_rng(SEED + seed)
-                keep = rng.choice(gs, max(2, int(round(a.frac * len(gs)))), replace=False); tr = tr[np.isin(g[tr], keep)]
+                keep_g = rng.choice(gs, max(2, int(round(a.frac * len(gs)))), replace=False); tr = tr[np.isin(g[tr], keep_g)]
             # inner early-stopping split: 1/5 of training groups
             itr, iva = next(StratifiedGroupKFold(5, shuffle=True, random_state=SEED + seed).split(tr, y[tr], g[tr]))
             itr, iva = tr[itr], tr[iva]
