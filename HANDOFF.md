@@ -55,6 +55,9 @@ hardware/            GRIP-Live (robot)
   localize.py        step 3 on hardware: cube x, y, z, yaw in the base frame (--sim, --watch, --no-arm)
   grasp_executor.py  step 5 on hardware: grasp trials with perturbations, auto label, auto reset (--sim, --no-pert)
   sim_harness.py     sim stand-ins so hardware scripts run with --sim
+  WORKFLOW.md        which machine does what (laptop = robot + live inference, server = everything else), sync, demo
+  sync_runs.py       laptop -> server: copies each finished trial over scp while the robot keeps working
+  watch_runs.py      server: checks trials as they arrive (labels, recordings, timing); --follow
   sim/twin.py        MuJoCo twin of the cell (table, cube, D415, D435), scripted grasp trial
   sim/*.py           tests: test_grasp, sweep, batch, offset_search, test_marker, test_calib, test_calib_robust,
                      test_cam_placement, test_depth_align, test_urdf_fk, test_cube
@@ -504,10 +507,11 @@ cd ~/grip/hardware; export MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1
 ---
 
 ## 6. Working agreement (server ↔ laptop)
+Full version, with commands and the demo plan: `hardware/WORKFLOW.md`.
 - Code is written and tested on the server and pushed to GitHub; the laptop `git pull`s.
 - The laptop runs hardware scripts and **commits their small outputs** (`hardware/runs/...`, config changes)
   and pushes; the server pulls and reviews.
-- Large data (recorded trials) is copied with `scp`/rsync to the server, not committed.
+- Large data (recorded trials) is copied to the server by `hardware/sync_runs.py` (scp), not committed.
 - Shared server: be gentle (nice, one GPU, clean up). Never touch teammates' branches in other repos.
 
 ## 7. Open decisions / needed from the user
