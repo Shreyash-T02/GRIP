@@ -38,3 +38,6 @@ hardware/runs/grasp_*/trials/
 # model weights copied to the laptop for live runs
 hardware/models/
 hardware/runs/.synced.json
+
+# own-robot features (re-creatable with pipeline/features_live.py)
+features_live*/
