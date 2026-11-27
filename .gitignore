@@ -32,3 +32,5 @@ hardware/sim/*.csv
 /runs/
 *.log
 hardware/runs/sim/
+# recorded camera streams (large; copy to the server with scp/rsync, not git). trials.jsonl + session.json ARE committed
+hardware/runs/grasp_*/trials/

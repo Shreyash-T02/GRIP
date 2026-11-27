@@ -19,6 +19,7 @@ import numpy as np
 from .kin import site_target, GRIP_OPEN, GRIP_CLOSED, PRE_H, LIFT_H, GRASP_OFF, GRASP_DZ
 from .core import SafetyError
 from . import cube as cubemod
+from .record import TickLog
 
 
 HOVER_DH = 0.04      # wrist roll / big joint changes happen this much above the pregrasp, away from the cube
@@ -94,12 +95,13 @@ class Trials:
 
     DUR = dict(descend=1.0, close=0.8, lift=1.0, hold=1.5)
 
-    def __init__(self, io, ctrl, cam, T, cfg, rng, sample_pert, sample_place, edge=0.03, frames=5, on_phase=None):
+    def __init__(self, io, ctrl, cam, T, cfg, rng, sample_pert, sample_place, edge=0.03, frames=5, on_phase=None,
+                 recorder=None, rec_dir=None):
         self.io, self.ctrl, self.cam, self.T, self.cfg, self.rng = io, ctrl, cam, np.asarray(T), cfg, rng
         self.sample_pert, self.sample_place, self.edge, self.frames = sample_pert, sample_place, edge, frames
         self.g = cfg.get("grasp", {}); self.on_phase = on_phase
         self.q_obs = np.array(cfg["poses"]["observe"]); self.q_ready = np.array(cfg["poses"]["ready"])
-        self.det = None
+        self.det = None; self.recorder, self.rec_dir = recorder, rec_dir; self._phase = "observe"
 
     # ----------------------------------------------------------------------------------------------- helpers
     def goto(self, q, log, phase, duration=None):
@@ -116,6 +118,7 @@ class Trials:
         return det, frames[-1][0]
 
     def phase(self, rec, name):
+        self._phase = name
         rec["phases"].append((name, time.time(), len(rec["log"])))
         if self.on_phase is not None: self.on_phase(name, rec)
 
@@ -123,7 +126,7 @@ class Trials:
     def run(self, idx, pert=None):
         """One trial. Returns the record (dict). Raises PlanError / SafetyError (caller decides) and
         NeedReset when the cube is gone or not reliably seen."""
-        rec = dict(idx=idx, t0=time.time(), phases=[], log=[], status="ok")
+        rec = dict(idx=idx, t0=time.time(), phases=[], log=TickLog(None, lambda: self._phase), status="ok")
         self.phase(rec, "observe")
         if not np.allclose(self.io.read()[:5], self.q_obs[:5], atol=np.radians(3)): self.goto(self.q_obs, rec["log"], "observe")
         if self.det is None: self.det, _ = self.localize()
@@ -147,6 +150,8 @@ class Trials:
             raise PlanError("no reachable perturbation in 10 draws")
         rec["pert"] = pp; rec["n_redraw"] = n_redraw; rec["yaw_nominal"] = p0["yaw"]
         rec["plan"] = {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in p.items()}
+        if self.recorder is not None:               # record from the approach until the cube is back on the table
+            self.recorder.start(self.rec_dir / f"{idx:04d}"); rec["log"].rec = self.recorder
         self.phase(rec, "hover"); self.goto(p["q_hover"], rec["log"], "hover")
         self.phase(rec, "pregrasp"); self.ctrl.move_to(np.r_[p["q_pre"][:5], GRIP_CLOSED], duration=0.8, log=rec["log"])
         self.ctrl.move_to(p["q_pre"], duration=0.5, log=rec["log"])          # open the jaws above the cube
@@ -184,6 +189,7 @@ class Trials:
         if self.on_phase is not None: self.on_phase("labelled", rec)
         # ---- reset: a held cube is put down at a new random spot (automatic reset); otherwise just open and go back.
         # Either way the cube is localized again at the start of the next trial.
+        if self.recorder is not None and self.recorder.active: rec["recording"] = self.recorder.stop()   # place not needed
         self.phase(rec, "place")
         if lab["vision_held"] is not False:
             self.place(rec)          # (also when unsure: placing an empty gripper is harmless)
@@ -192,6 +198,7 @@ class Trials:
             self.goto(np.r_[self.q_obs[:5], GRIP_OPEN], rec["log"], "observe")
         self.det = None
         self.phase(rec, "end"); rec["t1"] = time.time()
+        if self.recorder is not None and self.recorder.active: rec["recording"] = self.recorder.stop()
         return rec
 
     def place(self, rec):

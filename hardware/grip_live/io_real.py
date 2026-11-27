@@ -126,5 +126,11 @@ class RSCamera:
         dep = self.align(self.cam.read_latest_depth()) if self.use_depth else None
         return rgb, dep
 
+    def peek(self):
+        """Newest buffered frame, non-blocking (for recording during motion): (rgb, raw depth uint16 mm in the DEPTH
+        sensor frame, unaligned, or None)."""
+        rgb = self.cam.read_latest(max_age_ms=200)
+        return rgb, (self.cam.read_latest_depth(max_age_ms=200)[..., 0] if self.use_depth else None)
+
     def close(self):
         self.cam.disconnect()

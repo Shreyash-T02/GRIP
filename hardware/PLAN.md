@@ -62,6 +62,7 @@ Every new motion runs in the MuJoCo twin first. On hardware:
 - [x] joint check + calibration tools (sim-tested; aligned with official LeRobot/SO-101 resources) -> run on hardware
 - [x] cube localization from D415 depth (sim-tested: 2 mm / 0.4 deg median with noise) -> run on hardware
 - [x] grasp executor + in-place vision label + automatic reset + self-collision check (sim: label 50/50 on fresh seed) -> run on hardware
-- [ ] recorder + data collection
+- [x] recorder (D415 now, D435 when its serial is set; sim-tested)
+- [ ] data collection
 - [ ] training / transfer
 - [ ] live monitor + closed-loop experiment

@@ -20,9 +20,15 @@ HW = Path(__file__).resolve().parent
 sys.path.insert(0, str(HW)); sys.path.insert(0, str(HW / "sim"))
 from grip_live.core import load_cfg, Controller, SafetyError  # noqa: E402
 from grip_live.grasp import Trials, PlanError, NeedReset  # noqa: E402
+from grip_live.record import Recorder  # noqa: E402
 import twin  # noqa: E402  (perturbation / placement samplers; pure numpy)
 
 CALIB = HW / "config" / "calib_d415.json"
+
+
+def stop_rec(tr):
+    """Close a half-written recording (its trial is not in trials.jsonl, so it is ignored downstream)."""
+    if tr.recorder is not None and tr.recorder.active: tr.recorder.stop()
 
 
 def sample_place(rng):
@@ -52,17 +58,23 @@ def open_all(a, cfg):
         d.qpos[cq + 3:cq + 7] = [np.cos(cyaw / 2), 0, 0, np.sin(cyaw / 2)]
         io = SimIO(m, d); io.set_q(np.array(cfg["poses"]["observe"])); mujoco.mj_forward(m, d)
         cam = SimCamera(m, d, "d415"); io.cube_z = lambda: float(d.qpos[cq + 2])
+        rec_cams = {"d415": cam}
+        if a.sim_wrist: rec_cams["d435"] = SimCamera(m, d, "d435")
 
         def human_reset(rng):          # sim stand-in for "put the cube back": teleport it to a random spot
             (x, y), yaw = twin.sample_cube(rng); d.qpos[cq:cq + 3] = [x, y, twin.CUBE / 2]
             d.qpos[cq + 3:cq + 7] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]; d.qvel[:] = 0; mujoco.mj_forward(m, d)
         io.human_reset = human_reset
-        return io, cam, cam.true_T_cam_base()
+        return io, cam, cam.true_T_cam_base(), rec_cams
     if not CALIB.exists(): sys.exit("no config/calib_d415.json: run calibrate.py first")
     c = cfg["cameras"]["d415"]
     from grip_live.io_real import RealIO, RSCamera
     cam = RSCamera(c["serial"], c["width"], c["height"], c["fps"], depth=True)
-    return RealIO(cfg), cam, np.array(json.loads(CALIB.read_text())["T_cam_base"])
+    rec_cams = {"d415": cam}
+    w = cfg["cameras"].get("d435", {})
+    if w.get("serial"):                    # wrist camera: recorded only (not used for localization / labels)
+        rec_cams["d435"] = RSCamera(w["serial"], w["width"], w["height"], w["fps"], depth=bool(w.get("depth", False)))
+    return RealIO(cfg), cam, np.array(json.loads(CALIB.read_text())["T_cam_base"]), rec_cams
 
 
 def main():
@@ -70,11 +82,13 @@ def main():
     ap.add_argument("--sim", action="store_true"); ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--no-pert", action="store_true"); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--speed", type=float, default=None, help="max joint speed [deg/s] (default: cell.json)")
+    ap.add_argument("--no-record", action="store_true", help="do not save camera streams")
+    ap.add_argument("--sim-wrist", action="store_true", help="sim: also record the twin's wrist camera")
     a = ap.parse_args(); cfg = load_cfg()
     if not a.sim and not cfg["jointmap"].get("verified"): sys.exit("run joint_check.py first")
     if a.speed: cfg["robot"]["max_speed_deg_s"] = min(cfg["robot"]["max_speed_deg_s"], a.speed)
     edge = float(cfg.get("cube", {}).get("edge_m", 0.03))
-    io, cam, T = open_all(a, cfg); ctrl = Controller(io, cfg)
+    io, cam, T, rec_cams = open_all(a, cfg); ctrl = Controller(io, cfg)
     out = (HW / "runs" / ("sim" if a.sim else "")) / time.strftime("grasp_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
     truth = {}
 
@@ -82,9 +96,11 @@ def main():
         if a.sim and name == "label": truth[rec["idx"]] = io.cube_z() - edge / 2 > 0.02
 
     tr = Trials(io, ctrl, cam, T, cfg, np.random.default_rng(a.seed), no_pert if a.no_pert else twin.sample_pert,
-                sample_place, edge=edge, on_phase=on_phase)
+                sample_place, edge=edge, on_phase=on_phase,
+                recorder=None if a.no_record else Recorder(rec_cams, fps=cfg["robot"]["fps"]), rec_dir=out / "trials")
     sess = dict(sim=a.sim, n=a.n, no_pert=a.no_pert, seed=a.seed, speed=cfg["robot"]["max_speed_deg_s"], edge=edge,
-                started=time.strftime("%Y-%m-%d %H:%M:%S"), cfg=cfg)
+                started=time.strftime("%Y-%m-%d %H:%M:%S"), cfg=cfg, T_cam_base=T,
+                cameras={k: (c.info() if hasattr(c, "info") else {}) for k, c in rec_cams.items()}, recorded=not a.no_record)
     recs = []; n_reset = 0; rng_reset = np.random.default_rng(a.seed + 7)
     try:
         if not a.sim:
@@ -96,13 +112,15 @@ def main():
             try:
                 rec = tr.run(i)
             except PlanError as e:
-                print(f"[{i}] no safe grasp for this cube pose ({e}); cube must be moved"); tr.det = None; n_reset += 1
+                stop_rec(tr); print(f"[{i}] no safe grasp for this cube pose ({e}); cube must be moved"); tr.det = None; n_reset += 1
                 if a.sim: io.human_reset(rng_reset); continue
                 input("Move the cube to a new spot in front of the robot and press Enter..."); continue
             except NeedReset as e:
-                print(f"[{i}] {e}"); tr.det = None; n_reset += 1
+                stop_rec(tr); print(f"[{i}] {e}"); tr.det = None; n_reset += 1
                 if a.sim: io.human_reset(rng_reset); continue
                 input("Put the cube back in the workspace (10-30 cm in front of the robot) and press Enter..."); continue
+            except BaseException:
+                stop_rec(tr); raise
             if a.sim: rec["label"]["truth_held"] = bool(truth.get(i))
             recs.append(rec)
             with open(out / "trials.jsonl", "a") as f: f.write(json.dumps(jsonable(rec)) + "\n")
@@ -128,7 +146,8 @@ def main():
         sess["summary"] = summ; sess["ended"] = time.strftime("%Y-%m-%d %H:%M:%S")
         json.dump(jsonable(sess), open(out / "session.json", "w"), indent=1)
         print("summary:", summ, "\nwrote", out)
-        io.close(); cam.close()
+        io.close()
+        for c in {id(c): c for c in [cam, *rec_cams.values()]}.values(): c.close()
 
 
 if __name__ == "__main__":

@@ -86,6 +86,14 @@ class SimCamera:
         self.r.update_scene(self.d, camera=self.name); self.rd.update_scene(self.d, camera=self.name)
         return self.r.render().copy(), self.rd.render().copy()
 
+    def peek(self):
+        """Recording interface (as RSCamera.peek): rgb + depth as uint16 mm (already in the colour frame here)."""
+        rgb, z = self.read(); return rgb, np.round(np.where(z < 5, z, 0) * 1000).astype(np.uint16)
+
+    def info(self):
+        return dict(name=self.name, K=self.K.tolist(), dist=self.dist.tolist(), depth_scale=0.001, sim=True,
+                    note="sim depth is rendered in the colour frame (no alignment needed)")
+
     def true_T_cam_base(self):
         """Ground truth OpenCV-camera <- world transform (4x4), for tests."""
         mujoco.mj_forward(self.m, self.d); c = self.m.camera(self.name).id

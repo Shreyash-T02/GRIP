@@ -19,7 +19,8 @@ This file is the single source of truth for "where are we, why, and what's next"
 | GRIP-Live: kinematic + D415 calibration (`hardware/calibrate.py`) | **Done, tested in sim** (incl. noise, wrong sign, wrong marker size, off-nominal camera); next: run on the real arm |
 | GRIP-Live: cube localization (`hardware/localize.py`, `grip_live/cube.py`) | **Done, tested in sim** (median 2 mm / 0.4° with D415-like noise and calibration error); next: run on the real arm |
 | GRIP-Live: grasp executor + automatic label + automatic reset (`hardware/grasp_executor.py`, `grip_live/grasp.py`) | **Done, tested in sim** (100-trial unattended session: 67 % held; vision label = sim truth 100/100 after threshold tuning, 50/50 on a fresh seed); next: run on the real arm |
-| Recorder (camera streams), live monitor, closed-loop experiment | Planned (section 5.6) |
+| GRIP-Live: recorder (`grip_live/record.py`, built into `grasp_executor.py`) | **Done, tested in sim**; records the D415 now, the D435 as soon as its serial is in cell.json |
+| Training on own data, live monitor, closed-loop experiment, world-model comparison | Planned (section 5.6) |
 
 ---
 
@@ -46,6 +47,7 @@ hardware/            GRIP-Live (robot)
     io_sim.py        MuJoCo "robot" + cameras (same interface as real), ArUco plate on the gripper
     io_real.py       LeRobot SO101Follower (with safe torque-enable) + RealSense via pyrealsense2
     calib.py         pose planning, collection, 15(+1)-parameter calibration solver, table-plane fit
+    record.py        per-trial camera recording at the control rate (non-blocking LeRobot read_latest)
     grasp.py         grasp planning (4 yaw choices, jaw-side check, hover), trial state machine, label, reset
     cube.py          cube pose from D415 depth (table RANSAC, arm masking, top-face blob, robust square fit)
   joint_check.py     step 1 on hardware (signs, gripper direction)
@@ -319,6 +321,23 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
     - the sim controller advanced only ~2 ms of physics per 33 ms waypoint;
     - a jaw-side flip in yaw choice;
     - a **self-collision** path (wrist-camera mount into the shoulder), now checked in `Safety` for every move.
+- **Recorder** (`grip_live/record.py`; on by default in `grasp_executor.py`, `--no-record` to skip).
+  - On every 30 Hz control tick it grabs the newest frame of every configured camera without blocking: LeRobot's
+    RealSenseCamera reads in its own thread and `read_latest` peeks. So recording cannot slow the arm (sim: 7 ms
+    per tick including rendering).
+  - Recorded from the hover move until the label, i.e. approach → descend → close → lift → hold. The place
+    motion is not recorded.
+  - Per trial, `runs/grasp_*/trials/NNNN/`:
+    - `<cam>.mp4`: RGB at 30 fps;
+    - `<cam>_depth.npz`: raw uint16 mm depth, unaligned (depth-sensor frame), 2× downsampled, every 3rd tick.
+      Align offline with the camera info in `session.json`;
+    - `frames.json`: per tick time, phase, measured and commanded joints, per-camera status.
+  - Size: ~6 MB per trial with the D415 only, ~9 MB with the D435 too, so 1,000 trials ≈ 6–9 GB.
+    `trials/` is git-ignored; copy it to the server with `scp -r` or `rsync`. `trials.jsonl` and
+    `session.json` are committed.
+  - **Cameras:** whatever has a serial in cell.json. Today only the D415 (scene RGB + depth). When the D435 is
+    mounted, put its serial in `cameras.d435.serial` and it is recorded too. It is not used for
+    localization or labels, so no other change is needed.
 
 ### 5.2b Alignment with official LeRobot / SO-101 resources (checked 2026-11-26)
 - **Robot model:** MJCF and URDF from TheRobotStudio/SO-ARM100, pinned commit (`setup_assets.py`).
