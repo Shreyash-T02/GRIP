@@ -48,6 +48,26 @@ class Safety:
     def __init__(self, sc, arm: Arm):
         self.s, self.arm = sc, arm
         self.wrist = arm.m.body("wrist").id
+        import mujoco
+        self._mj = mujoco; self._d = mujoco.MjData(arm.m)
+        self._gq = arm.m.jnt_qposadr[arm.m.joint("gripper").id]
+        jaw = {arm.m.body("gripper").id, arm.m.body("moving_jaw_so101_v1").id}
+        self._ignore = lambda b1, b2: {b1, b2} <= jaw                    # jaws touching each other is normal
+
+    def collisions(self, q6):
+        """Self-collision pairs (body names) of the robot model at q6 (MuJoCo collision detection; parent/child
+        pairs are excluded by MuJoCo, the two jaws by us)."""
+        m, d = self.arm.m, self._d
+        d.qpos[self.arm.qadr] = q6[:5]
+        if len(q6) > 5: d.qpos[self._gq] = q6[5]
+        self._mj.mj_kinematics(m, d); self._mj.mj_collision(m, d)
+        out = []
+        for i in range(d.ncon):
+            c = d.contact[i]
+            if c.dist > -self.s.get("collision_pen_m", 0.001): continue      # touching within 1 mm is fine
+            b1, b2 = m.geom_bodyid[c.geom1], m.geom_bodyid[c.geom2]
+            if not self._ignore(b1, b2): out.append((m.body(b1).name, m.body(b2).name))
+        return out
 
     def check(self, q6):
         """Raise SafetyError if the commanded pose is outside joint limits or the workspace."""
@@ -59,6 +79,9 @@ class Safety:
         if tip[2] < self.s["tip_z_min"]: raise SafetyError(f"tip too low z={tip[2]:.3f}")
         if wr[2] < self.s["wrist_z_min"]: raise SafetyError(f"wrist too low z={wr[2]:.3f}")
         if not (self.s["r_min"] <= r <= self.s["r_max"]): raise SafetyError(f"tip radius {r:.3f} outside workspace")
+        if self.s.get("self_collision", True):
+            col = self.collisions(np.asarray(q6))
+            if col: raise SafetyError(f"self-collision {col[0][0]}|{col[0][1]}")
         return tip
 
 
@@ -103,7 +126,8 @@ class Controller:
                 if log is not None: log.append((time.time(), qm, w))
                 if np.max(np.abs(qm[:5] - w[:5])) > trk:
                     raise SafetyError(f"tracking error {np.degrees(np.abs(qm[:5] - w[:5])).round(1)} deg")
-                self.io.sleep(max(0.0, 1 / self.fps - (time.perf_counter() - t0)))
+                # real: keep the 1/fps period in wall time; sim: always advance sim time by exactly 1/fps
+                self.io.sleep(1 / self.fps if getattr(self.io, "simulated", False) else max(0.0, 1 / self.fps - (time.perf_counter() - t0)))
             for _ in range(int(settle_s * self.fps)):                  # settle (io.sleep steps the sim)
                 qm = self.io.read()
                 if np.max(np.abs(qm[:5] - q6[:5])) < settle_tol: break

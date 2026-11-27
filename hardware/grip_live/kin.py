@@ -24,7 +24,7 @@ class Arm:
         self.act = {m.actuator(i).name: i for i in range(m.nu)}
         self.lo = m.jnt_range[self.jid, 0]; self.hi = m.jnt_range[self.jid, 1]
 
-    def ik(self, pos, yaw, q0=None, iters=400, w_ori=0.3):
+    def ik(self, pos, yaw, q0=None, iters=400, w_ori=0.3, signed=False):
         """Top-down grasp IK: gripperframe at `pos` (hard), approach axis (site x) -> -z and closing axis
         (site z) -> (cos yaw, sin yaw, 0) (soft). Position-priority damped least squares: the orientation
         step is projected into the null space of the position Jacobian, so on this 5-DOF arm the gripper
@@ -36,12 +36,14 @@ class Arm:
         pan = np.arctan2(pos[1], pos[0])
         seeds = [q0] if q0 is not None else []
         seeds += [np.array([pan, 0.0, 0.5, 1.0, 0.0]), np.array([pan, 0.5, -0.3, 1.3, 0.0]), np.array([pan, -0.5, 1.2, 0.8, 0.0])]
+        if signed:      # wrist-roll seeds spread over its range so the requested closing direction can be reached
+            seeds += [np.array([pan, 0.0, 0.5, 1.0, r]) for r in (-2.5, -1.2, 1.2, 2.5)]
         for q_init in seeds:
             d.qpos[self.qadr] = q_init
             for _ in range(iters):
                 mujoco.mj_kinematics(m, d); mujoco.mj_comPos(m, d)
                 R = d.site_xmat[self.site].reshape(3, 3); ax, cl = R[:, 0], R[:, 2]
-                sgn = 1.0 if cl @ cl_t >= 0 else -1.0          # parallel gripper: closing axis is sign-free
+                sgn = 1.0 if (signed or cl @ cl_t >= 0) else -1.0   # sign-free unless signed=True (jaws not symmetric)
                 ep = pos - d.site_xpos[self.site]
                 eo = np.r_[np.cross(ax, ax_t), 0.5 * sgn * np.cross(cl, cl_t)]
                 mujoco.mj_jacSite(m, d, jp, jr, self.site)

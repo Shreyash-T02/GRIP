@@ -18,7 +18,8 @@ This file is the single source of truth for "where are we, why, and what's next"
 | GRIP-Live: joint check (`hardware/joint_check.py`) | **Done, tested in sim; next: run on the real arm** |
 | GRIP-Live: kinematic + D415 calibration (`hardware/calibrate.py`) | **Done, tested in sim** (incl. noise, wrong sign, wrong marker size, off-nominal camera); next: run on the real arm |
 | GRIP-Live: cube localization (`hardware/localize.py`, `grip_live/cube.py`) | **Done, tested in sim** (median 2 mm / 0.4° with D415-like noise and calibration error); next: run on the real arm |
-| Grasp executor, recorder, auto-label, live monitor, closed-loop experiment | Planned (section 5.6) |
+| GRIP-Live: grasp executor + automatic label + automatic reset (`hardware/grasp_executor.py`, `grip_live/grasp.py`) | **Done, tested in sim** (100-trial unattended session: 67 % held; vision label = sim truth 100/100 after threshold tuning, 50/50 on a fresh seed); next: run on the real arm |
+| Recorder (camera streams), live monitor, closed-loop experiment | Planned (section 5.6) |
 
 ---
 
@@ -45,10 +46,12 @@ hardware/            GRIP-Live (robot)
     io_sim.py        MuJoCo "robot" + cameras (same interface as real), ArUco plate on the gripper
     io_real.py       LeRobot SO101Follower (with safe torque-enable) + RealSense via pyrealsense2
     calib.py         pose planning, collection, 15(+1)-parameter calibration solver, table-plane fit
+    grasp.py         grasp planning (4 yaw choices, jaw-side check, hover), trial state machine, label, reset
     cube.py          cube pose from D415 depth (table RANSAC, arm masking, top-face blob, robust square fit)
   joint_check.py     step 1 on hardware (signs, gripper direction)
   calibrate.py       step 2 on hardware: plan | collect | solve | verify | apply (all accept --sim)
   localize.py        step 3 on hardware: cube x, y, z, yaw in the base frame (--sim, --watch, --no-arm)
+  grasp_executor.py  step 5 on hardware: grasp trials with perturbations, auto label, auto reset (--sim, --no-pert)
   sim_harness.py     sim stand-ins so hardware scripts run with --sim
   sim/twin.py        MuJoCo twin of the cell (table, cube, D415, D435), scripted grasp trial
   sim/*.py           tests: test_grasp, sweep, batch, offset_search, test_marker, test_calib, test_calib_robust,
@@ -240,6 +243,8 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
   - wrist z ≥ 4 cm;
   - fingertip radius 0.10–0.34 m;
   - tracking error > 20° → hold;
+  - **self-collision** (MuJoCo collision check of the robot model at every checked pose; added after the
+    executor sim found a joint-space path where the wrist-camera mount hits the shoulder);
   - max speed 30°/s;
   - LeRobot `max_relative_target` 8°.
 - **Safe torque enable** (`io_real._safe_configure`): sets Goal_Position = Present_Position before torque
@@ -279,6 +284,41 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
     pixels, `T_cam_base` deliberately off by 0.3° / 1.5 mm): found 100/100, all `ok`; xy error median
     2.0 mm, p95 4.1, max 5.1 mm; yaw error median 0.4°, max 2.7°. Grasping from the estimate: 39/40 held.
     Noise-free: 1.0 mm / 0.1°.
+- **Grasp executor** (`grip_live/grasp.py`, `grasp_executor.py --sim`). One trial:
+  observe (localize) → choose grasp → hover (4 cm above the pregrasp, jaws closed) → pregrasp → open →
+  descend → **close** (`t_close`) → lift 5 cm → hold 1.5 s → label → reset.
+  - **Grasp choice:** the cube is square, so all four yaws yaw + k·90° are tried with *signed* IK (the jaws
+    are not symmetric: the site is on the fixed jaw). An FK check that the jaw centre lands on the target
+    rejects solutions with the fixed jaw on the wrong side; this bug was found and fixed here. The best safe,
+    collision-free plan wins.
+  - **Perturbation** is applied in the chosen grasp frame (dx along the closing axis, dy across it, dz up,
+    dyaw). If the perturbed grasp is unreachable, a new one is drawn; `n_redraw` is logged.
+  - **Label (vision, in place):** at the end of the hold, with the arm still up, the D415 counts pixels
+    8–45 mm above the table within 12 cm of the cube's original spot. The robot base (r < 9 cm) and a 3 cm
+    band around the lifted arm are excluded. ≥ 150 px → not held; < 45 px → held; in between → unsure.
+    - This catches a cube left flat, pushed aside or tipped onto an edge. An earlier "flat cube top" rule
+      missed a tipped cube.
+    - Carrying the cube to the observe pose before labelling was tried and dropped: the twin's fingertip
+      grasps lose the cube when the arm swings, and the label should mean "lifted and held".
+  - **Label (stall):** gripper position at the end of the hold vs `grasp.grip_empty_max`. Meaningless in sim
+    (the twin's jaws close fully even when holding), so it must be tuned on hardware.
+  - **Reset:** a held cube is put down at a random spot (r 16–24 cm, ±30°, random yaw); a dropped cube stays
+    where it fell. Either way the next trial re-localizes, so sessions run unattended. A cube that is out of
+    reach or not seen → the script asks you to move it.
+  - **Sim sessions** (twin perturbations, unattended; ~28 s of robot time per trial, so expect ~2 trials/min
+    on hardware):
+    - Tuning run, 100 trials (seed 7): 67 held. The vision label matched the sim ground truth (cube > 2 cm up
+      at the end of the hold) once the thresholds were set from this run. Pixel counts: held ≤ 191 px, not
+      held ≥ 418 px → `table_px_min` 300, `held_px_max` 250.
+    - Fresh run, 50 trials (seed 11), thresholds fixed: **50/50 correct**, 0 unsure. Held ≤ 236 px, not held
+      ≥ 1,135 px. The margin on the held side is thin, so **re-tune both thresholds in session 0 on
+      hardware** (real depth noise differs).
+    - Human resets (cube out of reach): 3 per 100 trials in sim.
+    - Hold rate 58–67 % with the twin ranges; on hardware, tune the ranges for ~50 %.
+  - Found and fixed on the way:
+    - the sim controller advanced only ~2 ms of physics per 33 ms waypoint;
+    - a jaw-side flip in yaw choice;
+    - a **self-collision** path (wrist-camera mount into the shoulder), now checked in `Safety` for every move.
 
 ### 5.2b Alignment with official LeRobot / SO-101 resources (checked 2026-11-26)
 - **Robot model:** MJCF and URDF from TheRobotStudio/SO-ARM100, pinned commit (`setup_assets.py`).
@@ -390,12 +430,19 @@ cd ~/grip/hardware; export MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1
    - Green square on the cube = `ok`. Check: put the cube on 3–4 ruler-measured spots and compare x, y
      (target < 5 mm), rotate it and compare yaw. `table` should read within a few mm of 0.
    - Commit and push `hardware/runs/cube_*`.
-5. First grasps at 50 % speed without perturbations, then tune the perturbation ranges so ~50 % hold
+5. Grasp trials:
+   ```
+   python hardware/grasp_executor.py --n 5 --no-pert --speed 15    # first: nominal grasps, slow; watch each one
+   python hardware/grasp_executor.py --n 30                         # then with perturbations
+   ```
+   - Check in `runs/grasp_*/trials.jsonl` that `vision_held` matches what you saw, and look at `grip_hold`
+     for held vs empty closes; set `grasp.grip_empty_max` in cell.json between the two (the stall label).
+   - Then tune the perturbation ranges so ~50 % hold
    (session 0, pre-registered rule).
 
 ### 5.6 Still to build (in this order)
 1. ~~Cube localization~~ **done** (`localize.py`, see 5.2).
-2. `grasp_executor.py`: real version of `twin.grasp_trial`.
+2. ~~`grasp_executor.py`~~ **done** (see 5.2). Original plan: real version of `twin.grasp_trial`.
    - Each trial: localize, perturb, approach, close, lift, hold, label (D415 depth: cube top above the table
      after the lift), release, reset.
 3. Recorder: per trial, store both RGB streams, D415 depth, joints, commands, phase timestamps,
@@ -430,6 +477,8 @@ cd ~/grip/hardware; export MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1
 - First real runs: slow speed, low `max_relative_target`, a hand near the power switch, nobody's hands in
   the workspace.
 - Never raise the safety limits in cell.json without re-running the sim tests.
+- The self-collision check uses the MuJoCo model of the arm + wrist-camera mount. If the real D435 mount
+  sticks out further than the model's, keep the first runs slow and watch the wrist near the shoulder.
 - On any exception the controller holds position; LeRobot disables torque on disconnect, so the arm will
   sag. Support it before stopping a script.
 

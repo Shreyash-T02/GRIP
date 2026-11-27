@@ -33,6 +33,13 @@
     "ready": [0.0, -1.2, 1.2, 0.6, 0.0, 1.2],
     "observe": [-1.571, -1.2, 1.2, 0.6, 0.0, 1.2]
   },
+  "grasp": {
+    "_doc": "grip_live/grasp.py label thresholds. Vision: object pixels 8 mm..edge above the table near the cube's spot after the lift (sim: held <= 191, not held >= 418). Stall: gripper (sim rad) at end of hold above grip_empty_max = something in the jaws; TUNE ON HARDWARE (sim jaws close fully either way).",
+    "table_px_min": 300,
+    "held_px_max": 250,
+    "label_radius_m": 0.12,
+    "grip_empty_max": 0.05
+  },
   "cube": {
     "_doc": "edge of the real cube (top-face size + height checks in grip_live/cube.py). PLACEHOLDER 30 mm until measured",
     "edge_m": 0.03

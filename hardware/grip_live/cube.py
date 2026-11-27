@@ -169,3 +169,46 @@ def draw(rgb, det, K, T_cam_base, edge=0.03):
                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, col, 2)
     if det.why: cv2.putText(img, det.why, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.55, col, 2)
     return img
+
+
+def lift_check(frames, K, T_cam_base, edge, spot, hand, axis_yaw, tol=0.006):
+    """In-place outcome check at the end of the hold (arm still up, no carrying):
+      n_table: pixels of a cube-top surface still at the ORIGINAL spot (x, y, yaw); a cube left behind shows its
+               top face there (the lifted cube shadows the table ~7-11 cm further from the D415, not at the spot);
+      n_hand : pixels inside the cube volume between the jaws (centre `hand`, closing axis `axis_yaw`). The box is
+               narrowed along the closing axis (0.35*edge) so the jaws themselves are outside it; with no cube the
+               jaws close onto the fixed jaw ~25 mm away and the box is empty.
+    No arm masking here (the arm is what we look past)."""
+    D = np.stack([f[1] for f in frames]).astype(np.float32); D[D <= 0] = np.nan
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning); dm = np.nan_to_num(np.nanmedian(D, 0), nan=0.0)
+    dm = cv2.medianBlur(np.ascontiguousarray(dm, np.float32), 5)
+    P, ok = backproject(dm, K, T_cam_base); P = P[ok]
+    n, o = fit_table(*backproject(dm, K, T_cam_base))
+    h = P @ n - o
+    x, y, yaw = spot; c, s = np.cos(yaw), np.sin(yaw)
+    u = (P[:, 0] - x) * c + (P[:, 1] - y) * s; v = -(P[:, 0] - x) * s + (P[:, 1] - y) * c
+    n_table = int(np.sum((np.abs(u) < edge / 2 - 0.003) & (np.abs(v) < edge / 2 - 0.003) & (np.abs(h - edge) < tol)))
+    hx, hy, hz = hand; c, s = np.cos(axis_yaw), np.sin(axis_yaw)
+    u = (P[:, 0] - hx) * c + (P[:, 1] - hy) * s; v = -(P[:, 0] - hx) * s + (P[:, 1] - hy) * c
+    n_hand = int(np.sum((np.abs(u) < 0.35 * edge) & (np.abs(v) < edge / 2 + 0.003) & (np.abs(P[:, 2] - hz) < edge / 2 + 0.002)))
+    return dict(n_table=n_table, n_hand=n_hand)
+
+
+def object_pixels(frames, K, T_cam_base, spot_xy, edge, radius=0.12, h_lo=0.008, arm=None, q5=None, arm_clear=0.03,
+                  r_min=0.09, hand=None):
+    """Pixels of anything 8 mm .. edge above the table within `radius` of spot_xy (median depth over the
+    frames, live table plane). Used for the grasp label with the arm lifted out of that height band."""
+    D = np.stack([f[1] for f in frames]).astype(np.float32); D[D <= 0] = np.nan
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning); dm = np.nan_to_num(np.nanmedian(D, 0), nan=0.0)
+    dm = cv2.medianBlur(np.ascontiguousarray(dm, np.float32), 5)
+    P, ok = backproject(dm, K, T_cam_base); n, o = fit_table(P, ok); h = P @ n - o
+    m = ok & (h > h_lo) & (h < edge) & (np.hypot(P[..., 0] - spot_xy[0], P[..., 1] - spot_xy[1]) < radius)
+    m &= np.hypot(P[..., 0], P[..., 1]) > r_min                              # robot base / shoulder
+    if arm is not None: m &= ~near_polyline(P, arm_segments(arm, np.asarray(q5)), arm_clear)
+    if hand is not None: m &= np.linalg.norm(P - np.asarray(hand), axis=-1) > 1.2 * edge   # a held (maybe sagging) cube
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    return int(m.sum())
