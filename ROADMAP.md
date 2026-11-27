@@ -54,11 +54,11 @@ they get. The closed-loop experiment and Part B come after Dec 7, unless the rub
 
 | # | Item | Needed for | Effort | Who / where |
 |---|---|---|---|---|
-| A1 | **Reproduce from a clean clone:** re-run `logs/RUN_COMMANDS.md`; the headline numbers must match | report (credibility) | 0.5 day GPU, unattended | SERVER GPU0 |
-| A2 | **Automated tests:** a `tests/` folder (see 2.1) with fold leakage, causality, label-freeze hashes and metric code | report + safety for later changes | 0.5 day | SERVER (CPU) |
+| A1 | ✅ **done 2026-11-27**, bit-exact (`repro/repro_report_2026-11-27.md`). **Reproduce from a clean clone:** re-run `logs/RUN_COMMANDS.md`; the headline numbers must match | report (credibility) | 0.5 day GPU, unattended | SERVER GPU0 |
+| A2 | ✅ **done 2026-11-27**, 36/36 (`tests/run_tests.py`). **Automated tests:** a `tests/` folder (see 2.1) with fold leakage, causality, label-freeze hashes and metric code | report + safety for later changes | 0.5 day | SERVER (CPU) |
 | A3 | **External public test set:** look for one more public SO-101 eval dataset with real failures (Megamix has none). If one exists, run the frozen labels and the frozen tmv on it zero-shot | report (generalization) | 0.5–1 day | SERVER GPU0 |
 | A4 | **Report text** + tables from `results/v2`, reproducibility README | **report: the main deliverable** | 3–4 days | YOU write, SERVER drafts tables/figures |
-| A5 | **Own-robot data** (GRIP-Live sessions) → exporter into the v2 feature format | test on new data | 1 day code | SERVER |
+| A5 | ✅ **done 2026-11-27**, sim-tested (`pipeline/features_live.py`, `tests/test_features_live.py`). **Own-robot data** (GRIP-Live sessions) → exporter into the v2 feature format | test on new data | 1 day code | SERVER |
 | A6 | **Transfer evaluation on own data:** zero-shot, fine-tune, from scratch, + depth tokens | the real test | 1–2 days | SERVER GPU1 |
 | A7 | **Live monitor** (DINOv2 ring buffer + tmv + Platt, abort/retry) | demo | 2 days code + laptop check | SERVER writes, LAPTOP runs |
 | A8 | **Closed-loop experiment** A/B/C/D (pre-registered) | demo + strongest claim | 2–3 robot days | LAPTOP + YOU, SERVER analyses |

@@ -15,6 +15,8 @@ The ordered plan for both machines (v2 finish + testing, new dataset, hardware, 
 |---|---|
 | v2 offline study: automatic labels, new model, analyses, figures | **Done** (sections 2–4) |
 | Final report text | **Not started** (rubric still needed) |
+| v2 verification: clean-clone reproduction + test suite | **Done 2026-11-27**: every number reproduces bit-exactly from raw video (`repro/`), tests 36/36 (`tests/run_tests.py`); found and fixed a crash in `train_v2 --frac` (no reported number affected) |
+| Own-robot trials -> v2 feature format (`pipeline/features_live.py`) | **Done, tested on sim trials** (encoder identical to features_v2) |
 | GRIP-Live: sim twin, IK, scripted grasp, safety layer | **Done, tested in sim** |
 | GRIP-Live: joint check (`hardware/joint_check.py`) | **Done, tested in sim; next: run on the real arm** |
 | GRIP-Live: kinematic + D415 calibration (`hardware/calibrate.py`) | **Done, tested in sim** (incl. noise, wrong sign, wrong marker size, off-nominal camera); next: run on the real arm |
