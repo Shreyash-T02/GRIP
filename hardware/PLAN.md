@@ -60,6 +60,8 @@ Every new motion runs in the MuJoCo twin first. On hardware:
 - [x] sim twin: scene + cameras + IK + scripted grasp + auto-label, run in sim
 - [ ] laptop: calibrate follower, D415 + D435 streaming test
 - [x] joint check + calibration tools (sim-tested; aligned with official LeRobot/SO-101 resources) -> run on hardware
+- [x] cube localization from D415 depth (sim-tested: 2 mm / 0.4 deg median with noise) -> run on hardware
+- [ ] grasp executor
 - [ ] recorder + data collection
 - [ ] training / transfer
 - [ ] live monitor + closed-loop experiment

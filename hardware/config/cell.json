@@ -28,9 +28,14 @@
     "max_track_err_deg": 20.0
   },
   "poses": {
-    "_doc": "sim radians, 5 arm joints + gripper",
+    "_doc": "sim radians, 5 arm joints + gripper. observe = ready panned 90 deg to the robot's left, away from the D415 (right side): arm occludes none of the workspace for cube localization (sim/test_cube.py)",
     "rest": [0.0, -1.55, 1.50, 0.75, 0.0, 0.0],
-    "ready": [0.0, -1.2, 1.2, 0.6, 0.0, 1.2]
+    "ready": [0.0, -1.2, 1.2, 0.6, 0.0, 1.2],
+    "observe": [-1.571, -1.2, 1.2, 0.6, 0.0, 1.2]
+  },
+  "cube": {
+    "_doc": "edge of the real cube (top-face size + height checks in grip_live/cube.py). PLACEHOLDER 30 mm until measured",
+    "edge_m": 0.03
   },
   "marker": {
     "_doc": "ArUco taped flat on the -y side face of the gripper (wrist-roll) housing; size = black square edge.",

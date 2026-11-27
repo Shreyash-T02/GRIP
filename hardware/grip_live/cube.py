@@ -1,0 +1,171 @@
+"""Cube localization from the calibrated D415: depth (aligned to colour) -> cube centre (x, y, z) and yaw in the
+robot base frame. Geometry first, colour optional:
+
+  1. back-project every valid depth pixel into the base frame with T_cam_base (from calibrate.py apply);
+  2. height above the table plane (fitted live by RANSAC, so a slightly tilted table / base spacer is absorbed);
+  3. drop the robot: points within `arm_clear` of the arm's link segments (FK of the current joint state);
+  4. "top face" pixels = height within +-tol of the cube edge, inside the workspace annulus; optional colour mask;
+  5. largest connected blob in the image whose metric area matches a cube face; minAreaRect of its base-frame
+     xy -> centre and yaw (mod 90 deg, wrapped to [-45, 45)); edge-length check -> confidence.
+
+A cube is square, so yaw is only defined mod 90 deg; the grasp executor picks the representative that is best
+for IK. Returns None if nothing cube-like is found (the caller must not grasp)."""
+from dataclasses import dataclass, asdict
+import numpy as np
+import cv2
+
+
+@dataclass
+class CubeDet:
+    x: float; y: float; z: float          # centre of the cube [m, base frame] (z = table + edge/2)
+    yaw: float                            # [rad], in [-pi/4, pi/4)
+    edge_xy: tuple                        # fitted side lengths of the top face [m]
+    height: float                         # median top-face height above the table [m]
+    n_px: int                             # top-face pixels used
+    table_offset: float                   # table plane height at the cube [m] (≈0 for a good calibration)
+    ok: bool                              # passes the size checks
+    why: str = ""
+
+    def as_dict(self):
+        d = asdict(self); d["yaw_deg"] = float(np.degrees(self.yaw)); return d
+
+
+def backproject(depth, K, T_cam_base, step=1):
+    """aligned depth [m] (H,W) -> (points in base frame (H',W',3), valid mask (H',W')), OpenCV pinhole (no distortion:
+    the D415 colour stream reports ~zero distortion; points are only used at ~mm accuracy)."""
+    z = depth[::step, ::step].astype(np.float64); h, w = z.shape
+    v, u = np.mgrid[0:h, 0:w] * step
+    ok = (z > 0.1) & (z < 2.0) & np.isfinite(z)
+    Pc = np.stack([(u - K[0, 2]) * z / K[0, 0], (v - K[1, 2]) * z / K[1, 1], z], -1)
+    Tbc = np.linalg.inv(np.asarray(T_cam_base, float))
+    return Pc @ Tbc[:3, :3].T + Tbc[:3, 3], ok
+
+
+def fit_table(P, ok, z_band=0.012, iters=200, tol=0.003, seed=0):
+    """RANSAC plane through points near z=0 (base frame) -> (n, o) with n.p = o, n_z > 0."""
+    Q = P[ok]; Q = Q[np.abs(Q[:, 2]) < z_band]
+    if len(Q) > 20000: Q = Q[np.random.default_rng(seed).choice(len(Q), 20000, replace=False)]
+    if len(Q) < 100: return np.array([0, 0, 1.0]), 0.0
+    rng = np.random.default_rng(seed); best = (0, None)
+    for _ in range(iters):
+        s = Q[rng.choice(len(Q), 3, replace=False)]; n = np.cross(s[1] - s[0], s[2] - s[0]); nn = np.linalg.norm(n)
+        if nn < 1e-9: continue
+        n /= nn; n *= np.sign(n[2]) or 1
+        if n[2] < 0.97: continue                       # the table is within ~14 deg of the calibrated z
+        inl = np.abs(Q @ n - n @ s[0]) < tol
+        if inl.sum() > best[0]: best = (int(inl.sum()), inl)
+    if best[1] is None: return np.array([0, 0, 1.0]), 0.0
+    R = Q[best[1]]; c = R.mean(0); n = np.linalg.svd(R - c)[2][-1]; n *= np.sign(n[2])
+    return n, float(n @ c)
+
+
+def arm_segments(arm, q5, bodies=("shoulder", "upper_arm", "lower_arm", "wrist", "gripper", "moving_jaw_so101_v1")):
+    """Polyline of link origins (base -> jaw) plus the fixed-jaw tip, for masking the robot out of the depth."""
+    pts = [np.zeros(3)]
+    for b in bodies:
+        try: pts.append(arm.fk(q5, body=b)[0])
+        except KeyError: pass
+    pts.append(arm.fk(q5)[0]); return np.array(pts)
+
+
+def near_polyline(P, pts, r):
+    """bool mask: points within r of any segment of the polyline."""
+    m = np.zeros(P.shape[:-1], bool)
+    for a, b in zip(pts[:-1], pts[1:]):
+        ab = b - a; L = ab @ ab
+        t = np.clip(((P - a) @ ab) / L, 0, 1) if L > 1e-12 else np.zeros(P.shape[:-1])
+        m |= np.linalg.norm(P - a - t[..., None] * ab, axis=-1) < r
+    return m
+
+
+def up_normal(P, ok, k=2):
+    """z component of the unit surface normal from image-space neighbours (k px apart); 0 where undefined."""
+    du = np.zeros_like(P); dv = np.zeros_like(P)
+    du[:, k:-k] = P[:, 2 * k:] - P[:, :-2 * k]; dv[k:-k] = P[2 * k:] - P[:-2 * k]
+    nrm = np.cross(du, dv); L = np.linalg.norm(nrm, axis=-1)
+    v = np.zeros(ok.shape); g = L > 1e-12; v[g] = np.abs(nrm[g, 2]) / L[g]
+    okk = ok.copy()
+    for sh in [(0, k), (0, -k), (k, 0), (-k, 0)]: okk &= np.roll(ok, sh, (0, 1))
+    return np.where(okk, v, 0.0)
+
+
+def square_fit(xy):
+    """Robust oriented square: yaw from minAreaRect, then centre/extent from 3..97th percentiles in that frame."""
+    (_, _), (_, _), ang = cv2.minAreaRect(xy.astype(np.float32))
+    yaw = (np.radians(ang) + np.pi / 4) % (np.pi / 2) - np.pi / 4
+    c, s = np.cos(yaw), np.sin(yaw); uv = xy @ np.array([[c, -s], [s, c]])
+    lo, hi = np.percentile(uv, 3, 0), np.percentile(uv, 97, 0); mid = (lo + hi) / 2
+    n = len(xy); grow = 1 + 1.5 / max(np.sqrt(n), 1)          # percentile trimming shrinks the extent slightly
+    ctr = np.array([[c, -s], [s, c]]) @ mid
+    return ctr, (hi - lo) * grow, yaw
+
+
+def localize(rgb, depth, K, T_cam_base, edge=0.03, arm=None, q5=None, arm_clear=0.045, r_range=(0.10, 0.36),
+             tol=0.006, min_up=0.9, color_mask=None, size_tol=0.25, debug=None):
+    """-> CubeDet or None. depth must be aligned to rgb (RSCamera.read / SimCamera.read). color_mask: optional
+    HxW bool (e.g. hsv_mask(rgb, ...)) ANDed with the geometric top-face mask."""
+    depth = cv2.medianBlur(np.ascontiguousarray(depth, np.float32), 5)      # speckle / flying-pixel removal
+    P, ok = backproject(depth, K, T_cam_base)
+    n, o = fit_table(P, ok)
+    hgt = P @ n - o
+    r = np.hypot(P[..., 0], P[..., 1])
+    top = ok & (np.abs(hgt - edge) < tol) & (r > r_range[0]) & (r < r_range[1]) & (P[..., 0] > 0.0)
+    top &= up_normal(P, ok) > min_up                       # horizontal surfaces only (drops side faces, edges)
+    if arm is not None and q5 is not None: top &= ~near_polyline(P, arm_segments(arm, np.asarray(q5)), arm_clear)
+    if color_mask is not None: top &= color_mask
+    top = cv2.morphologyEx(top.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    nlab, lab, stats, _ = cv2.connectedComponentsWithStats(top, connectivity=8)
+    if debug is not None: debug.update(top=top, height=hgt, table=(n, o))
+    best = None
+    for i in range(1, nlab):
+        if stats[i, cv2.CC_STAT_AREA] < 30: continue
+        sel = lab == i; xy = P[sel][:, :2]
+        (cx, cy), (w, h), yaw = square_fit(xy)
+        px = float(np.median(depth[sel])) / K[0, 0]                  # pixel footprint [m] at the blob
+        w, h = w + 2 * 2.5 * px, h + 2 * 2.5 * px                     # normal (k=2) + median filter erode ~2.5 px/side
+        err = max(abs(w - edge), abs(h - edge)) / edge     # both sides must match (rejects strips)
+        if best is None or err < best[0]: best = (err, sel, (cx, cy), (w, h), yaw)
+    if best is None: return None
+    err, sel, (cx, cy), (w, h), yaw = best
+    hz = float(np.median(hgt[sel]))
+    good = (abs(w - edge) / edge < size_tol) and (abs(h - edge) / edge < size_tol) and abs(hz - edge) < 0.5 * tol + 0.004
+    why = "" if good else f"top face {w * 1000:.0f}x{h * 1000:.0f} mm at {hz * 1000:.0f} mm (expected {edge * 1000:.0f})"
+    zc = o + (hz - edge / 2)                               # table offset + half edge (nz ~ 1)
+    return CubeDet(float(cx), float(cy), float(zc), float(yaw), (float(w), float(h)), hz, int(sel.sum()), o, bool(good), why)
+
+
+def localize_multi(frames, K, T_cam_base, **kw):
+    """Median depth over several frames (D415 noise / holes), last rgb. frames: list of (rgb, depth)."""
+    D = np.stack([f[1] for f in frames]).astype(np.float32); D[D <= 0] = np.nan
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning); dm = np.nanmedian(D, 0)
+    return localize(frames[-1][0], np.nan_to_num(dm, nan=0.0), K, T_cam_base, **kw)
+
+
+def hsv_mask(rgb, h_range, s_min=80, v_min=60):
+    """Colour gate for a coloured cube (OpenCV hue 0..180; red wraps: pass h_range=(170, 10))."""
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    lo, hi = h_range; hm = (h >= lo) & (h <= hi) if lo <= hi else (h >= lo) | (h <= hi)
+    return hm & (s >= s_min) & (v >= v_min)
+
+
+def draw(rgb, det, K, T_cam_base, edge=0.03):
+    """Overlay of the detected cube's top square and axes on the colour image (for checking by eye)."""
+    img = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR).copy()
+    if det is None:
+        cv2.putText(img, "no cube", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2); return img
+    c, s = np.cos(det.yaw), np.sin(det.yaw); a = edge / 2
+    top = det.z + edge / 2
+    sq = np.array([[det.x + c * u - s * v, det.y + s * u + c * v, top] for u, v in [(-a, -a), (a, -a), (a, a), (-a, a)]])
+    T = np.asarray(T_cam_base, float)
+    def proj(X):
+        Pc = X @ T[:3, :3].T + T[:3, 3]; return (Pc[:, :2] / Pc[:, 2:] * [K[0, 0], K[1, 1]] + [K[0, 2], K[1, 2]]).astype(int)
+    col = (0, 200, 0) if det.ok else (0, 165, 255)
+    cv2.polylines(img, [proj(sq).reshape(-1, 1, 2)], True, col, 2)
+    ctr = np.array([[det.x, det.y, top], [det.x + 0.03 * c, det.y + 0.03 * s, top]]); p = proj(ctr)
+    cv2.arrowedLine(img, tuple(p[0]), tuple(p[1]), (255, 0, 0), 2)
+    cv2.putText(img, f"x {det.x * 1000:.0f} y {det.y * 1000:.0f} mm  yaw {np.degrees(det.yaw):+.0f}", (10, 30),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.7, col, 2)
+    if det.why: cv2.putText(img, det.why, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.55, col, 2)
+    return img

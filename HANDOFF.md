@@ -17,7 +17,8 @@ This file is the single source of truth for "where are we, why, and what's next"
 | GRIP-Live: sim twin, IK, scripted grasp, safety layer | **Done, tested in sim** |
 | GRIP-Live: joint check (`hardware/joint_check.py`) | **Done, tested in sim; next: run on the real arm** |
 | GRIP-Live: kinematic + D415 calibration (`hardware/calibrate.py`) | **Done, tested in sim** (incl. noise, wrong sign, wrong marker size, off-nominal camera); next: run on the real arm |
-| Cube localization, recorder, auto-label, live monitor, closed-loop experiment | Planned (section 6) |
+| GRIP-Live: cube localization (`hardware/localize.py`, `grip_live/cube.py`) | **Done, tested in sim** (median 2 mm / 0.4° with D415-like noise and calibration error); next: run on the real arm |
+| Grasp executor, recorder, auto-label, live monitor, closed-loop experiment | Planned (section 5.6) |
 
 ---
 
@@ -44,12 +45,14 @@ hardware/            GRIP-Live (robot)
     io_sim.py        MuJoCo "robot" + cameras (same interface as real), ArUco plate on the gripper
     io_real.py       LeRobot SO101Follower (with safe torque-enable) + RealSense via pyrealsense2
     calib.py         pose planning, collection, 15(+1)-parameter calibration solver, table-plane fit
+    cube.py          cube pose from D415 depth (table RANSAC, arm masking, top-face blob, robust square fit)
   joint_check.py     step 1 on hardware (signs, gripper direction)
   calibrate.py       step 2 on hardware: plan | collect | solve | verify | apply (all accept --sim)
+  localize.py        step 3 on hardware: cube x, y, z, yaw in the base frame (--sim, --watch, --no-arm)
   sim_harness.py     sim stand-ins so hardware scripts run with --sim
   sim/twin.py        MuJoCo twin of the cell (table, cube, D415, D435), scripted grasp trial
   sim/*.py           tests: test_grasp, sweep, batch, offset_search, test_marker, test_calib, test_calib_robust,
-                     test_cam_placement, test_depth_align, test_urdf_fk
+                     test_cam_placement, test_depth_align, test_urdf_fk, test_cube
   config/cell.json   ALL hardware settings (ports, camera serials, joint map, safety limits, marker)
   config/aruco_marker_print.pdf   print at 100 %
   setup_assets.py    fetches the SO-101 model (TheRobotStudio/SO-ARM100, pinned commit)
@@ -260,6 +263,22 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
   - fitted table plane 0.4 mm from truth.
 
   This is noise-free sim; expect a few mm on real hardware.
+- **Cube localization** (`grip_live/cube.py`, `sim/test_cube.py`, `localize.py --sim`).
+  - Method (geometry only; colour is an optional extra gate, `--color h_lo h_hi`):
+    1. median of 5 depth frames, 5x5 median filter, back-project into the base frame with `T_cam_base`;
+    2. live RANSAC table plane (absorbs a slightly tilted table or base spacer);
+    3. robot removed by distance to its FK link polyline;
+    4. "top face" = height within ±6 mm of the cube edge **and** surface normal vertical (drops side faces,
+       flying pixels and the edges of other objects);
+    5. blob whose two fitted sides both match the cube edge; robust oriented-square fit gives centre and yaw
+       (mod 90°, in [−45°, 45°)); size and height checks set `ok`. Grasp code must refuse a detection that is
+       not `ok`.
+  - **Arm pose while localizing: `poses.observe`** (= ready panned 90° to the robot's LEFT, away from the
+    D415). In `ready`/`rest` the arm hides 27–35 % of the workspace from the camera; in `observe`, 0 %.
+  - Test (100 random cubes, distractor box on the table, D415-like depth noise + 2 % dropout + flying
+    pixels, `T_cam_base` deliberately off by 0.3° / 1.5 mm): found 100/100, all `ok`; xy error median
+    2.0 mm, p95 4.1, max 5.1 mm; yaw error median 0.4°, max 2.7°. Grasping from the estimate: 39/40 held.
+    Noise-free: 1.0 mm / 0.1°.
 
 ### 5.2b Alignment with official LeRobot / SO-101 resources (checked 2026-11-26)
 - **Robot model:** MJCF and URDF from TheRobotStudio/SO-ARM100, pinned commit (`setup_assets.py`).
@@ -339,8 +358,9 @@ cd ~/grip/hardware; export MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1
   gripper housing** (the side facing the D415 when the gripper points down). Measure the black square;
   if it isn't 40.0 mm, put the real size in `marker.size_m`.
 - **Workspace:** clear the table within 40 cm of the base. Robot base on the table surface.
-- **Cube:** measure its edge length (default in code: 30 mm; update `CUBE` in `sim/twin.py` and in the
-  config once known).
+- **Cube:** measure its edge length (default in code: 30 mm) and put it in `cube.edge_m` in
+  `config/cell.json` (also `CUBE` in `sim/twin.py`). A matte, non-black cube is best for D415 depth;
+  very shiny or black surfaces give holes.
 
 ### 5.5 Running order on hardware (each step must pass before the next)
 1. `python hardware/joint_check.py`
@@ -363,14 +383,18 @@ cd ~/grip/hardware; export MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1
      marker.
 3. Touch test: the fingertip goes to 5 points 2 cm above marked table spots; measure the error with a ruler
    (target < 5 mm).
-4. Cube localization (D415 depth: table-plane removal plus a colour mask, giving cube x, y, yaw), verified
-   against the touch test.
+4. Cube localization:
+   ```
+   python hardware/localize.py --watch     # arm pans to 'observe'; live overlay; move the cube around, q quits
+   ```
+   - Green square on the cube = `ok`. Check: put the cube on 3–4 ruler-measured spots and compare x, y
+     (target < 5 mm), rotate it and compare yaw. `table` should read within a few mm of 0.
+   - Commit and push `hardware/runs/cube_*`.
 5. First grasps at 50 % speed without perturbations, then tune the perturbation ranges so ~50 % hold
    (session 0, pre-registered rule).
 
 ### 5.6 Still to build (in this order)
-1. `cube_localize.py`: D415 depth plane fit + colour mask, giving cube pose in the base frame; tested in sim
-   with the rendered depth.
+1. ~~Cube localization~~ **done** (`localize.py`, see 5.2).
 2. `grasp_executor.py`: real version of `twin.grasp_trial`.
    - Each trial: localize, perturb, approach, close, lift, hold, label (D415 depth: cube top above the table
      after the lift), release, reset.
