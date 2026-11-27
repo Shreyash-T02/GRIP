@@ -5,6 +5,7 @@ gripper, whether the grasp will hold the cube. It started as the CSCI-467 projec
 due 2026-12-07. It is now being extended to a live system on our own robot (**GRIP-Live**).
 
 This file is the single source of truth for "where are we, why, and what's next". Keep it updated.
+The ordered plan for both machines (v2 finish + testing, new dataset, hardware, world model) is `ROADMAP.md`.
 
 ---
 

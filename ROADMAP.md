@@ -1,0 +1,224 @@
+# GRIP roadmap: finish v2 (DINOv2), test it properly, then the world-model proposal
+
+Written 2026-11-27. The course final is due **2026-12-07** (10 days).
+
+- This file is the order of work for both machines.
+- `HANDOFF.md` = what exists and why.
+- `hardware/WORKFLOW.md` = how the laptop and the server split the work.
+
+Machines:
+- **LAPTOP** = Windows, RTX 4060 8 GB. It has the robot, the D415, and later the D435.
+- **SERVER** = lab server, 2× RTX 5080 16 GB, 48 cores. On the server:
+  - **GPU0** = long v2 / DINOv2 jobs.
+  - **GPU1** = hardware-data jobs and, later, the world model.
+  - Always use `nice` and pin `CUDA_VISIBLE_DEVICES`.
+- **YOU** = work only a person can do: at the robot, writing, decisions.
+
+---
+
+## 0. The order and why
+
+1. **Part A (v2 / DINOv2)**
+   1. Finish the offline study: write it up, test it properly, reproduce it.
+   2. Test the model on **new data** recorded on our own SO-101. This is the real test of whether it works
+      outside the Alkatt lab.
+   3. Run it live (GRIP-Live).
+2. **Part B (the original world-model proposal)** reuses everything from Part A:
+   - the same robot and the same recorded trials;
+   - the same automatic labels and the same folds and metrics.
+
+   So the comparison "world model vs. GRIP" is fair and costs no new infrastructure.
+
+**What goes in the Dec 7 report:** Part A offline (complete) + hardware data and transfer results as far as
+they get. The closed-loop experiment and Part B come after Dec 7, unless the rubric needs them earlier.
+
+---
+
+## 1. Part A: how much of the DINOv2 work is left
+
+### 1.1 Done
+
+| Component | Where | Result |
+|---|---|---|
+| Data: 4 Alkatt eval sets, 1,830 closes, 1,412 eligible, 26 position groups | `pipeline/download_sources.py`, `segment_alkatt.py` | done |
+| Automatic labels: gripper stall, OWLv2 wrist "cube in hand", timing, Dawid–Skene | `pipeline/*_rule.py`, `label_model.py` | holdout acc 0.983, κ 0.934; real attempts 0.966 |
+| Label freeze + human-label validation (353 decisions, dev/holdout) | `splits/labels_v2_freeze.json`, `label_audit.py` | done, hashes frozen |
+| Features: DINOv2-B and ResNet18, 3 cameras × 16 frames, causal | `pipeline/features_v2.py` | done |
+| Models: tmv transformer, multi-view LogReg, midterm recipe, constant | `pipeline/train_v2.py` | tmv AUROC 0.940 (all), 0.845 (real attempts) |
+| Pre-registration, grouped 5-fold CV, cluster bootstrap | `splits/protocol_v2.json` | done |
+| Ablations (cameras, encoder, inputs, shuffled labels), horizon sweep | `results/v2/` | done |
+| Addendum A1–A7: honest subset, calibration, fold seeds, cross-policy/position, label noise, saliency, abort monitor | `results/v2/addendum/` | done |
+| Error analysis, 11 figures | `error_analysis_v2.py`, `report/figs_v2/` | done |
+
+### 1.2 Still to do
+
+| # | Item | Needed for | Effort | Who / where |
+|---|---|---|---|---|
+| A1 | **Reproduce from a clean clone:** re-run `logs/RUN_COMMANDS.md`; the headline numbers must match | report (credibility) | 0.5 day GPU, unattended | SERVER GPU0 |
+| A2 | **Automated tests:** a `tests/` folder (see 2.1) with fold leakage, causality, label-freeze hashes and metric code | report + safety for later changes | 0.5 day | SERVER (CPU) |
+| A3 | **External public test set:** look for one more public SO-101 eval dataset with real failures (Megamix has none). If one exists, run the frozen labels and the frozen tmv on it zero-shot | report (generalization) | 0.5–1 day | SERVER GPU0 |
+| A4 | **Report text** + tables from `results/v2`, reproducibility README | **report: the main deliverable** | 3–4 days | YOU write, SERVER drafts tables/figures |
+| A5 | **Own-robot data** (GRIP-Live sessions) → exporter into the v2 feature format | test on new data | 1 day code | SERVER |
+| A6 | **Transfer evaluation on own data:** zero-shot, fine-tune, from scratch, + depth tokens | the real test | 1–2 days | SERVER GPU1 |
+| A7 | **Live monitor** (DINOv2 ring buffer + tmv + Platt, abort/retry) | demo | 2 days code + laptop check | SERVER writes, LAPTOP runs |
+| A8 | **Closed-loop experiment** A/B/C/D (pre-registered) | demo + strongest claim | 2–3 robot days | LAPTOP + YOU, SERVER analyses |
+
+- **Must finish for Dec 7:** A1, A2, A4, plus whatever of A5–A6 the data allows.
+- **Nice to have for Dec 7:** A3.
+- **After Dec 7:** A7, A8. They need the D435 and a trained own-data model.
+
+**The main risk for transfer:** v2 showed the wrist camera carries most of the signal (no wrist: 0.696).
+- Until the D435 arrives, own-data models use the D415 view (+ depth).
+- Expect a weaker scene-only number. Report it honestly as the "no wrist camera" setting.
+- When the D435 arrives, compare wrist vs scene on the same sessions.
+
+---
+
+## 2. Testing: what "tested properly" means
+
+### 2.1 Offline (server, automatic)
+
+| Test | What it checks | Pass |
+|---|---|---|
+| T1 Reproduction | headline AUROCs re-computed from cached features and from raw video | within ±0.005 of the reported values |
+| T2 Fold leakage | no episode / position group in two folds; both classes in every fold | assert |
+| T3 Causality | every feature frame timestamp < t_close − h | assert on all attempts |
+| T4 Label freeze | the label CSV and rule files match the hashes in `labels_v2_freeze.json` | assert |
+| T5 Metrics | AUROC / bootstrap / ECE code against `sklearn` on synthetic data | assert |
+| T6 Negative controls | shuffled labels ≈ 0.5; constant model ≈ 0.5 | in range |
+| T7 Stability | 5 fold assignments (A3 of the addendum) | already done: 0.936 ± 0.006 |
+
+### 2.2 New data (own SO-101)
+
+| Test | What it checks |
+|---|---|
+| T8 Label validity | vision label vs gripper-stall label vs **your eye**. Check 50 trials by hand from the recorded video: agreement, plus each disagreement explained. This is the only human check, on our own new data |
+| T9 Recording integrity | `watch_runs.py`: no dropped frames, all phases present, tick timing |
+| T10 Zero-shot transfer | frozen Alkatt tmv → own trials, by session, with bootstrap CIs |
+| T11 Own-data models | grouped CV by **session** (not by trial), pre-registered in `splits/protocol_live.json` *before* the models are run |
+| T12 Perturbation sanity | P(held) falls with offset size; the model's p(held) should follow it |
+| T13 Replay test of the live monitor | feed recorded trials through the live code: it must give the same p(held) as the offline code (max abs diff < 1e-3) |
+| T14 Latency | live monitor per frame on the RTX 4060: p99 < 33 ms |
+
+### 2.3 Hardware (each step before the next; HANDOFF 5.5 / 5.7)
+
+All of these run in `--sim` on the server first, then on the laptop slowly: joint check → calibration
+verify → localization against a ruler → nominal grasps → perturbed grasps → speed ramp.
+
+---
+
+## 3. The new dataset (own SO-101)
+
+| Item | Plan |
+|---|---|
+| Size | ≥ 1,000 trials in sessions of 50 (≈ 20 sessions). The original proposal had 150 local attempts; this is about 7× that |
+| Mix | target held ≈ 50–65 % via the perturbation ranges (sim gives 58–67 %) |
+| Variety between sessions | lighting (lamp on/off, time of day), cube start area, background clutter, later 2–3 cube colours |
+| Cameras | phase 1: D415 only (RGB + depth). Phase 2: D415 + D435 wrist; record ≥ 400 trials there |
+| Per trial | scene mp4, depth npz, (wrist mp4), 30 Hz joints + commands, phase times, perturbation, vision + stall labels |
+| Split | by session; 20 % of sessions held out completely and touched once at the end |
+| Format | own folders (now) + an exporter to LeRobot dataset format (needed for Part B and for sharing) |
+| Storage | ~6 MB/trial (D415) → ~10 GB total; server disk has 1.4 TB |
+
+---
+
+## 4. Sequence: who does what, and what runs at the same time
+
+Each row is one block. Rows in the same block run **in parallel**. Dates are targets.
+
+### Block 1: Nov 27–29 (bring-up + v2 verification)
+
+| LAPTOP + YOU | SERVER GPU0 | SERVER GPU1 / CPU | YOU (desk) |
+|---|---|---|---|
+| H0 `git pull`, env (HANDOFF 5.3), SSH key + `GRIP_SERVER` (WORKFLOW) | A1 clean-clone reproduction (unattended) | A2 tests T2–T6 | send the **report rubric** |
+| H1 `lerobot-calibrate`, COM port + D415 serial into cell.json | | A5 exporter: trials → v2 feature format (tested on sim sessions) | report outline |
+| H2 `joint_check.py` (real) | | | measure the **cube edge** → `cube.edge_m` |
+| H3 marker on the gripper, D415 clamped, `calibrate.py` collect/solve/verify/apply | | | |
+| H4 `localize.py --watch` against a ruler (target ≤ 5 mm) | | | |
+
+*Gate:* calibration verify and the ruler check pass. Without them, no grasps.
+
+### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
+
+| LAPTOP + YOU | SERVER GPU0 | SERVER GPU1 / CPU | YOU (desk) |
+|---|---|---|---|
+| H5 `grasp_executor --n 5 --no-pert --speed 15` | A3 external public dataset (search + zero-shot) | `watch_runs --follow` during every session | write methods + labels sections |
+| H6 label-tuning session: 20 perturbed trials; you note held/not held → set `grip_empty_max` | A4 tables/figures for the report | T8 label check from the video, after H6 | |
+| H7 collection sessions S1–S4 (D415, 50 each, speed ramp 15 → 30) with `sync_runs.py` running | | DINOv2 features of new trials (nightly) | |
+
+*Gate:* labels agree with you on ≥ 95 % of the T8 trials. If not, fix the thresholds and re-label from the
+recordings. The recordings keep everything needed.
+
+### Block 3: Dec 3–5 (results on new data + report draft)
+
+| LAPTOP + YOU | SERVER GPU0 | SERVER GPU1 / CPU | YOU (desk) |
+|---|---|---|---|
+| H7 sessions S5–S10 (vary the lighting / area) | A6 write + freeze `protocol_live.json` **before** running models | A6 zero-shot (T10), scene-only from scratch, + depth tokens (T11, T12) | write results + addendum |
+| | report figures for the hardware section | | |
+
+### Block 4: Dec 6–7 (freeze + submit)
+
+- SERVER: final numbers, figure check, reproducibility README.
+- YOU: polish and submit.
+- LAPTOP: keep collecting if time allows. It does not affect the report.
+
+### Block 5: after Dec 7 (wrist camera, live, closed loop)
+
+| LAPTOP + YOU | SERVER |
+|---|---|
+| H8 D435 on the mount; serial into cell.json; slow first runs watching the wrist near the shoulder (collision model margin) | update the twin's mount if needed; sim collision re-test |
+| H9 sessions with both cameras (≥ 400 trials) | wrist vs scene, transfer of the Alkatt wrist model (T10 again) |
+| H10 copy the model; run the live monitor in **dry mode** (predicts, never aborts) for 2 sessions | A7 live monitor code; T13 replay test; Platt on own data; pick τ |
+| H11 T14 latency on the laptop | |
+| H12 closed-loop A/B/C/D, randomized blocks (2–3 robot days) | pre-register `protocol_closed_loop.json`; analysis + bootstrap |
+| H13 demo rehearsal + backup video | backup video with the offline p(held) curves |
+
+---
+
+## 5. Part B: the world-model proposal (starts after Part A's own-data results)
+
+Original proposal: a video world model (Visionary) that "imagines" the grasp before it happens.
+- Training data: Megamix + ~150 local attempts.
+- Input: a fixed RealSense RGB view.
+
+What changed since: we have ~7× more local attempts, automatic labels, the same view (D415) and a strong
+discriminative baseline (GRIP tmv) on exactly the same trials.
+
+### 5.1 Done for Part B already (from Part A)
+
+- the fixed scene-camera stream (D415) at 30 Hz, synced with commanded actions → the action-conditioned input
+  a world model needs;
+- exact t_close, perturbation and outcome label for every trial → a clean target;
+- grouped folds, metrics, bootstrap code, and the GRIP baseline numbers to compare against;
+- the Megamix audit (no failures, so it is only useful as dynamics / pretraining data).
+
+### 5.2 Steps
+
+| # | Step | Output | Where |
+|---|---|---|---|
+| B0 | **Pin down the model:** the exact Visionary paper, code, checkpoint, license; its input (resolution, context frames, action format); GPU memory and speed. Fallback if not runnable: an open action-conditioned video model of similar size | `worldmodel/README.md` with the decision | SERVER GPU1 (can start in Block 3 as a 1-day spike; it de-risks Part B) |
+| B1 | Data adapter: Alkatt + own trials (+ Megamix) → the model's format (via the LeRobot exporter) | `worldmodel/data.py` + format test | SERVER CPU |
+| B2 | **Zero-shot imagination:** frames up to t_close − h + the planned actions → generated future frames → outcome read by the *same* automatic labeller as for real frames → p(held) | AUROC on the same folds as tmv | SERVER GPU1 |
+| B3 | **Fine-tune** on Megamix + Alkatt + own training sessions (LoRA / partial if it doesn't fit 16 GB; both GPUs if needed) | fine-tuned checkpoint; video metrics on held-out sessions (PSNR / LPIPS / FVD) | SERVER GPU0+1 |
+| B4 | **Head-to-head:** world model vs GRIP tmv vs hybrid (world-model rollout features into tmv) | paired AUROC differences with CIs, calibration | SERVER |
+| B5 | **Counterfactual grasp choice, offline:** for real trials, imagine K candidate offsets and check whether the predicted-best one matches the real outcomes (we know them for the executed offsets) | "would it have picked a holding grasp?" rate | SERVER |
+| B6 | Optional, on hardware: before each grasp the server imagines K candidates and the laptop executes the best one; compare with random offsets. **Between trials only** (latency), never inside the 30 Hz loop | success rate with vs without | LAPTOP + SERVER |
+| B7 | Write-up: pre-registered protocol, results, cost (GPU-seconds per prediction vs ms for tmv) | report section / paper | YOU + SERVER |
+
+Testing for Part B, with the same rules as Part A:
+- pre-register before running;
+- fold by session;
+- held-out sessions touched once;
+- shuffled-label control;
+- read the generated-outcome labels with the frozen labeller;
+- check by eye 30 generated clips against the real ones.
+
+---
+
+## 6. Open items needed from YOU
+
+1. **The final-report rubric** (it decides how much hardware goes into the Dec 7 report).
+2. The cube edge length.
+3. The Visionary reference you meant in the proposal (paper or link), for B0.
+4. When the D435 arrives, its serial and a photo of the mount (to check the collision model).
+5. Whether to keep the AI-use disclosure in the midterm `.tex` (recommended: keep).

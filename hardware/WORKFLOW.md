@@ -2,6 +2,7 @@
 
 Read this first on either machine, whether you are a person or an AI assistant.
 - Everything about the robot itself (setup, run order, safety) is in `../HANDOFF.md` section 5.
+- The ordered task list (what to do next, per machine) is `../ROADMAP.md`.
 - This file says **which machine does what**, how data moves between them, and how to demo.
 
 ## The rule in one line
