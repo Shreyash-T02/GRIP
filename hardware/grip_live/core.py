@@ -11,7 +11,7 @@ from .kin import Arm, load_model, ARM, min_jerk
 
 HW = Path(__file__).resolve().parents[1]
 CFG = HW / "config" / "cell.json"
-G_LO, G_HI = -0.17453, 1.74533          # sim gripper joint range [rad]
+from .jointmap import JointMap, G_LO, G_HI   # noqa: F401  (MuJoCo-free; also used by the server pipeline)
 
 
 def load_cfg(path=CFG):
@@ -20,24 +20,6 @@ def load_cfg(path=CFG):
 
 def save_cfg(cfg, path=CFG):
     Path(path).write_text(json.dumps(cfg, indent=2) + "\n")
-
-
-class JointMap:
-    """LeRobot so101_follower (use_degrees=True: arm in degrees, gripper 0..100) <-> sim radians."""
-
-    def __init__(self, jm):
-        self.sign = np.array(jm["sign"], float); self.off = np.radians(np.array(jm["offset_deg"], float))
-        self.gc, self.go = float(jm["gripper_closed"]), float(jm["gripper_open"])
-
-    def to_sim(self, deg5, grip):
-        q = self.sign * np.radians(np.asarray(deg5, float)) + self.off
-        g = G_LO + (grip - self.gc) / (self.go - self.gc) * (G_HI - G_LO)
-        return np.r_[q, g]
-
-    def to_real(self, q6):
-        deg = np.degrees((np.asarray(q6[:5], float) - self.off) * self.sign)
-        grip = self.gc + (q6[5] - G_LO) / (G_HI - G_LO) * (self.go - self.gc)
-        return deg, float(np.clip(grip, min(self.gc, self.go), max(self.gc, self.go)))
 
 
 class SafetyError(RuntimeError):
