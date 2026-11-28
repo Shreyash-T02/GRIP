@@ -132,7 +132,7 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
 |---|---|---|---|
 | H0 `git pull`, env (HANDOFF 5.3), SSH key + `GRIP_SERVER` (WORKFLOW) | A1 clean-clone reproduction (unattended) | A2 tests T2–T6 | send the **report rubric** |
 | H1 `lerobot-calibrate`, COM port + D415 serial into cell.json | | A5 exporter: trials → v2 feature format (tested on sim sessions) | report outline |
-| H2 `joint_check.py` (real) | | | measure the **cube edge** → `cube.edge_m` |
+| H2 `joint_check.py` (real) | | | ✅ cube edge 30 mm (set 2026-11-27) |
 | H3 marker on the gripper, D415 clamped, `calibrate.py` collect/solve/verify/apply | | | |
 | H4 `localize.py --watch` against a ruler (target ≤ 5 mm) | | | |
 
