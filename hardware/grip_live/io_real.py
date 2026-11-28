@@ -4,20 +4,34 @@ Same interface as io_sim: read() / write(q6) / sleep(dt) / close() in SIM radian
 read() -> (rgb uint8 HxWx3, depth_m float32 HxW or None), K (3x3), dist (5,).
 """
 import time, types
+from pathlib import Path
 import numpy as np
 import cv2
 
 from .core import JointMap
 from .kin import ARM
+from .voltage import VoltageGuard, VoltageError  # noqa: F401  (VoltageError re-exported for scripts)
 
 MOTORS = ARM + ["gripper"]
 
 
 def _safe_configure(self):
-    """LeRobot's configure() plus: set Goal_Position = Present_Position BEFORE torque is re-enabled, so a stale
-    goal from an earlier session (arm moved by hand since) cannot make the arm jump."""
+    """LeRobot 0.6.1 configuration with calibration validation and raw goal-position seeding.
+    Enable torque only after every configuration operation succeeds; failures leave torque off."""
     from lerobot.motors.feetech import OperatingMode
-    with self.bus.torque_disabled():
+    # Reject a missing/mismatched calibration before any settings or torque changes.
+    if not self.bus.is_calibrated:
+        raise RuntimeError("Motor calibration differs from the saved calibration; refusing torque enable")
+    profiles = getattr(self, "_grip_motor_profiles", {})
+    for name, profile in profiles.items():
+        if name not in self.bus.motors:
+            raise ValueError(f"Unknown motor profile: {name}")
+        if not 1 <= profile["acceleration"] <= 254 or not 1 <= profile["speed_ticks_s"] <= 50:
+            raise ValueError(f"Invalid conservative motor profile for {name}")
+        if not self.bus.read("Phase", name, normalize=False) & 4:
+            raise RuntimeError(f"{name}: speed unit is not ticks/second")
+    self.bus.disable_torque()
+    try:
         self.bus.configure_motors()
         for motor in self.bus.motors:
             self.bus.write("Operating_Mode", motor, OperatingMode.POSITION.value)
@@ -28,8 +42,15 @@ def _safe_configure(self):
                 self.bus.write("Max_Torque_Limit", motor, 500)
                 self.bus.write("Protection_Current", motor, 250)
                 self.bus.write("Overload_Torque", motor, 25)
-        pos = self.bus.sync_read("Present_Position")
-        self.bus.sync_write("Goal_Position", pos)
+        for name, profile in profiles.items():
+            self.bus.write("Acceleration", name, profile["acceleration"], normalize=False)
+            self.bus.write("Goal_Velocity", name, profile["speed_ticks_s"], normalize=False)
+        pos = self.bus.sync_read("Present_Position", normalize=False)
+        self.bus.sync_write("Goal_Position", pos, normalize=False)
+        self.bus.enable_torque()
+    except BaseException:
+        self.bus.disable_torque()
+        raise
 
 
 class RealIO:
@@ -41,20 +62,50 @@ class RealIO:
         if lerobot.__version__ != "0.6.1":     # _safe_configure mirrors 0.6.1's SOFollower.configure()
             raise RuntimeError(f"tested with lerobot 0.6.1, found {lerobot.__version__}; re-check io_real._safe_configure")
         rc = cfg["robot"]
+        calibration_dir = rc.get("calibration_dir")
+        if calibration_dir is not None:
+            calibration_dir = Path(calibration_dir)
+            if not calibration_dir.is_absolute():
+                calibration_dir = (Path(__file__).resolve().parents[1] / calibration_dir).resolve()
+            if not (calibration_dir / f"{rc['id']}.json").is_file():
+                raise FileNotFoundError(f"Missing calibration for {rc['id']} in {calibration_dir}")
         self.jm = JointMap(cfg["jointmap"])
-        self.robot = SO101Follower(SO101FollowerConfig(port=rc["port"], id=rc["id"], use_degrees=True,
+        self.robot = SO101Follower(SO101FollowerConfig(port=rc["port"], id=rc["id"], calibration_dir=calibration_dir, use_degrees=True,
                                                        max_relative_target=float(rc["max_relative_target_deg"]),
                                                        disable_torque_on_disconnect=True))
+        self.robot._grip_motor_profiles = rc.get("motor_profiles", {})
+        self.vguard = VoltageGuard(cfg.get("voltage"), log=self._vlog); self._nwrite = 0
         self.robot.configure = types.MethodType(_safe_configure, self.robot)
-        self.robot.connect(calibrate=False)
-        if not self.robot.is_calibrated:
-            self.robot.disconnect(); raise RuntimeError("arm not calibrated: run lerobot-calibrate first (same --robot.id)")
+        try:
+            self.robot.connect(calibrate=False)
+            if not self.robot.is_calibrated:
+                raise RuntimeError("arm not calibrated: run lerobot-calibrate first (same --robot.id)")
+            self.check_voltage()                                         # before any motion
+        except BaseException:
+            if self.robot.bus.is_connected:
+                self.robot.bus.disconnect(disable_torque=True)
+            raise
 
     # raw LeRobot units: arm degrees, gripper 0..100
     def read_raw(self):
         p = self.robot.bus.sync_read("Present_Position"); return np.array([p[m] for m in ARM]), float(p["gripper"])
 
+    def _vlog(self, e):
+        print(f"[voltage] {e['kind']}: " + ", ".join(f"{k}={v:.2f}" if isinstance(v, float) else f"{k}={v}"
+                                                   for k, v in e.items() if k not in ("kind", "t")), flush=True)
+
+    def read_voltage(self):
+        """{motor: V}. Present_Voltage is one byte in 0.1 V units."""
+        return {m: v / 10.0 for m, v in self.robot.bus.sync_read("Present_Voltage", normalize=False).items()}
+
+    def check_voltage(self):
+        """Raises VoltageError on a real sag (grip_live/voltage.py). Events are kept in self.vguard.events."""
+        self.vguard.check(self.read_voltage())
+
     def write_raw(self, deg5, grip):
+        self._nwrite += 1                                                # every check_every-th command (10 Hz at
+        if self.vguard.pending or self._nwrite % self.vguard.check_every == 0:   # 30 fps), every one while suspect
+            self.check_voltage()                                         # raises BEFORE the command is sent
         a = {f"{m}.pos": float(v) for m, v in zip(ARM, deg5)}; a["gripper.pos"] = float(grip)
         self.robot.send_action(a)
 

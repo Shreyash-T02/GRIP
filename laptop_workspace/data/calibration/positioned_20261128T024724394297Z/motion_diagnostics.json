@@ -1,0 +1,282 @@
+[
+  {
+    "joint": "elbow_flex",
+    "start_degrees": 97.45054945054945,
+    "target_degrees": 96.57142857142857,
+    "samples": [
+      {
+        "time": 1795834053.19672,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834053.3081806,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834053.417067,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834053.5188966,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 0,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834053.6327705,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834053.7424192,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834053.8517504,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834053.9603574,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.062531,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.1768966,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 0,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.2835343,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 0,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.3948388,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.5057049,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.6153462,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795834054.7246628,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.833091,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834054.9428961,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.0494277,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.157025,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.2616136,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.3768811,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.4823723,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.5904846,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.7034454,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795834055.812538,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834055.917226,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.02767,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 0,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.138718,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.252396,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.3628068,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.4717515,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 0,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.578629,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.6857433,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.7981117,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834056.9076235,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 0,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834057.0187316,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834057.1287105,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 0,
+        "load_raw": 36,
+        "voltage_raw": 72
+      },
+      {
+        "time": 1795834057.2362816,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 70
+      },
+      {
+        "time": 1795834057.3461678,
+        "position_degrees": 97.45054945054945,
+        "current_raw": 1,
+        "load_raw": 36,
+        "voltage_raw": 72
+      }
+    ]
+  }
+]

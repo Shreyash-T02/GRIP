@@ -1,0 +1,1304 @@
+[
+  {
+    "source": "scripts/calibration/capture_manual_pose.py",
+    "stored": "scripts/calibration/capture_manual_pose.py",
+    "sha256": "57b25911d8a29af226a4f1953a063e4af32e4fc46d738623eff8818ffc809690",
+    "bytes": 5383
+  },
+  {
+    "source": "scripts/calibration/check_recovered_mapping.py",
+    "stored": "scripts/calibration/check_recovered_mapping.py",
+    "sha256": "5aa5bf36f9857256269c41977395236f1c2640813029e5f68ff349582afed7fd",
+    "bytes": 2894
+  },
+  {
+    "source": "scripts/calibration/check_rest_servo.py",
+    "stored": "scripts/calibration/check_rest_servo.py",
+    "sha256": "fad1f53884695941e4e31828a34592a5af32bff68d45d62b6aad9e5e9e6c7937",
+    "bytes": 2641
+  },
+  {
+    "source": "scripts/calibration/guided_calibration.py",
+    "stored": "scripts/calibration/guided_calibration.py",
+    "sha256": "3a077d035e7fd766f3decb871e4b2b24e26f5786d14ecda615bd96796ce71d24",
+    "bytes": 5520
+  },
+  {
+    "source": "scripts/calibration/pose_sequence.py",
+    "stored": "scripts/calibration/pose_sequence.py",
+    "sha256": "1375ba7b1a406cdb0e816b52465a3758300c5ac1a1f63aa3b1dcb28d9560d659",
+    "bytes": 29071
+  },
+  {
+    "source": "scripts/calibration/pose_sequence_request.py",
+    "stored": "scripts/calibration/pose_sequence_request.py",
+    "sha256": "e4fba98a6fc3041c47e7b519b111ba27567c514745eab8d7b944cd0efec19347",
+    "bytes": 965
+  },
+  {
+    "source": "scripts/calibration/rebuild_after_calibration.py",
+    "stored": "scripts/calibration/rebuild_after_calibration.py",
+    "sha256": "7932f41a0b618a65d14a89dc2718f8aeece4bd87ab8f8098fa40b8617a20c981",
+    "bytes": 4388
+  },
+  {
+    "source": "scripts/calibration/rest_transition.py",
+    "stored": "scripts/calibration/rest_transition.py",
+    "sha256": "fa5e4047120b203ccd2b2c1d412b335a081403b7e096367da6311e85c224172e",
+    "bytes": 14008
+  },
+  {
+    "source": "scripts/calibration/run_auto_30.py",
+    "stored": "scripts/calibration/run_auto_30.py",
+    "sha256": "1c578c65d036354597802a65e3cec5afea56bc31b97cb2d8d912fb7083f8d152",
+    "bytes": 783
+  },
+  {
+    "source": "scripts/calibration/test_automatic_sequence.py",
+    "stored": "scripts/calibration/test_automatic_sequence.py",
+    "sha256": "7f1203f5e4629448a65d985bd9a1eeaafe8a9dd55c2b88d3c2838ce021b489ab",
+    "bytes": 7377
+  },
+  {
+    "source": "scripts/calibration/test_elbow_rest_drive.py",
+    "stored": "scripts/calibration/test_elbow_rest_drive.py",
+    "sha256": "c3a62fd78e11c56205ceadd71d14a3def342702bcee16257fff68ac50505af2c",
+    "bytes": 7477
+  },
+  {
+    "source": "scripts/calibration/test_first_transition.py",
+    "stored": "scripts/calibration/test_first_transition.py",
+    "sha256": "f99dab4872e78c47abfbb28ad4d5ea3435d9b8ceb379c2b38ec7d87aa58d8778",
+    "bytes": 3972
+  },
+  {
+    "source": "scripts/calibration/test_pose_sequence.py",
+    "stored": "scripts/calibration/test_pose_sequence.py",
+    "sha256": "c1453edcb135b60bf70184ff628c864b6ed503b1b56d9964656c69ded69b9f93",
+    "bytes": 7498
+  },
+  {
+    "source": "scripts/calibration/test_rebuilt_plan.py",
+    "stored": "scripts/calibration/test_rebuilt_plan.py",
+    "sha256": "97c91f2eb45951a451124ff2d8194f4852ce2c79fc8a3490031bcea1163adf1d",
+    "bytes": 3157
+  },
+  {
+    "source": "scripts/calibration/test_wrist_integral.py",
+    "stored": "scripts/calibration/test_wrist_integral.py",
+    "sha256": "125dd5c501d9928e51d961863115c52f065da552a6e20185b739978b80cc2331",
+    "bytes": 7817
+  },
+  {
+    "source": "scripts/calibration/test_wrist_roll_integral.py",
+    "stored": "scripts/calibration/test_wrist_roll_integral.py",
+    "sha256": "8811c1aa24a9d633a694e145c90fdc07efdf0f1e3ed60f9dbc2d1183ea4c81f5",
+    "bytes": 323
+  },
+  {
+    "source": "scripts/calibration/verify_calibration.py",
+    "stored": "scripts/calibration/verify_calibration.py",
+    "sha256": "65efb24a2a71cbc9a0fc156d39a609a9dc6a295ee87754a5f779bb57e1902df0",
+    "bytes": 1250
+  },
+  {
+    "source": "scripts/diagnostics/check_arm.py",
+    "stored": "scripts/diagnostics/check_arm.py",
+    "sha256": "8aa49b4864ff97896f5f730c663909c2a648094e1c86df4591ec39fcff079dc8",
+    "bytes": 564
+  },
+  {
+    "source": "scripts/diagnostics/check_d415_depth.py",
+    "stored": "scripts/diagnostics/check_d415_depth.py",
+    "sha256": "9b6e3b1211fe8b8ee83c490f0e9c2a5f3548dce4a2793ca8eeb8ed749b3c0023",
+    "bytes": 1882
+  },
+  {
+    "source": "scripts/diagnostics/check_repo_camera.py",
+    "stored": "scripts/diagnostics/check_repo_camera.py",
+    "sha256": "529512423b1fe22cb35465ad5c5e92826cb29cdcfdfd7e3f800c13cda5566cd5",
+    "bytes": 600
+  },
+  {
+    "source": "scripts/diagnostics/check_setup.py",
+    "stored": "scripts/diagnostics/check_setup.py",
+    "sha256": "761efcd41796439d7b86e21174e3e71229a09355415addf45c4f6fee30142587",
+    "bytes": 1830
+  },
+  {
+    "source": "scripts/diagnostics/check_voltage_packets.py",
+    "stored": "scripts/diagnostics/check_voltage_packets.py",
+    "sha256": "c4b5281d79c0aa36edd8e72856597c96cbcade0f38d1a24f714628a70c69d9e8",
+    "bytes": 3139
+  },
+  {
+    "source": "scripts/diagnostics/detect_cube.py",
+    "stored": "scripts/diagnostics/detect_cube.py",
+    "sha256": "e99c3a4bb6f68e40be333de7e892caf1fcb6aaa0c8cb5a0ce464c024b095c943",
+    "bytes": 4738
+  },
+  {
+    "source": "scripts/diagnostics/diagnose_shaking.py",
+    "stored": "scripts/diagnostics/diagnose_shaking.py",
+    "sha256": "d7450fce70f1c9853ec88b8246053ea5a053f838d7c2b50a84044e08adc38196",
+    "bytes": 1232
+  },
+  {
+    "source": "scripts/diagnostics/monitor_idle_voltage.py",
+    "stored": "scripts/diagnostics/monitor_idle_voltage.py",
+    "sha256": "d3f077cee7a9f35ace9a6d815386175281ba7ccfcddd68275eba30c7f74ccc93",
+    "bytes": 2725
+  },
+  {
+    "source": "scripts/diagnostics/render_current_pose.py",
+    "stored": "scripts/diagnostics/render_current_pose.py",
+    "sha256": "8d4cc6846a15ef1a7cf6859b51e35d40735ad0bf575b76bc05771dc207219fab",
+    "bytes": 1659
+  },
+  {
+    "source": "scripts/markers/make_marker.py",
+    "stored": "scripts/markers/make_marker.py",
+    "sha256": "bcd24e1bd56ab43b9f77a3972207d83afa507b74b644c5258d0961bf9cca10aa",
+    "bytes": 2617
+  },
+  {
+    "source": "scripts/motion/test_joint_motion.py",
+    "stored": "scripts/motion/test_joint_motion.py",
+    "sha256": "262ced18693ad50d2c8b37d8a736f05032b7e0d10267b0b058aa41a62ed750db",
+    "bytes": 253
+  },
+  {
+    "source": "scripts/motion/test_shoulder_profile.py",
+    "stored": "scripts/motion/test_shoulder_profile.py",
+    "sha256": "0203053f274f909941604d1e2cda70d904d55b19d47d66fe3f0e0a935b064116",
+    "bytes": 10743
+  },
+  {
+    "source": "docs/automatic-calibration.md",
+    "stored": "docs/automatic-calibration.md",
+    "sha256": "5638931f165133acb3115873471a78d98079a9b66209a242dad747c3b2fe3154",
+    "bytes": 3703
+  },
+  {
+    "source": "docs/elbow-rest-diagnosis.md",
+    "stored": "docs/elbow-rest-diagnosis.md",
+    "sha256": "c3c32d9bc8100a8907de0c1b7064bbe3bd1b5f54a02ca2861c7328d067ec2018",
+    "bytes": 2376
+  },
+  {
+    "source": "docs/joint-test-status.md",
+    "stored": "docs/joint-test-status.md",
+    "sha256": "ad2b979044e986d831cc09c641276fc9c7447e3db649980b2827a8f8fd1a7dd6",
+    "bytes": 1707
+  },
+  {
+    "source": "docs/lerobot-061-setup.md",
+    "stored": "docs/lerobot-061-setup.md",
+    "sha256": "65b2c991aa4e2a91a0209fed367bb446fb1d9c270b3c8083333e53685ce7c505",
+    "bytes": 3561
+  },
+  {
+    "source": "docs/perception-setup.md",
+    "stored": "docs/perception-setup.md",
+    "sha256": "40c469a46d1e45b3b79e689269278f1c8a74bf4f75dce196e2693733115c9d88",
+    "bytes": 2629
+  },
+  {
+    "source": "docs/positioned-calibration.md",
+    "stored": "docs/positioned-calibration.md",
+    "sha256": "d077644823207a5ebd95823399ed6d0d50572bc6151f59d53efc006a23ebcfc1",
+    "bytes": 6244
+  },
+  {
+    "source": "docs/shaking-investigation.md",
+    "stored": "docs/shaking-investigation.md",
+    "sha256": "c261728c368b4771302abbaf960af402b166356f7f3161071fd6166d1dfa7f9c",
+    "bytes": 2910
+  },
+  {
+    "source": "docs/voltage-dip-investigation.md",
+    "stored": "docs/voltage-dip-investigation.md",
+    "sha256": "1f0bceaa2badd7f7f56cf93bb1b6f40225524319de8a821a247579d2933076ab",
+    "bytes": 3490
+  },
+  {
+    "source": "docs/wrist-rotation-undershoot.md",
+    "stored": "docs/wrist-rotation-undershoot.md",
+    "sha256": "22a1a9bfd151dee78a6c131f327e75fd2b69caf2532af732fc997ec0fda57800",
+    "bytes": 2040
+  },
+  {
+    "source": "docs/wrist-undershoot.md",
+    "stored": "docs/wrist-undershoot.md",
+    "sha256": "068a2588556d12a015901a85854ca02e49e65805ec648d59dec1c52a3c217313",
+    "bytes": 2295
+  },
+  {
+    "source": "docs/archive/README-before-organization.md",
+    "stored": "docs/archive/README-before-organization.md",
+    "sha256": "ac4102d1b240b6ab3c8cc5fc72c267216d016c0c8f9c369748c9d1d4346c635f",
+    "bytes": 2729
+  },
+  {
+    "source": "config/hardware.json",
+    "stored": "config/hardware.json",
+    "sha256": "03a733906d8fb8f1dedec391598f96fe2709ab43715f915eb2ca349659bf75e8",
+    "bytes": 456
+  },
+  {
+    "source": "config/calibration/grip_so101_follower.json",
+    "stored": "config/calibration/grip_so101_follower.json",
+    "sha256": "2d4c8aec518198d4c5e42b359bea27654c204ed7826f80cc9d8f3b0071245713",
+    "bytes": 958
+  },
+  {
+    "source": "config/calibration/grip_so101_motor_readback_20261128T004622Z.json",
+    "stored": "config/calibration/grip_so101_motor_readback_20261128T004622Z.json",
+    "sha256": "0ef5acb46b30122a901054b23105d4b0b7aca319b17786807ecd3fc223110371",
+    "bytes": 815
+  },
+  {
+    "source": "config/calibration/pose_sequence_30.json",
+    "stored": "config/calibration/pose_sequence_30.json",
+    "sha256": "af5ee2a8276db676b8149ea9a488cecab70ec9aa892729ed9b481223a179f1d0",
+    "bytes": 25308
+  },
+  {
+    "source": "config/calibration/recovered_mapping_review.json",
+    "stored": "config/calibration/recovered_mapping_review.json",
+    "sha256": "e446a4291f5f39d9039e2277ef6594ef8260830d7f27e1f7051baf2696dd8ec1",
+    "bytes": 2966
+  },
+  {
+    "source": "config/poses/rest_folded.json",
+    "stored": "config/poses/rest_folded.json",
+    "sha256": "50897956770097d620d6dcf45334c569e824e64ceeb749ad0d6a562ba37ff629",
+    "bytes": 1289
+  },
+  {
+    "source": "config/poses/rest_folded_20261128T021237Z.json",
+    "stored": "config/poses/rest_folded_20261128T021237Z.json",
+    "sha256": "a57b640cef8fbcee995e9b3b25715d8c82b165d23a385811429e9004ce9a2b1f",
+    "bytes": 1537
+  },
+  {
+    "source": "config/poses/rest_folded_20261128T032453Z.json",
+    "stored": "config/poses/rest_folded_20261128T032453Z.json",
+    "sha256": "50897956770097d620d6dcf45334c569e824e64ceeb749ad0d6a562ba37ff629",
+    "bytes": 1289
+  },
+  {
+    "source": "config/poses/rest_folded_before_20261128T032453Z.json",
+    "stored": "config/poses/rest_folded_before_20261128T032453Z.json",
+    "sha256": "a57b640cef8fbcee995e9b3b25715d8c82b165d23a385811429e9004ce9a2b1f",
+    "bytes": 1537
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/grip_so101_follower.json",
+    "stored": "config/calibration/manual_20261127_185742/grip_so101_follower.json",
+    "sha256": "f13d13044516ece0eae7cae37b6e335efbc4fcd8704ab11ca167bb0e5700358c",
+    "bytes": 959
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/current_rest.json",
+    "stored": "config/calibration/verified_20261128T031737Z/current_rest.json",
+    "sha256": "50897956770097d620d6dcf45334c569e824e64ceeb749ad0d6a562ba37ff629",
+    "bytes": 1289
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/grip_so101_follower.json",
+    "stored": "config/calibration/verified_20261128T031737Z/grip_so101_follower.json",
+    "sha256": "f13d13044516ece0eae7cae37b6e335efbc4fcd8704ab11ca167bb0e5700358c",
+    "bytes": 959
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rest_refresh_20261128T0323.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rest_refresh_20261128T0323.json",
+    "sha256": "75c38f6a23f6660612605a487686deaa3f04edf85728ce15506baa1f8591fb7d",
+    "bytes": 742
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rest_refresh_20261128T0345.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rest_refresh_20261128T0345.json",
+    "sha256": "7d80cad382b31a08b18f4aab4bbf25d24d6dc435f3d4c336e8c6c6fda4dfb7e4",
+    "bytes": 1008
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rest_refresh_20261128T0425.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rest_refresh_20261128T0425.json",
+    "sha256": "8d7bf3fd92f806435e0a93026557321c8a39777e00ed59e366f0a18bdf6af2be",
+    "bytes": 901
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rest_refresh_both_wrists.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rest_refresh_both_wrists.json",
+    "sha256": "587b7f8eef96190218df9a8597b5274f4100cec46b7b1a9955c80bbea33af388",
+    "bytes": 1313
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/snapshot.json",
+    "stored": "config/calibration/verified_20261128T031737Z/snapshot.json",
+    "sha256": "d66011f6be6a20afc619b40f89ddfed34f18b2a7c4257db3e1f625353221338c",
+    "bytes": 2473
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/cell.json",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/cell.json",
+    "sha256": "cb53c4bbe57004a2194b2ff6093862ee6f0257fe16ec1e05df88b11c9e4caaac",
+    "bytes": 2242
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/mapping_review.json",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/mapping_review.json",
+    "sha256": "3496b3d39a1a50e32c140539b0f4e9a0ee424405add45c19b7029756b4f5ea7b",
+    "bytes": 1050
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/planning_seed.json",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/planning_seed.json",
+    "sha256": "b8b8818a652eecd301c8bfe1d1c678c27ba3144f4120d114d33af062efd9c2f6",
+    "bytes": 971
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/pose_sequence_30.json",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/pose_sequence_30.json",
+    "sha256": "6a2777d5655de71396bb3296269f97a3d3b072931501dd08ba46283f38690590",
+    "bytes": 25945
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/prelift_readback.json",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/prelift_readback.json",
+    "sha256": "2c104832aee91ec43fd8eae366b7c78e1ecc8ac93e5a2f9e6b871a3388510248",
+    "bytes": 864
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/README.md",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/README.md",
+    "sha256": "1b6352f74ff5f3d14c779265bb3e5ffff91d037d4ad458d15f06d4d543f7bae8",
+    "bytes": 2051
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/rebase_evidence.json",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/rebase_evidence.json",
+    "sha256": "771639c0e910b31aa4c8aea0e6f618db0424caae833fbfdb098c410ef25025f8",
+    "bytes": 546
+  },
+  {
+    "source": "config/calibration/manual_20261127_185742/rebuilt/rest_pose.json",
+    "stored": "config/calibration/manual_20261127_185742/rebuilt/rest_pose.json",
+    "sha256": "ff3aab2d136d74731bc72cbc70ad98d84e90cc1e10098f664ee6b3ea2f4bc464",
+    "bytes": 1080
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rebuilt/cell.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rebuilt/cell.json",
+    "sha256": "e21e69c5af2a79de00fbb14ff2ef6e6b44a46074811325ab500f1a3f6b3e1a78",
+    "bytes": 2242
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rebuilt/planning_seed.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rebuilt/planning_seed.json",
+    "sha256": "dda180a8c0c72356796065cbc1aab8bafa04aa06e57c7faa7e7ba351da15b3cf",
+    "bytes": 1420
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rebuilt/pose_sequence_30.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rebuilt/pose_sequence_30.json",
+    "sha256": "5381e1fbf69b1ec3af694407448322a17dfee8d73a0c606050c1f1e6a5827f0c",
+    "bytes": 25280
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rebuilt/rebase_evidence.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rebuilt/rebase_evidence.json",
+    "sha256": "e199ce34b2dd3fd483696d51054e3b2abe3daccfcc2bbcb2e62e82a713353215",
+    "bytes": 547
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rebuilt/rest_pose.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rebuilt/rest_pose.json",
+    "sha256": "19f43a7c3a115dc95652665bf6ba40e46772f9cc9908b37b8b1444c6322b38cc",
+    "bytes": 1529
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rebuilt/supported_trial_evidence.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rebuilt/supported_trial_evidence.json",
+    "sha256": "b40f4aa4a430647be92f67764f34e21923eb669db906db4f8f90e71beb74a07e",
+    "bytes": 646
+  },
+  {
+    "source": "config/calibration/verified_20261128T031737Z/rebuilt/supported_trial_plan.json",
+    "stored": "config/calibration/verified_20261128T031737Z/rebuilt/supported_trial_plan.json",
+    "sha256": "cc0b6e9c656b76a1b90fe81d1e835e8fc7090f85a75955e54d498ebf4e68c1f7",
+    "bytes": 25479
+  },
+  {
+    "source": "logs/diagnostics/calibration_file_search.json",
+    "stored": "logs/diagnostics/calibration_file_search.json",
+    "sha256": "bf3463fd0016e5a39d2cf86669df1cab7481ba12c482863787c4db76f6b763de",
+    "bytes": 815
+  },
+  {
+    "source": "logs/diagnostics/calibration_mismatch_20261127.json",
+    "stored": "logs/diagnostics/calibration_mismatch_20261127.json",
+    "sha256": "b575ede500e2b0a95cb5566ee36c4eca33c3d7cb9e4efb64cdf5c761625cd00d",
+    "bytes": 2549
+  },
+  {
+    "source": "logs/diagnostics/current_encoder_pose.json",
+    "stored": "logs/diagnostics/current_encoder_pose.json",
+    "sha256": "88ab210b14fa671c46f117fb37b29c06d99515bfe2b50a3a1e520bf8cba9df1f",
+    "bytes": 587
+  },
+  {
+    "source": "logs/diagnostics/elbow_isolated_folding_direction.json",
+    "stored": "logs/diagnostics/elbow_isolated_folding_direction.json",
+    "sha256": "77a0724693895b50bcd3a820b656b087fdcb5c850a4b90aab909fae8787a334c",
+    "bytes": 1235
+  },
+  {
+    "source": "logs/diagnostics/elbow_no_motion.json",
+    "stored": "logs/diagnostics/elbow_no_motion.json",
+    "sha256": "9c3aa00b0b8781e110a8c671bfe8666f82170d95854b86147a76e6f2ea34d39b",
+    "bytes": 997
+  },
+  {
+    "source": "logs/diagnostics/elbow_passive_direction.json",
+    "stored": "logs/diagnostics/elbow_passive_direction.json",
+    "sha256": "bb3ac28687719a80eaf37081178f145a9e9c667a923d976f5bc2c1ec37b48666",
+    "bytes": 600
+  },
+  {
+    "source": "logs/diagnostics/elbow_straightening_direction.json",
+    "stored": "logs/diagnostics/elbow_straightening_direction.json",
+    "sha256": "5cd7d22f09b2096afa70d657cb79a211cdf8dd997e20edc65d456a8859157c04",
+    "bytes": 1215
+  },
+  {
+    "source": "logs/diagnostics/encoder_stability.json",
+    "stored": "logs/diagnostics/encoder_stability.json",
+    "sha256": "873406051bba3a447f528f225da2aa762b6f540c6ab8f82998e58c0535ffba02",
+    "bytes": 3273
+  },
+  {
+    "source": "logs/diagnostics/home_voltage_recheck.json",
+    "stored": "logs/diagnostics/home_voltage_recheck.json",
+    "sha256": "ad2e2e04163c4435d896d52b420a1ed4fb020939ebc2d6b70c7eeb0bf680ab5f",
+    "bytes": 2175
+  },
+  {
+    "source": "logs/diagnostics/idle_voltage_20261128T040318Z.json",
+    "stored": "logs/diagnostics/idle_voltage_20261128T040318Z.json",
+    "sha256": "ce304621d2af28140376daab689903ce3b560329ba291ebe5f39cf971f7a8103",
+    "bytes": 433520
+  },
+  {
+    "source": "logs/diagnostics/idle_voltage_20261128T042325Z.json",
+    "stored": "logs/diagnostics/idle_voltage_20261128T042325Z.json",
+    "sha256": "d62916222345c8c1cfb93540419cc5b6247959a20c68865c69b4d9a23af65b3a",
+    "bytes": 434532
+  },
+  {
+    "source": "logs/diagnostics/latest_calibration_20261128T031737Z.json",
+    "stored": "logs/diagnostics/latest_calibration_20261128T031737Z.json",
+    "sha256": "926df4df7d61dfd679b9ce7892fa3f894b9e0ebbb1b5fe42f0caec7260e38193",
+    "bytes": 2470
+  },
+  {
+    "source": "logs/diagnostics/lr061_environment_check.json",
+    "stored": "logs/diagnostics/lr061_environment_check.json",
+    "sha256": "36b8857f6fb74687e81aaa5b4b435bb6ffb8201105dcf60b4f78e4a0cd82c218",
+    "bytes": 171
+  },
+  {
+    "source": "logs/diagnostics/motor_settings_before_shake_fix.json",
+    "stored": "logs/diagnostics/motor_settings_before_shake_fix.json",
+    "sha256": "96a9404a9c8228882704cd37e024a2c310888b0166f23a536b20f1d9c68fb252",
+    "bytes": 2980
+  },
+  {
+    "source": "logs/diagnostics/motor_settings_latest.json",
+    "stored": "logs/diagnostics/motor_settings_latest.json",
+    "sha256": "25b52256d0eeedcba050447a144d51e3894a13654f40e31adc61d72578be7996",
+    "bytes": 2848
+  },
+  {
+    "source": "logs/diagnostics/new_calibration_20261128T030133Z.json",
+    "stored": "logs/diagnostics/new_calibration_20261128T030133Z.json",
+    "sha256": "2ffbf54b3f359ef9d8accb5b86888a35b95b18a2b946c3a7dacd5bb358cb16b7",
+    "bytes": 902
+  },
+  {
+    "source": "logs/diagnostics/pre_gripper_voltage.json",
+    "stored": "logs/diagnostics/pre_gripper_voltage.json",
+    "sha256": "d581edda4b46ce7f6bfb9128b49c25c934e027512ae2cfbca473e394a192531e",
+    "bytes": 533
+  },
+  {
+    "source": "logs/diagnostics/recovered_wrist_uncurl.json",
+    "stored": "logs/diagnostics/recovered_wrist_uncurl.json",
+    "sha256": "fec422a917f25d838041f06e0552d1bea88a9b1d075ea9405e017eb814cf64f5",
+    "bytes": 977
+  },
+  {
+    "source": "logs/diagnostics/rest_servo_20261128T024553Z.json",
+    "stored": "logs/diagnostics/rest_servo_20261128T024553Z.json",
+    "sha256": "da8adf3482ad823dc8d19d48523d43d00b01129841e7bd33a41d1f5aad7e8b6d",
+    "bytes": 1988
+  },
+  {
+    "source": "logs/diagnostics/rest_servo_20261128T024847Z.json",
+    "stored": "logs/diagnostics/rest_servo_20261128T024847Z.json",
+    "sha256": "176f38ef1823bcbfaac6a168cd3e38ed2feaf8afeaf4d440429134070dd277f8",
+    "bytes": 5857
+  },
+  {
+    "source": "logs/diagnostics/rest_servo_20261128T025211Z.json",
+    "stored": "logs/diagnostics/rest_servo_20261128T025211Z.json",
+    "sha256": "0df498c11e46c0d96f4b9ef7f8c11b98b35fe643e2083a1fb18e09613326c900",
+    "bytes": 5856
+  },
+  {
+    "source": "logs/diagnostics/setup_check.json",
+    "stored": "logs/diagnostics/setup_check.json",
+    "sha256": "63e7c2a517c210f3af9e4361443e649a0a8240116895d9b3b7b0cb5edf5970de",
+    "bytes": 640
+  },
+  {
+    "source": "logs/diagnostics/setup_summary.json",
+    "stored": "logs/diagnostics/setup_summary.json",
+    "sha256": "215fa2c1afc42e405998ebe26cdefd89b6ef6454fc71b68eeb254a3ae6073d38",
+    "bytes": 341
+  },
+  {
+    "source": "logs/diagnostics/shoulder_direction_after.json",
+    "stored": "logs/diagnostics/shoulder_direction_after.json",
+    "sha256": "402ffa2aa33e22a02941e7b567be3dc001f8bbfc992c04ccbcf8507308f708f8",
+    "bytes": 1292
+  },
+  {
+    "source": "logs/diagnostics/shoulder_direction_before.json",
+    "stored": "logs/diagnostics/shoulder_direction_before.json",
+    "sha256": "9319a8325f51cffc65a130e8447b04ec5963c6a1bcfd2df53f7f13fd09e0881f",
+    "bytes": 552
+  },
+  {
+    "source": "logs/diagnostics/shoulder_direction_retry.json",
+    "stored": "logs/diagnostics/shoulder_direction_retry.json",
+    "sha256": "77986fdfaecb056d41801338ff6dcc2440e7f20e7a59b81cb5c393c193f0fa45",
+    "bytes": 1247
+  },
+  {
+    "source": "logs/diagnostics/shoulder_manual_identification_20261127T035145Z.json",
+    "stored": "logs/diagnostics/shoulder_manual_identification_20261127T035145Z.json",
+    "sha256": "a5507062fdabea88ab5efb992612cfeb1f47427d2c220338f408b14d32f2018f",
+    "bytes": 37551
+  },
+  {
+    "source": "logs/diagnostics/voltage_configuration_comparison.json",
+    "stored": "logs/diagnostics/voltage_configuration_comparison.json",
+    "sha256": "4667e2e72c5fe80942293e3da150965188e8813ed6f86fc0ecf55e16baf8c7f7",
+    "bytes": 1510
+  },
+  {
+    "source": "logs/diagnostics/voltage_packets_20261128T073450Z.json",
+    "stored": "logs/diagnostics/voltage_packets_20261128T073450Z.json.gz",
+    "sha256": "0715c3d0c5d8485fd448c24adcafeb3475a14f0206466b4060cc6979d8d43508",
+    "bytes": 4635043
+  },
+  {
+    "source": "logs/diagnostics/voltage_packets_20261128T073758Z.json",
+    "stored": "logs/diagnostics/voltage_packets_20261128T073758Z.json.gz",
+    "sha256": "54aba7b4c86d681a42ea21de95b41be6bfda18202ca98878b24941c19443569b",
+    "bytes": 4646104
+  },
+  {
+    "source": "logs/diagnostics/voltage_packets_20261128T074028Z.json",
+    "stored": "logs/diagnostics/voltage_packets_20261128T074028Z.json.gz",
+    "sha256": "530bb54516d337f52e3335adcd8a3c7bccc67c43acce0f062285295add75a9bd",
+    "bytes": 4648763
+  },
+  {
+    "source": "logs/diagnostics/wrist_bend_45_precheck.json",
+    "stored": "logs/diagnostics/wrist_bend_45_precheck.json",
+    "sha256": "bad5cda2bc5dba5890a55fac2df4848fb16fe691c2df2b8b291c3513cc6332b4",
+    "bytes": 244
+  },
+  {
+    "source": "logs/diagnostics/wrist_mapping_after.json",
+    "stored": "logs/diagnostics/wrist_mapping_after.json",
+    "sha256": "ab950a574e30b446769ee57d87d23c712dd07942eac255c039f651006a97dc4f",
+    "bytes": 1209
+  },
+  {
+    "source": "logs/diagnostics/wrist_mapping_before.json",
+    "stored": "logs/diagnostics/wrist_mapping_before.json",
+    "sha256": "0b59955187985071015ec6e4678d7ff971c6b822d58e55d878b39a8ff1936ff1",
+    "bytes": 558
+  },
+  {
+    "source": "logs/diagnostics/wrist_recalibrated_before.json",
+    "stored": "logs/diagnostics/wrist_recalibrated_before.json",
+    "sha256": "34de58d65afe524de26c2e6859405e313e747314b8e32982813686234fc40b59",
+    "bytes": 826
+  },
+  {
+    "source": "logs/diagnostics/wrist_roll_before_integral.json",
+    "stored": "logs/diagnostics/wrist_roll_before_integral.json",
+    "sha256": "f2054aae2b19748c1659577c3191788d8cda60cd66eb2df6574387ada11781ab",
+    "bytes": 833
+  },
+  {
+    "source": "logs/diagnostics/wrist_undershoot_settings.json",
+    "stored": "logs/diagnostics/wrist_undershoot_settings.json",
+    "sha256": "5c1cc67f984bbf3dcff9a4a28e71a15384dd0aff017ace9679de13f56437bf51",
+    "bytes": 2465
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T013931Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T013931Z/report.json",
+    "sha256": "6d759c1d6569a8987ca9716c46f3753a9e2eb168d32af6fcc0b6e881075027c4",
+    "bytes": 3131
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T014045Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T014045Z/report.json",
+    "sha256": "849a3a22ce378ad9b084e40b91f0f4f6235a06e0fcf02bdcbdf3c799a6e48cbc",
+    "bytes": 3125
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T014430Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T014430Z/report.json",
+    "sha256": "150f7899beae719b78eca065a44e5efd54aed298df80c34c1504f3af8775ec1a",
+    "bytes": 3127
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T015821Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T015821Z/report.json",
+    "sha256": "8ed7dfcb26c3cede100bda902005e1d7fbcacac43833b0d67fb4dceff1d2fe3c",
+    "bytes": 3129
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T015958Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T015958Z/report.json",
+    "sha256": "c9286b24720397294758cdfce754d8ae748a3bb33507d9ec527c3d2a283d9b4e",
+    "bytes": 3128
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T020119Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T020119Z/report.json",
+    "sha256": "7593b5b3b4ae4967540cefdae33fedd91c6809b75034bc1c8cab422226a866bb",
+    "bytes": 3128
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T020226Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T020226Z/report.json",
+    "sha256": "318c6fb39cfbb47f96c4e84e690617d98dd8fbe48fcdea7b5890b48a1fdf13b3",
+    "bytes": 3129
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T021012Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T021012Z/report.json",
+    "sha256": "3cb92ebb557e92ca47f1bbe24a32e5307a18db98d2f3b9bc9b5bf85d274f2006",
+    "bytes": 3128
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T021548Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T021548Z/report.json",
+    "sha256": "0b90fb56912e590946a8d15e68bfb2700ed173b9075c6a0233869336b0357eaa",
+    "bytes": 3121
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T021548Z/start_review.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T021548Z/start_review.json",
+    "sha256": "ce1c35215f118b77a95b8f04d885592b29b76769290444062c730f99aa4cbbb4",
+    "bytes": 170
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T021635Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T021635Z/report.json",
+    "sha256": "fbacddfc93c611cb3f59dc65ea3e3332146aab00d5330ace47de3453745a916d",
+    "bytes": 3132
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T021734Z/plan_review.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T021734Z/plan_review.json",
+    "sha256": "d3d361f7cf5e0d3f128f3ea29c3210928488262d660ae00ada8a1aec29bd8bd7",
+    "bytes": 637
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T021734Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T021734Z/report.json",
+    "sha256": "a650f9e92cd9f0d83fa56e9a317537bf51a244e9fd1c51d30a0b94d142ddf353",
+    "bytes": 3130
+  },
+  {
+    "source": "logs/diagnostics/recovered_mapping_20261128T022423Z/report.json",
+    "stored": "logs/diagnostics/recovered_mapping_20261128T022423Z/report.json",
+    "sha256": "b759d103ed86fa2649cb7a28f9ea6f66c6b93d70f06ff85ec41fba2f2b14c508",
+    "bytes": 3130
+  },
+  {
+    "source": "data/calibration/elbow_drive_20261128T025101844279Z/result.json",
+    "stored": "data/calibration/elbow_drive_20261128T025101844279Z/result.json",
+    "sha256": "8817e947056b67071cf3262c2a57147ad07f4303b979198cead856eadb094b3c",
+    "bytes": 250
+  },
+  {
+    "source": "data/calibration/elbow_drive_20261128T025143786848Z/result.json",
+    "stored": "data/calibration/elbow_drive_20261128T025143786848Z/result.json",
+    "sha256": "0026d040cb8b3fd7980df2de6807296ca8f575b76a15bc9b7a2832842f5aadc4",
+    "bytes": 1754
+  },
+  {
+    "source": "data/calibration/first_transition_20261128T022103Z/session.json",
+    "stored": "data/calibration/first_transition_20261128T022103Z/session.json",
+    "sha256": "aa2d527aee104a8a1601a8581672dc5acaded5cf7567ae03b6dad5af038bc816",
+    "bytes": 1842
+  },
+  {
+    "source": "data/calibration/first_transition_20261128T022103Z/transition_result.json",
+    "stored": "data/calibration/first_transition_20261128T022103Z/transition_result.json",
+    "sha256": "bf27ec6d86c2c40f82bbf44f736b4d92ae9fb27c5def3d0bd4d64187c7866fab",
+    "bytes": 597
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_20261127/session.json",
+    "stored": "data/calibration/manual_d415_36mm_20261127/session.json",
+    "sha256": "3de68a9376f1cf69bbb869a40e7305c0a5245929f79125e25452f6cf0d1cd701",
+    "bytes": 1839
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T004728125143Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T004728125143Z.json",
+    "sha256": "ca1893fe546857dabe8c43221b535725cedf3d230ab298f9e0ca3ef95461b628",
+    "bytes": 9902
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T004854229319Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T004854229319Z.json",
+    "sha256": "c9ea246dac2740ee94bafb22e76c15fc3782c06bbe51e784caca9bab48dcbff9",
+    "bytes": 7038
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T004959472022Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T004959472022Z.json",
+    "sha256": "41f6e0cb3dc475924354dd4631ff39e1a125087fe88418a582f36f0671dd7965",
+    "bytes": 10057
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005059863648Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005059863648Z.json",
+    "sha256": "30b867aa9874860f2f073e53b8b8573f54bda31a2a31527d8f00b742856c518c",
+    "bytes": 9985
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005119388400Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005119388400Z.json",
+    "sha256": "298fa3e0f421a8611d4ba4a63cd1d071600c13dda0bbad3b1d525db488fe3c55",
+    "bytes": 9980
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005225546665Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005225546665Z.json",
+    "sha256": "810add1fba99bdfc975e782fd5f26e2a6d7d4efb56fb57c8099069b8929ba456",
+    "bytes": 9897
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005323423549Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005323423549Z.json",
+    "sha256": "71ea7594d32771f25a138bc4f0bc42cf2f5fbb4b3abfbea7d7e0cdbf573e3d74",
+    "bytes": 9945
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005419883659Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005419883659Z.json",
+    "sha256": "12c1fc900d082a334bed0fed13de01cf7dd017e0af3c64d2bd7fd7151e67b12f",
+    "bytes": 9870
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005511235871Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005511235871Z.json",
+    "sha256": "a30c961cb77fd325e2b70bc9bd5cb465c509eb83fcd928707721c74340a5b3cc",
+    "bytes": 9923
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005632073774Z.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/pose_20261128T005632073774Z.json",
+    "sha256": "91e4fcb7594f86902121733e75754783261bb5c812890fa71f61fa5b75fe186a",
+    "bytes": 7028
+  },
+  {
+    "source": "data/calibration/manual_d415_36mm_recovered_20261127/session.json",
+    "stored": "data/calibration/manual_d415_36mm_recovered_20261127/session.json",
+    "sha256": "404bbd2dd54d056a7f2ba13064cb998fed2424a553f03c1478cb72c60498b905",
+    "bytes": 2155
+  },
+  {
+    "source": "data/calibration/positioned_20261128T023421712054Z/status.json",
+    "stored": "data/calibration/positioned_20261128T023421712054Z/status.json",
+    "sha256": "5564b9668bd4bdd93df4b36906116a60d4f4ffd25d99eabc6c620c6eba3e7ac8",
+    "bytes": 181
+  },
+  {
+    "source": "data/calibration/positioned_20261128T023425157341Z/status.json",
+    "stored": "data/calibration/positioned_20261128T023425157341Z/status.json",
+    "sha256": "24706bdaa366a8760dbc567f56f4f5966ccc99f5327cc8297d7df3c977fb5fb5",
+    "bytes": 305
+  },
+  {
+    "source": "data/calibration/positioned_20261128T023700130972Z/session.json",
+    "stored": "data/calibration/positioned_20261128T023700130972Z/session.json",
+    "sha256": "e9e6326f3a0538fcd10d5600b3719037274137c30f2aa22d512e60e7ea93bd98",
+    "bytes": 30572
+  },
+  {
+    "source": "data/calibration/positioned_20261128T023700130972Z/status.json",
+    "stored": "data/calibration/positioned_20261128T023700130972Z/status.json",
+    "sha256": "2194a0360d1b0e32dd5a9514af832407696d1b67b87eaca75fb7278833235152",
+    "bytes": 282
+  },
+  {
+    "source": "data/calibration/positioned_20261128T024355872374Z/session.json",
+    "stored": "data/calibration/positioned_20261128T024355872374Z/session.json",
+    "sha256": "5d0ebbaf4eb706f101b51905eeecafd464cb8c0cdccee3638e5e76ee32bc846c",
+    "bytes": 30572
+  },
+  {
+    "source": "data/calibration/positioned_20261128T024355872374Z/status.json",
+    "stored": "data/calibration/positioned_20261128T024355872374Z/status.json",
+    "sha256": "5f9b01d96e994d0f9cfb81f463cee9d873b119dde5304f9108c54a3e75bb74b6",
+    "bytes": 282
+  },
+  {
+    "source": "data/calibration/positioned_20261128T024724394297Z/motion_diagnostics.json",
+    "stored": "data/calibration/positioned_20261128T024724394297Z/motion_diagnostics.json",
+    "sha256": "546e41e07894f0ce364e6e768b987973cf246674e07145e45e20af9634277e66",
+    "bytes": 7273
+  },
+  {
+    "source": "data/calibration/positioned_20261128T024724394297Z/session.json",
+    "stored": "data/calibration/positioned_20261128T024724394297Z/session.json",
+    "sha256": "9f2c09beb143057fdd095705de7dbb2fdae7d9277c2513ab88b5301a12ff4769",
+    "bytes": 30572
+  },
+  {
+    "source": "data/calibration/positioned_20261128T024724394297Z/status.json",
+    "stored": "data/calibration/positioned_20261128T024724394297Z/status.json",
+    "sha256": "300a8a7d9bf34e6268d5249ada79e2b70cd9acb2061eaee438874bba01f332d1",
+    "bytes": 369
+  },
+  {
+    "source": "data/calibration/positioned_20261128T031241041173Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T031241041173Z/marker_visibility.json",
+    "sha256": "d7652aaafd0d1a263000befa36ca0352a9b9a6d39e1d015c756c8d926fcc4c75",
+    "bytes": 18569
+  },
+  {
+    "source": "data/calibration/positioned_20261128T031241041173Z/motion_diagnostics.json",
+    "stored": "data/calibration/positioned_20261128T031241041173Z/motion_diagnostics.json",
+    "sha256": "9dc279b6b2ffc467192474c89e102498b3d7f8953b03ab0fa1adcb34a9cabc35",
+    "bytes": 10194
+  },
+  {
+    "source": "data/calibration/positioned_20261128T031241041173Z/session.json",
+    "stored": "data/calibration/positioned_20261128T031241041173Z/session.json",
+    "sha256": "039d5064153ef231358c568218ecd5b5d464537e74eb1f8dcf60213fb61345fa",
+    "bytes": 31224
+  },
+  {
+    "source": "data/calibration/positioned_20261128T031241041173Z/status.json",
+    "stored": "data/calibration/positioned_20261128T031241041173Z/status.json",
+    "sha256": "2449873f7e2bb169511c640023379297ee410081a67cb62337696ec85bde2795",
+    "bytes": 369
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032022980780Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T032022980780Z/marker_visibility.json",
+    "sha256": "680590f7488221f9a32aa37200f2b854245ab33fb74e0335fa7fbe69519c0443",
+    "bytes": 115
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032022980780Z/status.json",
+    "stored": "data/calibration/positioned_20261128T032022980780Z/status.json",
+    "sha256": "890ce2cdbf6e0a5b4bcef531320e4d6ac4dd43a87b58d2493479c28c0c2d0644",
+    "bytes": 267
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032326700599Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T032326700599Z/marker_visibility.json",
+    "sha256": "9e4f6e3a5e85c5ef31c98d843a4b8f662d1ea9ce3fc92e18173ea38fd0fc6966",
+    "bytes": 406
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032326700599Z/session.json",
+    "stored": "data/calibration/positioned_20261128T032326700599Z/session.json",
+    "sha256": "2435c22df25481f55e81e4e6bdbb92ac7fe8da09dbc69b4792b5a64b20869fa8",
+    "bytes": 31830
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032326700599Z/status.json",
+    "stored": "data/calibration/positioned_20261128T032326700599Z/status.json",
+    "sha256": "ccdd3cdf940d7448f62cf0fea37bf6ecbb1a602b3a2faf40fb65c4b00b73500e",
+    "bytes": 270
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032609917326Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T032609917326Z/marker_visibility.json",
+    "sha256": "e0eeac36cfb94c7d335cf38f8f04b0a7a239211308e85a0f7450ffe8085ef123",
+    "bytes": 15619
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032609917326Z/motion_diagnostics.json",
+    "stored": "data/calibration/positioned_20261128T032609917326Z/motion_diagnostics.json",
+    "sha256": "5c982f15405253cda25b627ece467a1b601f966e5d8fa317aa93a2a5251c0eaa",
+    "bytes": 8369
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032609917326Z/session.json",
+    "stored": "data/calibration/positioned_20261128T032609917326Z/session.json",
+    "sha256": "22adc1593fa9814ec322ddcc8b9be0bb1cdb8ab3efdf4f5920ce1de794b7c07a",
+    "bytes": 31376
+  },
+  {
+    "source": "data/calibration/positioned_20261128T032609917326Z/status.json",
+    "stored": "data/calibration/positioned_20261128T032609917326Z/status.json",
+    "sha256": "97d07587aa0b40e792391903fca60c9cae540f7b14b909c0b205fdaaebf5cdca",
+    "bytes": 368
+  },
+  {
+    "source": "data/calibration/positioned_20261128T034524841775Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T034524841775Z/marker_visibility.json",
+    "sha256": "6f61abd02dfea846526ff69a04ef2f9721b9949feff6b1925504ce308f308756",
+    "bytes": 414
+  },
+  {
+    "source": "data/calibration/positioned_20261128T034524841775Z/session.json",
+    "stored": "data/calibration/positioned_20261128T034524841775Z/session.json",
+    "sha256": "b9d8cb710392fcaef14a5bfe8e44f55586e98840dfcffcf89371bf99fccd07eb",
+    "bytes": 31431
+  },
+  {
+    "source": "data/calibration/positioned_20261128T034524841775Z/status.json",
+    "stored": "data/calibration/positioned_20261128T034524841775Z/status.json",
+    "sha256": "e22049a66b4319fb6d8a02e3a03502b4af55821d11592d9321638542e2f91b3f",
+    "bytes": 465
+  },
+  {
+    "source": "data/calibration/positioned_20261128T035130576355Z/cleanup_verified.json",
+    "stored": "data/calibration/positioned_20261128T035130576355Z/cleanup_verified.json",
+    "sha256": "f0b8c3f7bb0d13d67f3c1c01efeb4359f778eaf7d862606544c91c72e9bfc0b7",
+    "bytes": 262
+  },
+  {
+    "source": "data/calibration/positioned_20261128T035130576355Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T035130576355Z/marker_visibility.json",
+    "sha256": "a47171f53246eae0f9b61b2b81e25a3628187dbb9dd1eae1bf18295856a8eec5",
+    "bytes": 31282
+  },
+  {
+    "source": "data/calibration/positioned_20261128T035130576355Z/motion_diagnostics.json",
+    "stored": "data/calibration/positioned_20261128T035130576355Z/motion_diagnostics.json",
+    "sha256": "c2570d5d1632fd5c386c6081378561dd887403e8408fb645a7e5f313830872f3",
+    "bytes": 16977
+  },
+  {
+    "source": "data/calibration/positioned_20261128T035130576355Z/session.json",
+    "stored": "data/calibration/positioned_20261128T035130576355Z/session.json",
+    "sha256": "eb3676ac2f3c54737f5791da756b22837828883829e668b71aaa5fb9d462dff4",
+    "bytes": 31154
+  },
+  {
+    "source": "data/calibration/positioned_20261128T035130576355Z/status.json",
+    "stored": "data/calibration/positioned_20261128T035130576355Z/status.json",
+    "sha256": "20374377d986c09bfc03a027a28c2fb36ba22c376e7cb6564d57ea8c40763f53",
+    "bytes": 366
+  },
+  {
+    "source": "data/calibration/positioned_20261128T042531108041Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T042531108041Z/marker_visibility.json",
+    "sha256": "32755005c16ae2c2544a98de201e31f1e15b3866a383fc7f92a3b877add191dc",
+    "bytes": 405
+  },
+  {
+    "source": "data/calibration/positioned_20261128T042531108041Z/session.json",
+    "stored": "data/calibration/positioned_20261128T042531108041Z/session.json",
+    "sha256": "b877e4f8446197e538ef4e55f8a0203c62a19e0960923f2e045a9807bcb3a54a",
+    "bytes": 31154
+  },
+  {
+    "source": "data/calibration/positioned_20261128T042531108041Z/status.json",
+    "stored": "data/calibration/positioned_20261128T042531108041Z/status.json",
+    "sha256": "2571b4c3017cbf152f78da5fef8a8567324e878d03f41b0cfa52229b9ae3d3f6",
+    "bytes": 271
+  },
+  {
+    "source": "data/calibration/positioned_20261128T042642952235Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T042642952235Z/marker_visibility.json",
+    "sha256": "fae4bcef448bbc65d5cb49a9cfc420c9be13f1fa57b3041f5e89111c14885bbe",
+    "bytes": 25894
+  },
+  {
+    "source": "data/calibration/positioned_20261128T042642952235Z/motion_diagnostics.json",
+    "stored": "data/calibration/positioned_20261128T042642952235Z/motion_diagnostics.json",
+    "sha256": "26ce91fd8244ccac8fc158d9f58b5272b64effb0e3b2c2388123b45b273cdbfd",
+    "bytes": 14038
+  },
+  {
+    "source": "data/calibration/positioned_20261128T042642952235Z/session.json",
+    "stored": "data/calibration/positioned_20261128T042642952235Z/session.json",
+    "sha256": "a148d4b57986198b3ea9442b712227fc4d14770485a235b8939c62d08d859dd7",
+    "bytes": 31152
+  },
+  {
+    "source": "data/calibration/positioned_20261128T042642952235Z/status.json",
+    "stored": "data/calibration/positioned_20261128T042642952235Z/status.json",
+    "sha256": "e1271f3787b4e8a7287308110d72f51af302928083d8d024ae076fbae3482e79",
+    "bytes": 365
+  },
+  {
+    "source": "data/calibration/positioned_20261128T072945919963Z/cleanup_verified.json",
+    "stored": "data/calibration/positioned_20261128T072945919963Z/cleanup_verified.json",
+    "sha256": "92235f68a4da464083219d8d7d91f6730578b6e2cd2a2395430d0ef2dbe12a35",
+    "bytes": 569
+  },
+  {
+    "source": "data/calibration/positioned_20261128T072945919963Z/marker_visibility.json",
+    "stored": "data/calibration/positioned_20261128T072945919963Z/marker_visibility.json",
+    "sha256": "29b4d86862636583ea7b0ba092cd4374017b3830ed6721efcb6d3726ad821e45",
+    "bytes": 413
+  },
+  {
+    "source": "data/calibration/positioned_20261128T072945919963Z/session.json",
+    "stored": "data/calibration/positioned_20261128T072945919963Z/session.json",
+    "sha256": "a87e96f8bf29adce0741efef2d4c5184a7034d646303eeedd6b79184c1bd48ff",
+    "bytes": 30928
+  },
+  {
+    "source": "data/calibration/positioned_20261128T072945919963Z/status.json",
+    "stored": "data/calibration/positioned_20261128T072945919963Z/status.json",
+    "sha256": "f63bf7a7e97b762edfa8b4a0c14a65df5bdbd8f67497be85f4aeafab970d51e4",
+    "bytes": 323
+  },
+  {
+    "source": "data/calibration/wrist_integral_20261128T032834878030Z/result.json",
+    "stored": "data/calibration/wrist_integral_20261128T032834878030Z/result.json",
+    "sha256": "7844727facb9a21397acc41d00a35a18c686421c390a62c9296c7aded41587ff",
+    "bytes": 23653
+  },
+  {
+    "source": "data/calibration/wrist_roll_integral_20261128T035647678435Z/result.json",
+    "stored": "data/calibration/wrist_roll_integral_20261128T035647678435Z/result.json",
+    "sha256": "9f752cea8c64245465f9f4d04b7e284813458be0cbcfcadf41a24a996843acab",
+    "bytes": 23446
+  },
+  {
+    "source": "README.md",
+    "stored": "README.md",
+    "sha256": "98330cc64d92c4c787cea2b7ec191f0c0f2b11f19d6e5fd831ed0038e62985ba",
+    "bytes": 5798
+  },
+  {
+    "source": "requirements-laptop.txt",
+    "stored": "requirements-laptop.txt",
+    "sha256": "8a5dc8c3612aad593cacc48306e28a90f6a4b0666dc00fde94eda07156989b8d",
+    "bytes": 254
+  },
+  {
+    "source": "requirements-lock.txt",
+    "stored": "requirements-lock.txt",
+    "sha256": "cde35ecc3223afb95beb674a2d76e8d06400e9995b3adf098142725950cfff82",
+    "bytes": 1477
+  },
+  {
+    "source": "Start-Robot.ps1",
+    "stored": "Start-Robot.ps1",
+    "sha256": "928f7522f7de8d7bd92f8f091b2118f58934ba15284d8fe6531ec142647955f6",
+    "bytes": 712
+  },
+  {
+    "source": "robot_ws.code-workspace",
+    "stored": "robot_ws.code-workspace",
+    "sha256": "9c8b098426f201593a615d2acd5e88093ef3ec289cceb25fb7f925c577fc0cdb",
+    "bytes": 233
+  },
+  {
+    "source": "docs/archive/calibration-before-lr061.json",
+    "stored": "docs/archive/calibration-before-lr061.json",
+    "sha256": "2d4c8aec518198d4c5e42b359bea27654c204ed7826f80cc9d8f3b0071245713",
+    "bytes": 958
+  },
+  {
+    "source": "docs/archive/requirements-lerobot-070.txt",
+    "stored": "docs/archive/requirements-lerobot-070.txt",
+    "sha256": "a23b1f89bcf3b341b8865ca83f7fae7dbbec287ba0d67b53296230ff1af347da",
+    "bytes": 1234
+  },
+  {
+    "source": "docs/archive/test_joint_motion_streamed.py.txt",
+    "stored": "docs/archive/test_joint_motion_streamed.py.txt",
+    "sha256": "008ff8912affba72da84c59a9bdfdc97eb19385e6018a5948d4a8675be8afa93",
+    "bytes": 3671
+  },
+  {
+    "source": "logs/motion/base_profile_test.json",
+    "stored": "logs/motion/base_profile_test.json",
+    "sha256": "e0acd4c18520f3bf16cc8209da1ccd32bce2aeff3953dc87ad20c770f3148c22",
+    "bytes": 41407
+  },
+  {
+    "source": "logs/motion/elbow_flex_20261127T024057156813Z.json",
+    "stored": "logs/motion/elbow_flex_20261127T024057156813Z.json",
+    "sha256": "f7b584842157b7b3681bac61db95dee90bee9c2057ed6defaf35bad5d768f5ee",
+    "bytes": 34912
+  },
+  {
+    "source": "logs/motion/elbow_flex_failed_near_limit.json",
+    "stored": "logs/motion/elbow_flex_failed_near_limit.json",
+    "sha256": "16e5b91c9587dad99d0678f7d3d624ab03bc3cae9add1b6d1840248aaaaf3be8",
+    "bytes": 22411
+  },
+  {
+    "source": "logs/motion/elbow_flex_profile_test.json",
+    "stored": "logs/motion/elbow_flex_profile_test.json",
+    "sha256": "f7b584842157b7b3681bac61db95dee90bee9c2057ed6defaf35bad5d768f5ee",
+    "bytes": 34912
+  },
+  {
+    "source": "logs/motion/elbow_flex_profile_test_before_startup_trial.json",
+    "stored": "logs/motion/elbow_flex_profile_test_before_startup_trial.json",
+    "sha256": "20acdd3b22bd980146e9711f1c3fa3647d1457bf6d2247cfbd349e11e7e02b86",
+    "bytes": 22016
+  },
+  {
+    "source": "logs/motion/elbow_flex_startup_trial_first.json",
+    "stored": "logs/motion/elbow_flex_startup_trial_first.json",
+    "sha256": "a5f8b544a251f3fe0edc7afda2fba919cd752e49a68436cc52a17df618b7d71d",
+    "bytes": 41730
+  },
+  {
+    "source": "logs/motion/gripper_20261127T015019944275Z.json",
+    "stored": "logs/motion/gripper_20261127T015019944275Z.json",
+    "sha256": "ce66c309f7c9339f3e5965b9a5242e86e634db4b3d060bef17a9b2c8448c2486",
+    "bytes": 64299
+  },
+  {
+    "source": "logs/motion/gripper_profile_test.json",
+    "stored": "logs/motion/gripper_profile_test.json",
+    "sha256": "41293bdac0f1c902795ceb33fbc57e2cf71df3cf308357ca45a99acf417ba790",
+    "bytes": 64455
+  },
+  {
+    "source": "logs/motion/motion_test_shoulder_lift.json",
+    "stored": "logs/motion/motion_test_shoulder_lift.json",
+    "sha256": "52c900951e06b4b307936a3a02ca82f59a01105220f521b0f72c10aef9781697",
+    "bytes": 16081
+  },
+  {
+    "source": "logs/motion/motion_test_shoulder_pan.json",
+    "stored": "logs/motion/motion_test_shoulder_pan.json",
+    "sha256": "42d01f774a89171921a2daf8c13737be91d15d569331ed973dca0343945e7d7f",
+    "bytes": 331
+  },
+  {
+    "source": "logs/motion/motion_test_shoulder_pan_first_attempt.json",
+    "stored": "logs/motion/motion_test_shoulder_pan_first_attempt.json",
+    "sha256": "00773e4291e3196f84ecaa1d05ce71ee8cfc437e12ea729b4d531750df2d89eb",
+    "bytes": 321
+  },
+  {
+    "source": "logs/motion/shoulder_lift_20261127T035224417156Z.json",
+    "stored": "logs/motion/shoulder_lift_20261127T035224417156Z.json",
+    "sha256": "efd527655b724d215273c19d9078efc352f75090430fc61c6c0d50f2673693f3",
+    "bytes": 63967
+  },
+  {
+    "source": "logs/motion/shoulder_lift_20261127T035424473627Z.json",
+    "stored": "logs/motion/shoulder_lift_20261127T035424473627Z.json",
+    "sha256": "83ab5dffc48ef703f22c6211dc067e1ccaaf50bca7cd3f84824784186f8da912",
+    "bytes": 111885
+  },
+  {
+    "source": "logs/motion/shoulder_profile_test.json",
+    "stored": "logs/motion/shoulder_profile_test.json",
+    "sha256": "83ab5dffc48ef703f22c6211dc067e1ccaaf50bca7cd3f84824784186f8da912",
+    "bytes": 111885
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T013707198257Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T013707198257Z.json",
+    "sha256": "cc6c580185e8e052d068423459ad4d52edae37181968158bc297ad94364505d5",
+    "bytes": 35097
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T013909480862Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T013909480862Z.json",
+    "sha256": "fb58cb555e2a2acd4762bd10c2e0dfd4ead2d6a2ac5deae5401344ab142fb925",
+    "bytes": 204
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T013939978765Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T013939978765Z.json",
+    "sha256": "672544b75fe5485e7a2bad650a048a3e8827cdafe12cea9d607d987f8df7a7da",
+    "bytes": 55200
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T023614303814Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T023614303814Z.json",
+    "sha256": "6eea4da0292588f96a36f301ff08bc6be097cac91dc16c11d20947a7259da5b3",
+    "bytes": 170
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T023701592502Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T023701592502Z.json",
+    "sha256": "3d69cbde653f71d2d9f15bb4d8c75e935373f774907887f446fdc5e65c55e304",
+    "bytes": 102000
+  },
+  {
+    "source": "logs/motion/wrist_flex_midrange_before_startup_trial.json",
+    "stored": "logs/motion/wrist_flex_midrange_before_startup_trial.json",
+    "sha256": "55c9f0597e15676634826312decee78d3cc41a31cc3ac4e7664bfd56add9aa12",
+    "bytes": 28935
+  },
+  {
+    "source": "logs/motion/wrist_flex_near_limit_attempt.json",
+    "stored": "logs/motion/wrist_flex_near_limit_attempt.json",
+    "sha256": "c63733e84cc4e083a43f2ff5c75a7a33d723ec6bf9526c51aa700cfcf1b5edfa",
+    "bytes": 28832
+  },
+  {
+    "source": "logs/motion/wrist_flex_profile_test.json",
+    "stored": "logs/motion/wrist_flex_profile_test.json",
+    "sha256": "2a21f17629b96a6aa5731b97dc6fe0a6118e4b1e0f87f4b42a275cd015b6355a",
+    "bytes": 102377
+  },
+  {
+    "source": "logs/motion/wrist_roll_20261127T014915420664Z.json",
+    "stored": "logs/motion/wrist_roll_20261127T014915420664Z.json",
+    "sha256": "a309deaba29704832141de0e7a4185be028c566004c7cd8ba71c6bb8f41a1554",
+    "bytes": 51767
+  },
+  {
+    "source": "logs/motion/wrist_roll_20261127T023120851045Z.json",
+    "stored": "logs/motion/wrist_roll_20261127T023120851045Z.json",
+    "sha256": "b760cbddba3ac46fefc0f22d9a7e9647e2f55ae5c23a130154bbc48f9d7c4582",
+    "bytes": 64746
+  },
+  {
+    "source": "logs/motion/wrist_roll_20261127T023320389441Z.json",
+    "stored": "logs/motion/wrist_roll_20261127T023320389441Z.json",
+    "sha256": "f2ffa3cc609336dac12a9032eacb7c84eae3eec2f33521f9d80aaf3421aaf0cc",
+    "bytes": 347090
+  },
+  {
+    "source": "logs/motion/wrist_roll_before_direction_check.json",
+    "stored": "logs/motion/wrist_roll_before_direction_check.json",
+    "sha256": "43611bdddf3dbc72adeda73ed0f9a4e526d62dc8d82c2c4234485b974511f21d",
+    "bytes": 51876
+  },
+  {
+    "source": "logs/motion/wrist_roll_profile_test.json",
+    "stored": "logs/motion/wrist_roll_profile_test.json",
+    "sha256": "d102e59f93bb4fe0d72fe8ed0cb13dae5aa1a9496cd8453ec635c082ba06adb4",
+    "bytes": 347239
+  }
+]

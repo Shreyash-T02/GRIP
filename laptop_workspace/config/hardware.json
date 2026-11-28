@@ -1,0 +1,18 @@
+{
+  "robot_type": "so101_follower",
+  "robot_id": "grip_so101_follower",
+  "port": "COM8",
+  "realsense_serials": [
+    "916512061966"
+  ],
+  "marker": {
+    "dictionary": "DICT_4X4_50",
+    "id": 7,
+    "side_length_m": 0.036
+  },
+  "cube_side_length_m": null,
+  "bowl_description": null,
+  "calibrated": true,
+  "calibration_file": "config/calibration/grip_so101_follower.json",
+  "rest_pose_reference": "config/poses/rest_folded.json"
+}

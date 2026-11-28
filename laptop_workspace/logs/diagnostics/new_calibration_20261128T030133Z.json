@@ -1,0 +1,35 @@
+{
+  "calibration_source": "C:\\Users\\shrey\\grip_work\\robot_ws\\config\\calibration\\manual_20261127_185742\\grip_so101_follower.json",
+  "raw_positions": {
+    "shoulder_pan": 2082,
+    "shoulder_lift": 789,
+    "elbow_flex": 3118,
+    "wrist_flex": 2867,
+    "wrist_roll": 2006,
+    "gripper": 2026
+  },
+  "normalized_positions": {
+    "shoulder_pan": 12.087912087912088,
+    "shoulder_lift": -97.62637362637362,
+    "elbow_flex": 96.65934065934066,
+    "wrist_flex": 88.08791208791209,
+    "wrist_roll": -3.6483516483516483,
+    "gripper": 0.8070432868672046
+  },
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "voltage": {
+    "shoulder_pan": 73,
+    "shoulder_lift": 73,
+    "elbow_flex": 73,
+    "wrist_flex": 73,
+    "wrist_roll": 73,
+    "gripper": 73
+  }
+}

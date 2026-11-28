@@ -1,0 +1,11 @@
+{
+  "session_id": "574300d5471241939120208caaf1376d",
+  "state": "stopped",
+  "pose_number": 0,
+  "accepted": false,
+  "heartbeat": 1795840020.4927175,
+  "entry_step": 2,
+  "entry_steps": 56,
+  "error": "wrist_roll did not settle within 0.3 degrees; start=5.846, target=8.308, final=7.868, error=0.440, observed_span=2.110 degrees",
+  "torque_off": true
+}

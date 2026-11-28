@@ -1,0 +1,28 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "lerobot": "0.7.0",
+    "torch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "pyrealsense2": "2.56.5.9235",
+    "opencv-python-headless": "4.13.0.92",
+    "rustypot": "1.16.0"
+  },
+  "cuda_available": true,
+  "torch_cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_compute_ok": true,
+  "aruco_available": true,
+  "realsense_devices": [
+    {
+      "name": "Intel RealSense D415",
+      "serial": "916512061966"
+    }
+  ],
+  "serial_ports": [
+    {
+      "port": "COM8",
+      "description": "USB-Enhanced-SERIAL CH343 (COM8)"
+    }
+  ]
+}

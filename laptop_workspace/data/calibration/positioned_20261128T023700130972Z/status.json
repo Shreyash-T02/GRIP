@@ -1,0 +1,11 @@
+{
+  "session_id": "3539c174032f43d581297d7fbc614b5f",
+  "state": "stopped",
+  "pose_number": 0,
+  "accepted": false,
+  "heartbeat": 1795833433.404318,
+  "entry_step": 1,
+  "entry_steps": 56,
+  "error": "elbow_flex did not settle within 0.3 degrees",
+  "torque_off": true
+}

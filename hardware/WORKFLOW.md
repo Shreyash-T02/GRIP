@@ -39,7 +39,7 @@ happens. You run two programs on the laptop. Everything else starts by itself.
  │        each trial's videos, once finished │            │   (confirmed file by file)    │
  └───────────────────────────────────────────┘            └───────────────────────────────┘
         ▲                                                         │
-   Codex reads the local live.json                  Claude watches: watch_runs.py --live / --follow
+   Claude (laptop) reads live.json                Claude watches: watch_runs.py --live / --follow
 ```
 
 ### One trial, step by step
@@ -99,7 +99,7 @@ happens. You run two programs on the laptop. Everything else starts by itself.
   - `watch_runs.py --live` shows what the robot is doing right now, with the measured lag.
   - `--follow` gives the quality check of each trial.
   - After a session it extracts DINOv2 features (`pipeline/features_live.py`) and evaluates the models.
-- **Codex on the laptop:**
+- **Claude Code on the laptop:**
   - reads the local `hardware/runs/grasp_<newest>/live.json`, `live_d415.jpg` and `trials.jsonl`;
   - can ask the server for its checks with `ssh %GRIP_SERVER% "cd grip && python3 hardware/watch_runs.py"`;
   - watches and reports only, and never controls the robot (see the rules at the end).
@@ -183,7 +183,7 @@ never mix with real data.
 | L3 | when it ends | `watch_runs.py --laptop-sim` · `features_live.py --sim --runs hardware/runs/laptop_sim` · `tests/test_features_live.py` on it | 10/10 trials arrived, vision = truth, tests pass |
 | L4 | run `--n 20` again; in the middle **switch Wi-Fi off for ~20 s**, then on | watch `--live`: a "no update" warning, then it resumes | executor never stops; `sync_runs` prints "interrupted (reconnecting)" and then sends the missed trials; all 20 arrive |
 | L5 | run `--n 10`; **Ctrl-C `sync_runs`** after trial 3, restart it after trial 6 | n/a | the trials sent while it was off arrive at restart (`runs\sim\.synced.json`) |
-| L6 | ask Codex: "read `hardware/runs/sim/<newest grasp_*>/live.json` and `trials.jsonl` and tell me the state and the last trial" | n/a | Codex reports the same state the server shows |
+| L6 | ask Claude (laptop): "read `hardware/runs/sim/<newest grasp_*>/live.json` and `trials.jsonl` and tell me the state and the last trial" | n/a | it reports the same state the server shows |
 
 When L1–L6 pass, the link is ready. A real session uses the same commands without `--sim`.
 
@@ -207,7 +207,7 @@ python3 hardware/watch_runs.py --live                # what the robot is doing r
 python3 hardware/watch_runs.py --follow              # each finished trial: OK or CHECK: <reason>
 ```
 
-### Live feed: watching a running session from the server (and from Codex on the laptop)
+### Live feed: watching a running session from the server (and from Claude on the laptop)
 
 ```
 LAPTOP                                                               SERVER  ~/grip/hardware/runs/
@@ -250,7 +250,7 @@ once a minute.
   result line, joint values and camera health. On the server it also has `lag_ms` and `link_rtt_ms`.
 - **Watching on the server:** the Claude session follows `live_events.log` (one line per change) and runs
   `watch_runs.py --follow` for the per-trial checks.
-- **Watching on the laptop (Codex or you):** the same `live.json` / `live_d415.jpg` are written locally in
+- **Watching on the laptop (Claude or you):** the same `live.json` / `live_d415.jpg` are written locally in
   `hardware/runs/grasp_<t>/` at the moment of each event, and `trials.jsonl` has every finished trial.
   For the server's per-trial checks:
   `ssh %GRIP_SERVER% "cd grip && python3 hardware/watch_runs.py"`.
@@ -303,11 +303,13 @@ misbehaves on the day.
 
 ## Rules for an AI assistant working on the laptop
 
-- **Do not write or change code here.** Code changes are made and sim-tested on the server, then pulled.
+- See also `CLAUDE.md` at the repo root (loaded automatically by Claude Code on both machines).
+- **Code is written and sim-tested on the server.** On the laptop:
   - Allowed edits: `hardware/config/cell.json` (port, camera serials, label thresholds measured on
     hardware).
-  - If something in the code is broken, record the exact error and the command, commit nothing else,
-    and leave the fix to the server.
+  - Small fixes needed to unblock a hardware step only, on a `laptop/<topic>` branch (never `main`), with the
+    exact error and command in the commit message; the server reviews and merges.
+  - `laptop_workspace/` is an archive of Codex's earlier laptop scripts and evidence: read it, don't build on it.
 - **Never raise speed, torque or workspace limits** in `cell.json`, and never skip `--sim` testing of a new
   motion. A human must be next to the arm, with a hand near the power switch, for every real run.
 - **Never commit `runs/*/trials/`** (large) or anything secret.

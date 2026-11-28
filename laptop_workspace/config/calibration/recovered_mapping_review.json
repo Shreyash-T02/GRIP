@@ -1,0 +1,43 @@
+{
+  "calibration_hash": "3d8b414eee96cf0a097974bceae2aba32ffe02166de952c44e015a7840b9a9cf",
+  "mapping_hash": "c88b85fd672eff24bc5d2977de3f72463b59ba68fa3b5768e933666b01f3b1d0",
+  "visual_pose_match": true,
+  "directions": {
+    "shoulder_pan": true,
+    "shoulder_lift": true,
+    "elbow_flex": true,
+    "wrist_flex": true,
+    "wrist_roll": true
+  },
+  "evidence": {
+    "visual_pose_match": [
+      "logs/diagnostics/recovered_mapping_20261128T013931Z",
+      "logs/diagnostics/recovered_mapping_20261128T014045Z"
+    ],
+    "shoulder_pan": {
+      "observation": "User moved base right viewed from behind; normalized position increased from -8.879 to 43.868 degrees, consistent with model positive right. Other joints folded between snapshots; not an isolated pose test.",
+      "source": "logs/diagnostics/recovered_mapping_20261128T014430Z"
+    },
+    "remaining": "All five direction observations recorded. Pose plan remains unreviewed and motion locked pending raised home and first powered transition review. Current shoulder/elbow positions are outside recovered ranges.",
+    "wrist_roll": {
+      "observation": "User rotated clockwise looking from wrist toward fingertips. ID 5 decreased from raw 2015 to 1512 (-44.22 degrees), matching model negative clockwise. Base and wrist bend also changed between snapshots; this confirms the reported sign, not an isolated motion or zero-offset accuracy.",
+      "before": "logs/diagnostics/recovered_mapping_20261128T014430Z",
+      "after": "logs/diagnostics/recovered_mapping_20261128T015821Z"
+    },
+    "shoulder_lift": {
+      "observation": "User moved upper arm forward; camera confirms forward upper-arm posture. ID 2 increased from raw 1473 to 2970 (+131.60 deg), consistent with model positive forward. Elbow changed -145.93 deg and wrist bend +26.46 deg: not isolated, not an accuracy test.",
+      "before": "logs/diagnostics/recovered_mapping_20261128T015958Z",
+      "after": "logs/diagnostics/recovered_mapping_20261128T020119Z"
+    },
+    "elbow_flex": {
+      "observation": "User folded elbow; ID 3 increased from raw 880 to 2442 (+137.32 degrees), consistent with model positive folding. Shoulder also changed substantially; direction evidence only, not an isolated movement or accuracy test.",
+      "before": "logs/diagnostics/recovered_mapping_20261128T020119Z",
+      "after": "logs/diagnostics/recovered_mapping_20261128T020226Z"
+    },
+    "wrist_flex": {
+      "observation": "User uncurled wrist outward; ID 4 decreased from raw 3232 to 1871 (-119.65 deg), consistent with model negative uncurl. Shoulder and elbow changed substantially too; reported sign confirmation, not an isolated test or zero/accuracy validation. Five fresh reads were stable within 0.09 degree. Camera capture timed out.",
+      "before": "logs/diagnostics/recovered_mapping_20261128T020226Z",
+      "after": "logs/diagnostics/recovered_wrist_uncurl.json"
+    }
+  }
+}

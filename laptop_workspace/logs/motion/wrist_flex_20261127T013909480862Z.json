@@ -1,0 +1,8 @@
+{
+  "joint": "wrist_flex",
+  "passed": false,
+  "samples": [],
+  "error": "Position is not in the middle 60% of recorded travel: 98.4%",
+  "torque_off_verified": true,
+  "settings_restored": true
+}

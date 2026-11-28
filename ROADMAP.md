@@ -138,6 +138,15 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
 
 *Gate:* calibration verify and the ruler check pass. Without them, no grasps.
 
+*Laptop status 2026-11-28* (Codex handoff merged; details in `hardware/HANDOFF_LAPTOP.md`):
+- H0 partial: env OK, SSH link not tested.
+- H1 done: motor calibration matches the verified file.
+- H2: canonical `joint_check.py` not run yet.
+- H3: blocked; Codex's own 30-pose collector stopped on wrist_roll voltage glitches. Now handled by
+  `grip_live/voltage.py`; use `calibrate.py`.
+- H4: not run.
+- The laptop now uses Claude Code (rules in `CLAUDE.md`).
+
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
 
 | LAPTOP + YOU | SERVER GPU0 | SERVER GPU1 / CPU | YOU (desk) |

@@ -1,0 +1,132 @@
+{
+  "differences": {
+    "shoulder_pan": {
+      "homing_offset": {
+        "saved": 1700,
+        "motor": 1861
+      },
+      "range_min": {
+        "saved": 877,
+        "motor": 719
+      },
+      "range_max": {
+        "saved": 3585,
+        "motor": 3431
+      }
+    },
+    "shoulder_lift": {
+      "homing_offset": {
+        "saved": 698,
+        "motor": 676
+      },
+      "range_min": {
+        "saved": 769,
+        "motor": 820
+      },
+      "range_max": {
+        "saved": 3329,
+        "motor": 3340
+      }
+    },
+    "elbow_flex": {
+      "homing_offset": {
+        "saved": -374,
+        "motor": -389
+      },
+      "range_min": {
+        "saved": 810,
+        "motor": 833
+      },
+      "range_max": {
+        "saved": 3027,
+        "motor": 3032
+      }
+    },
+    "wrist_flex": {
+      "homing_offset": {
+        "saved": 1890,
+        "motor": 1839
+      },
+      "range_min": {
+        "saved": 890,
+        "motor": 974
+      },
+      "range_max": {
+        "saved": 2925,
+        "motor": 3214
+      }
+    },
+    "wrist_roll": {
+      "homing_offset": {
+        "saved": 1586,
+        "motor": -1486
+      }
+    },
+    "gripper": {
+      "homing_offset": {
+        "saved": -1648,
+        "motor": -1631
+      },
+      "range_min": {
+        "saved": 2043,
+        "motor": 2041
+      },
+      "range_max": {
+        "saved": 3507,
+        "motor": 3485
+      }
+    }
+  },
+  "actual": {
+    "shoulder_pan": {
+      "id": 1,
+      "drive_mode": 0,
+      "homing_offset": 1861,
+      "range_min": 719,
+      "range_max": 3431
+    },
+    "shoulder_lift": {
+      "id": 2,
+      "drive_mode": 0,
+      "homing_offset": 676,
+      "range_min": 820,
+      "range_max": 3340
+    },
+    "elbow_flex": {
+      "id": 3,
+      "drive_mode": 0,
+      "homing_offset": -389,
+      "range_min": 833,
+      "range_max": 3032
+    },
+    "wrist_flex": {
+      "id": 4,
+      "drive_mode": 0,
+      "homing_offset": 1839,
+      "range_min": 974,
+      "range_max": 3214
+    },
+    "wrist_roll": {
+      "id": 5,
+      "drive_mode": 0,
+      "homing_offset": -1486,
+      "range_min": 0,
+      "range_max": 4095
+    },
+    "gripper": {
+      "id": 6,
+      "drive_mode": 0,
+      "homing_offset": -1631,
+      "range_min": 2041,
+      "range_max": 3485
+    }
+  },
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  }
+}

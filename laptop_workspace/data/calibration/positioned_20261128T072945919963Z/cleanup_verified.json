@@ -1,0 +1,30 @@
+{
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "voltage": {
+    "shoulder_pan": 73,
+    "shoulder_lift": 73,
+    "elbow_flex": 73,
+    "wrist_flex": 73,
+    "wrist_roll": 73,
+    "gripper": 72
+  },
+  "wrist_settings": {
+    "wrist_flex": {
+      "I_Coefficient": 0,
+      "Integral_Limit": 0,
+      "Torque_Limit": 500
+    },
+    "wrist_roll": {
+      "I_Coefficient": 0,
+      "Integral_Limit": 0,
+      "Torque_Limit": 1000
+    }
+  }
+}

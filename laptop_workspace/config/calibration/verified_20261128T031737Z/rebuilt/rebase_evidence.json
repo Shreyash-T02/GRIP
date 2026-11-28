@@ -1,0 +1,13 @@
+{
+  "old_calibration_hash": "3d8b414eee96cf0a097974bceae2aba32ffe02166de952c44e015a7840b9a9cf",
+  "new_calibration_hash": "8ef595ee8858bf56c05b9c66995051a13e7665dd36360878d2c23e2f06572fbc",
+  "normalization_shift_deg": [
+    23.164835164835164,
+    0.7472527472527473,
+    -0.8351648351648352,
+    0.21978021978021978,
+    -5.714285714285714
+  ],
+  "mapping_hash": "bd1903a6eea30866a5890dd04642195c95f0c5477a624c487dc77425e3bf6ea2",
+  "note": "Algebraic preservation of prior provisional physical mapping, not new visual validation."
+}

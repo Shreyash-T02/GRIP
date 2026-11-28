@@ -1,0 +1,73 @@
+"""Move one supported joint about 3 degrees and back; other motors stay off."""
+import argparse
+import json
+import time
+from pathlib import Path
+from lerobot.motors import Motor, MotorCalibration, MotorNormMode
+from lerobot.motors.feetech import FeetechMotorsBus as SerialMotorsBus
+p = argparse.ArgumentParser()
+p.add_argument('joint', choices=['shoulder_pan','shoulder_lift','elbow_flex','wrist_flex','wrist_roll','gripper'])
+p.add_argument('--degrees', type=float, default=3.0)
+a = p.parse_args()
+if not 0 < a.degrees <= 6:
+    p.error('Movement must be greater than zero and at most 6 degrees')
+root = Path(__file__).resolve().parents[2]
+cal = json.loads((root/'config/calibration/grip_so101_follower.json').read_text())
+hardware = json.loads((root/'config/hardware.json').read_text(encoding='utf-8-sig'))
+bus = SerialMotorsBus(port=hardware['port'], motors={n:Motor(c['id'],'sts3215',MotorNormMode.DEGREES) for n,c in cal.items()},calibration={n:MotorCalibration(**c) for n,c in cal.items()})
+report = {'joint':a.joint,'passed':False}
+try:
+    bus.connect()
+    assert bus.is_calibrated, 'Calibration mismatch'
+    torque = bus.sync_read('Torque_Enable',normalize=False)
+    assert not any(torque.values()), 'Expected all motors off before supported-joint test'
+    positions = bus.sync_read('Present_Position',normalize=False)
+    start = int(positions[a.joint])
+    c = cal[a.joint]
+    assert c['range_min'] <= start <= c['range_max'], 'Starting position outside calibration'
+    ticks = round(a.degrees * 4096 / 360)
+    delta = ticks if start < (c['range_min']+c['range_max'])/2 else -ticks
+    target = start + delta
+    assert c['range_min']+10 <= target <= c['range_max']-10, 'Insufficient travel margin'
+    report.update(start=start,target=target)
+    bus.write('Goal_Position',a.joint,start,normalize=False)
+    bus.enable_torque(a.joint)
+    def position():
+        return int(bus.sync_read('Present_Position',[a.joint],normalize=False)[a.joint])
+    time.sleep(.2)
+    assert abs(position()-start) <= 20, 'Unexpected motion on enabling torque'
+    for begin,end in [(start,target),(target,start)]:
+        duration = 3.0
+        ramp_start = time.monotonic()
+        while True:
+            u = min(1.0, (time.monotonic()-ramp_start)/duration)
+            blend = 10*u**3 - 15*u**4 + 6*u**5
+            goal = round(begin+(end-begin)*blend)
+            bus.write('Goal_Position',a.joint,goal,normalize=False)
+            actual=position()
+            report.setdefault('samples', []).append({'goal':goal,'actual':actual})
+            if abs(actual-goal)>25:
+                raise RuntimeError(f'Tracking error: goal={goal}, actual={actual}')
+            if u >= 1.0:
+                break
+            time.sleep(.02)
+        time.sleep(.3)
+        measured=position()
+        assert abs(measured-end)<=15, f'Target not reached: {measured} versus {end}'
+        report['outward_actual' if end==target else 'return_actual']=measured
+    report['encoder_check_passed']=True
+    report['status']='Awaiting user confirmation of visible motion'
+except Exception as e:
+    report['error']=str(e)
+    raise
+finally:
+    if bus.is_connected:
+        try:
+            bus.disable_torque(a.joint)
+            report['torque_off_verified'] = not bool(bus.sync_read('Torque_Enable',[a.joint],normalize=False)[a.joint])
+        finally:
+            bus.disconnect(disable_torque=False)
+    path=root/'logs'/'motion'/f'motion_test_{a.joint}.json'
+    path.write_text(json.dumps(report,indent=2),encoding='utf-8')
+    print(json.dumps({k:v for k,v in report.items() if k != 'samples'},indent=2))
+

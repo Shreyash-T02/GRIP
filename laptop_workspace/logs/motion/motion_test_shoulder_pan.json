@@ -1,0 +1,12 @@
+{
+  "joint": "shoulder_pan",
+  "passed": false,
+  "start": 2236,
+  "target": 2168,
+  "outward_actual": 2171,
+  "return_actual": 2230,
+  "encoder_check_passed": true,
+  "status": "Visible movement confirmed; smoothness failed",
+  "torque_off_verified": true,
+  "user_observation": "Visible movement, shaking throughout"
+}

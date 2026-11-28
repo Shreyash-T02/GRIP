@@ -1,0 +1,11 @@
+{
+  "difference_from_planned_start_deg": [
+    33.6,
+    -97.7,
+    59.3,
+    171.4,
+    -0.4
+  ],
+  "motion_enabled": false,
+  "check": "tip too low z=0.019"
+}

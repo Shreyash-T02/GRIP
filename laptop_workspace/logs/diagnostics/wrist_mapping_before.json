@@ -1,0 +1,28 @@
+{
+  "time_utc": "2026-11-27T01:34:39.511855+00:00",
+  "port": "COM8",
+  "motor_ids": {
+    "shoulder_pan": 1,
+    "shoulder_lift": 2,
+    "elbow_flex": 3,
+    "wrist_flex": 4,
+    "wrist_roll": 5,
+    "gripper": 6
+  },
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "positions": {
+    "shoulder_pan": 2215,
+    "shoulder_lift": 838,
+    "elbow_flex": 3023,
+    "wrist_flex": 2892,
+    "wrist_roll": 2008,
+    "gripper": 2054
+  }
+}

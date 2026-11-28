@@ -1,0 +1,1253 @@
+{
+  "joint": "wrist_flex",
+  "passed": false,
+  "samples": [
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.265,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.296,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.328,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.359,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.39,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.406,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.437,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.468,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.5,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.531,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.546,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.578,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.609,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.64,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.671,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.703,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.734,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2113,
+      "time": 113553.75,
+      "goal": 2113
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.781,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.812,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.843,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.875,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.89,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.921,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 1,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.953,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 0,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113553.984,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 1,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.015,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 1,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.046,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 2,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.062,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 3,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.093,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 3,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.125,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 3,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.156,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 3,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.187,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.218,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.234,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2113,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.265,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2111,
+      "Present_Voltage": 73,
+      "Present_Current": 3,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.296,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2108,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.328,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2108,
+      "Present_Voltage": 73,
+      "Present_Current": 3,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.359,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.375,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.406,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.437,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.468,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.5,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.531,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.546,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.578,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.609,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.64,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.671,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.703,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.718,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 72,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.75,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.781,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.812,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.843,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.859,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.89,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.921,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.953,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113554.984,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 69,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.0,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.031,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.062,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.093,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.125,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.14,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.171,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.203,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.234,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.25,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.281,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.312,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.343,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.375,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.406,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.437,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.453,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.484,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.515,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.546,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.578,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.593,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.625,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.656,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.687,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.703,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.734,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.765,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.796,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.828,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.859,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.875,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.906,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 9,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.937,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113555.968,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.0,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.015,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.046,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.078,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.109,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.14,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.171,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 72,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.187,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.218,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 72,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.25,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.281,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 7,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.312,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.343,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 72,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.359,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.39,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.421,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 9,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.453,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.484,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.5,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 72,
+      "Present_Current": 4,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.531,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.562,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.593,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.625,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 72,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.64,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.671,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 8,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.703,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 5,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.734,
+      "goal": 2079
+    },
+    {
+      "Present_Position": 2105,
+      "Present_Voltage": 73,
+      "Present_Current": 6,
+      "Status": 0,
+      "Torque_Enable": 1,
+      "Goal_Position": 2079,
+      "time": 113556.765,
+      "goal": 2079
+    }
+  ],
+  "start": 2113,
+  "target": 2079,
+  "error": "outward target not reached",
+  "torque_off_verified": true,
+  "settings_restored": true,
+  "user_observation": "Smooth but insufficient movement",
+  "status": "Target undershoot confirmed"
+}

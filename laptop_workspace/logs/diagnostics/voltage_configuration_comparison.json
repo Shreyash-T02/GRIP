@@ -1,0 +1,62 @@
+{
+  "shoulder_pan": {
+    "Model_Number": 777,
+    "Firmware_Major_Version": 3,
+    "Firmware_Minor_Version": 10,
+    "Min_Voltage_Limit": 40,
+    "Max_Voltage_Limit": 120,
+    "Present_Voltage": 73,
+    "Status": 0,
+    "Torque_Enable": 0
+  },
+  "shoulder_lift": {
+    "Model_Number": 777,
+    "Firmware_Major_Version": 3,
+    "Firmware_Minor_Version": 10,
+    "Min_Voltage_Limit": 40,
+    "Max_Voltage_Limit": 80,
+    "Present_Voltage": 73,
+    "Status": 0,
+    "Torque_Enable": 0
+  },
+  "elbow_flex": {
+    "Model_Number": 777,
+    "Firmware_Major_Version": 3,
+    "Firmware_Minor_Version": 10,
+    "Min_Voltage_Limit": 40,
+    "Max_Voltage_Limit": 120,
+    "Present_Voltage": 73,
+    "Status": 0,
+    "Torque_Enable": 0
+  },
+  "wrist_flex": {
+    "Model_Number": 777,
+    "Firmware_Major_Version": 3,
+    "Firmware_Minor_Version": 10,
+    "Min_Voltage_Limit": 40,
+    "Max_Voltage_Limit": 120,
+    "Present_Voltage": 73,
+    "Status": 0,
+    "Torque_Enable": 0
+  },
+  "wrist_roll": {
+    "Model_Number": 777,
+    "Firmware_Major_Version": 3,
+    "Firmware_Minor_Version": 10,
+    "Min_Voltage_Limit": 40,
+    "Max_Voltage_Limit": 120,
+    "Present_Voltage": 73,
+    "Status": 0,
+    "Torque_Enable": 0
+  },
+  "gripper": {
+    "Model_Number": 777,
+    "Firmware_Major_Version": 3,
+    "Firmware_Minor_Version": 10,
+    "Min_Voltage_Limit": 40,
+    "Max_Voltage_Limit": 120,
+    "Present_Voltage": 72,
+    "Status": 0,
+    "Torque_Enable": 0
+  }
+}

@@ -1,0 +1,324 @@
+[
+  {
+    "joint": "wrist_flex",
+    "start_degrees": 72.83516483516483,
+    "target_degrees": 68.83516483516483,
+    "samples": [
+      {
+        "time": 1795836378.9218187,
+        "position_degrees": 72.83516483516483,
+        "current_raw": 0,
+        "load_raw": 0,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.032883,
+        "position_degrees": 72.83516483516483,
+        "current_raw": 1,
+        "load_raw": 24,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.1439028,
+        "position_degrees": 72.83516483516483,
+        "current_raw": 2,
+        "load_raw": 48,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.2572656,
+        "position_degrees": 72.83516483516483,
+        "current_raw": 3,
+        "load_raw": 72,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.3689218,
+        "position_degrees": 72.83516483516483,
+        "current_raw": 5,
+        "load_raw": 88,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.4809697,
+        "position_degrees": 71.95604395604396,
+        "current_raw": 2,
+        "load_raw": 72,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.5889742,
+        "position_degrees": 71.6043956043956,
+        "current_raw": 3,
+        "load_raw": 84,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.7039747,
+        "position_degrees": 71.51648351648352,
+        "current_raw": 3,
+        "load_raw": 88,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.8123376,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 72,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836379.9208093,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.0395317,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.1500883,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.2562902,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.3728213,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.4837952,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.5955684,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.7083745,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.8121526,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836380.9303393,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.041497,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.1539204,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.2606773,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.3751683,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.485059,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.597681,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.708334,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.820506,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836381.9299326,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.0422866,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.153973,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.2657936,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.3771698,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.485105,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.595702,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.7087872,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.8168752,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836382.922504,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.0418093,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.151403,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.2623613,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.3751326,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.4872878,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.596318,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.7135384,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 3,
+        "load_raw": 68,
+        "voltage_raw": 73
+      },
+      {
+        "time": 1795836383.820603,
+        "position_degrees": 70.37362637362638,
+        "current_raw": 2,
+        "load_raw": 68,
+        "voltage_raw": 73
+      }
+    ]
+  }
+]
