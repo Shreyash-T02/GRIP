@@ -169,6 +169,24 @@ how often a human has to step in.
      `%USERPROFILE%\.ssh\config` and use that alias as `GRIP_SERVER`.
 3. **Check it:** `python hardware/sync_runs.py --once` should print `syncing ...` and exit.
 
+## Testing the link (once, before the first real session; no robot needed)
+
+The arm and cameras stay unplugged. The laptop runs the sim twin through the real network and the real
+SSH connection. Sim sessions go to `runs/sim/` on the laptop and to `runs/laptop_sim/` on the server, so they
+never mix with real data.
+
+| Step | Laptop (PowerShell / Anaconda Prompt, `conda activate lerobot`, in the repo folder) | Server (Claude does this) | Pass |
+|---|---|---|---|
+| L0 | `git pull` · `pip install -r hardware\requirements-laptop.txt` · `python hardware\setup_assets.py` · SSH key + `GRIP_SERVER` (One-time setup above) · `ssh %GRIP_SERVER% "echo ok"` | n/a | prints `ok`, **no password prompt** |
+| L1 | `python hardware\sync_runs.py --selftest` | n/a | `PASS`; send the two numbers (round trip, MB/s) to Claude |
+| L2 | terminal 2: `python hardware\sync_runs.py --sim` · terminal 1: `python hardware\grasp_executor.py --sim --n 10` | `python3 hardware/watch_runs.py --live` | every phase shows up on the server; `lag` < 100 ms |
+| L3 | when it ends | `watch_runs.py --laptop-sim` · `features_live.py --sim --runs hardware/runs/laptop_sim` · `tests/test_features_live.py` on it | 10/10 trials arrived, vision = truth, tests pass |
+| L4 | run `--n 20` again; in the middle **switch Wi-Fi off for ~20 s**, then on | watch `--live`: a "no update" warning, then it resumes | executor never stops; `sync_runs` prints "interrupted (reconnecting)" and then sends the missed trials; all 20 arrive |
+| L5 | run `--n 10`; **Ctrl-C `sync_runs`** after trial 3, restart it after trial 6 | n/a | the trials sent while it was off arrive at restart (`runs\sim\.synced.json`) |
+| L6 | ask Codex: "read `hardware/runs/sim/<newest grasp_*>/live.json` and `trials.jsonl` and tell me the state and the last trial" | n/a | Codex reports the same state the server shows |
+
+When L1–L6 pass, the link is ready. A real session uses the same commands without `--sim`.
+
 ## A data-collection session
 
 **Laptop, terminal 1 (robot):**

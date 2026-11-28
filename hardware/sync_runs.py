@@ -5,6 +5,9 @@ Run it in a SECOND terminal next to grasp_executor.py:
 
   python hardware/sync_runs.py --host <user>@<server>           # live feed + send each trial as soon as it ends
   python hardware/sync_runs.py --host <user>@<server> --once    # send everything not yet sent, then exit
+  python hardware/sync_runs.py --selftest                       # link test: round trip + transfer speed, no robot
+  python hardware/sync_runs.py --sim                            # for `grasp_executor.py --sim` on the laptop:
+                                                                #   runs/sim/ -> server runs/laptop_sim/ (kept apart)
 
 (or set the environment variable GRIP_SERVER=<user>@<server> and drop --host).
 Needs key-based SSH login to the server (`ssh <user>@<server>` must work without a password prompt).
@@ -28,6 +31,7 @@ sys.stdout.reconfigure(line_buffering=True)
 HW = Path(__file__).resolve().parent
 RUNS = HW / "runs"
 STATE = RUNS / ".synced.json"
+PREFIX = ""                                         # remote sub-folder: "" (real) or "laptop_sim/" (--sim)
 RECV = "python3 -u grip/hardware/live_recv.py"     # relative to the remote home directory
 LIVE_PORT = 47615
 
@@ -116,12 +120,12 @@ class Bulk:
             for i in todo:
                 t0 = time.time(); d = sess / "trials" / f"{i:04d}"; size = 0
                 for f in sorted(d.iterdir()):
-                    if f.is_file(): self.send_file(f, f"{sess.name}/trials/{i:04d}/{f.name}"); size += f.stat().st_size
+                    if f.is_file(): self.send_file(f, f"{PREFIX}{sess.name}/trials/{i:04d}/{f.name}"); size += f.stat().st_size
                 st["trials"].append(i); save_state(state); n_new += 1
                 dt = time.time() - t0
                 print(f"{sess.name} trial {i:04d} sent: {size / 1e6:.1f} MB in {dt:.1f} s ({size / 1e6 / max(dt, 1e-3):.1f} MB/s)")
             for k in changed:
-                self.send_file(sess / k, f"{sess.name}/{k}"); st["small"][k] = small[k]
+                self.send_file(sess / k, f"{PREFIX}{sess.name}/{k}"); st["small"][k] = small[k]
             if changed: save_state(state)
         return n_new
 
@@ -142,7 +146,7 @@ class Live:
             except socket.timeout: continue
             except OSError: return
             try:
-                m = json.loads(b)
+                m = json.loads(b); m["root"] = PREFIX.rstrip("/")
                 if m.get("kind") == "status": m["link"] = dict(rtt_ms=self.rtt, clock_offset_s=self.offset)
                 if m.get("kind") == "trial_done": self.kick.set()                 # send that trial now
                 self.ch.send(m); self.n_fwd += 1; self.warned = False
@@ -163,13 +167,40 @@ class Live:
                 self.rtt = None
 
 
+def selftest(host, opts, n_ping=20, mb=10):
+    """Round trip on an open connection + bulk throughput (one `mb` MB file to runs/linktest/ on the server)."""
+    ch = Channel("live", host, opts); rtts = []
+    ch.send(dict(kind="ping", id=0)); ch.wait("pong", 0, timeout=15)           # opens the connection (login once)
+    for k in range(1, n_ping + 1):
+        t0 = time.time(); ch.send(dict(kind="ping", id=k)); r = ch.wait("pong", k, timeout=5)
+        if r is not None: rtts.append(1000 * (time.time() - t0))
+        time.sleep(0.05)
+    ch.close()
+    if not rtts: sys.exit("FAIL: no reply from hardware/live_recv.py on the server (is the repo at ~/grip there?)")
+    rtts.sort(); p50, p95 = rtts[len(rtts) // 2], rtts[int(0.95 * (len(rtts) - 1))]
+    b = Bulk(host, opts); data = os.urandom(mb << 20); t0 = time.time(); b.n = 1
+    b.ch.send(dict(kind="file", path="linktest/blob.bin", size=len(data), id=1), data)
+    r = b.ch.wait("ack", 1, timeout=120); dt = time.time() - t0; b.ch.close()
+    if r is None or int(r[2]) != len(data): sys.exit("FAIL: test file not acknowledged by the server")
+    mbs = mb / dt; trial_s = 5 / mbs
+    print(f"round trip: median {p50:.1f} ms, p95 {p95:.1f} ms ({len(rtts)}/{n_ping} pings)")
+    print(f"transfer:   {mb} MB in {dt:.2f} s = {mbs:.1f} MB/s  -> a 5 MB trial takes ~{trial_s:.1f} s")
+    ok = p95 < 100 and trial_s < 8
+    print("PASS" if ok else "WARN", "- live lag ~ half the round trip;",
+          "fine for watching" if ok else "slow link: use a wired connection / check VPN; data is still safe, just later")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default=os.environ.get("GRIP_SERVER"), help="<user>@<server> (or env GRIP_SERVER)")
     ap.add_argument("--once", action="store_true"); ap.add_argument("--every", type=float, default=10, help="fallback scan [s]")
     ap.add_argument("--port", type=int, default=None, help="SSH port if not 22")
     ap.add_argument("--no-live", action="store_true", help="do not forward the live feed")
+    ap.add_argument("--sim", action="store_true", help="send runs/sim/ (laptop sim sessions) to server runs/laptop_sim/")
+    ap.add_argument("--selftest", action="store_true", help="measure the link (round trip, MB/s) and exit")
     a = ap.parse_args()
+    global RUNS, STATE, PREFIX
+    if a.sim: RUNS, PREFIX = HW / "runs" / "sim", "laptop_sim/"; STATE = RUNS / ".synced.json"
     if not a.host: sys.exit("give --host <user>@<server> or set GRIP_SERVER")
     opts = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=10"] + (["-o", f"Port={a.port}"] if a.port else [])
     RUNS.mkdir(exist_ok=True); state = load_state()
@@ -177,6 +208,7 @@ def main():
     if r.returncode != 0:
         sys.exit(f"cannot reach the server without a password ({r.stderr.strip()[:200]}). Set up an SSH key first (see hardware/WORKFLOW.md).")
     print(f"server reachable (first login {time.time() - t0:.1f} s; from now on the connections stay open)")
+    if a.selftest: selftest(a.host, opts); return
     bulk, kick, live = Bulk(a.host, opts), threading.Event(), None
     if not a.once and not a.no_live:
         try:

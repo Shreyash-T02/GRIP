@@ -3,6 +3,7 @@
   python hardware/watch_runs.py                 # summary of every session in hardware/runs/
   python hardware/watch_runs.py --follow        # keep watching; print each new trial and any problem
   python hardware/watch_runs.py --sim           # the same for sim sessions (runs/sim/)
+  python hardware/watch_runs.py --laptop-sim    # sim sessions run on the laptop (sync_runs.py --sim -> runs/laptop_sim/)
   python hardware/watch_runs.py --live          # live status of the running session (sync_runs.py live feed), on every change
 
 Per trial it flags what would make the data unusable or the labels suspect:
@@ -64,7 +65,7 @@ def summary(sess, recs):
 
 def live(root, every=0.2):
     """Print the live feed (runs/LIVE.json, written by live_recv.py) on every change; warn if it goes stale."""
-    f, last, t_seen = root / "LIVE.json", None, 0
+    f, last, t_seen = HW / "runs" / "LIVE.json", None, 0
     print(f"watching {f}  (image: runs/<session>/live_d415.jpg; events: runs/<session>/live_events.log; Ctrl-C stops)")
     while True:
         try:
@@ -93,7 +94,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--follow", action="store_true"); ap.add_argument("--sim", action="store_true")
     ap.add_argument("--every", type=float, default=10); ap.add_argument("--live", action="store_true")
-    a = ap.parse_args(); root = HW / "runs" / ("sim" if a.sim else "")
+    ap.add_argument("--laptop-sim", action="store_true")
+    a = ap.parse_args(); root = HW / "runs" / ("sim" if a.sim else "laptop_sim" if a.laptop_sim else "")
     if a.live:
         try: live(root)
         except KeyboardInterrupt: return

@@ -102,11 +102,14 @@ def video_frames(path, want):
     cap.release(); return out
 
 
-def load_trials(runs):
+def load_trials(runs, sim):
+    """Sessions under `runs` whose session.json says sim == `sim` (real data never mixes with sim sessions,
+    which also live under hardware/runs/: sim/ and laptop_sim/)."""
     rows = []
     for sess in sorted(Path(runs).rglob("grasp_*")):
         if not (sess / "trials.jsonl").exists() or not (sess / "session.json").exists(): continue
         S = json.loads((sess / "session.json").read_text())
+        if bool(S.get("sim")) != sim: continue
         for line in (sess / "trials.jsonl").read_text().splitlines():
             r = json.loads(line); tdir = sess / "trials" / f"{r['idx']:04d}"
             if r.get("status") != "ok" or not (tdir / "frames.json").exists(): continue
@@ -126,7 +129,7 @@ def main():
     if a.selftest: return
     from features import pad_resize
     from grip_live.jointmap import JointMap
-    rows = load_trials(runs)
+    rows = load_trials(runs, a.sim)
     if not a.sim: rows = [x for x in rows if "/sim/" not in str(x[0])]
     if a.limit: rows = rows[:a.limit]
     n = len(rows); print(f"{n} trials from {len({str(x[0]) for x in rows})} sessions under {runs}")
