@@ -1,0 +1,101 @@
+{
+ "id": "GRIP-v2-external-1 (ROADMAP A3)",
+ "written": "2026-11-27 18:36:42 PST",
+ "status": "registered BEFORE downloading the E1 data; no external outcome has been seen",
+ "question": "Does the frozen v2 pipeline (automatic labels + tmv on DINOv2) hold up on Alkatt CubeToBowl episodes it never touched?",
+ "data": {
+  "E1": [
+   {
+    "short": "act100S",
+    "repo": "Alkatt/eval_act_100k_so101_CubeToBowl_ASN_FORMAL_SEEN_POSITIONS_20251121",
+    "revision": "c2482fc1b9202c7df834e20c962f5b30705ca6cf",
+    "policy": "ACT 100k",
+    "positions": "seen family (S)"
+   },
+   {
+    "short": "smolU",
+    "repo": "Alkatt/eval_smolval_so101_CubeToBowl_ASN_FORMAL_UNSEEN_POSITIONS_20251120",
+    "revision": "178b717973b76a3b9b0dfcc4f2a1e0695ec1e179",
+    "policy": "SmolVLA",
+    "positions": "unseen family (U)"
+   },
+   {
+    "short": "act19",
+    "repo": "Alkatt/eval_act_so101_CubeToBowl_ASN_FORMAL_20251119",
+    "revision": "abc2d80ae14683e02541b5bd166cdea207992b13",
+    "policy": "ACT",
+    "positions": "unknown (day before the SEEN/UNSEEN runs)"
+   }
+  ],
+  "why_untouched": "same lab / protocol / 3 cameras as the 4 study sets, published the same week, never downloaded or used (grep of the repo: no reference before 2026-11-27)",
+  "caveat": "the cube positions (blocks of 10 episodes) are the same position families as in the training sets, so E1 tests NEW EPISODES, POLICY CHECKPOINTS and POLICY x POSITION combinations (SmolVLA was never seen at U positions), not new positions. Internal CV held out whole positions, so E1 is not harder than CV on that axis; it is harder on the policy axis for smolU.",
+  "E2_E3": "later Alkatt runs (new cubes/tasks, 2026) and other labs: registered separately after a label-free look at camera setup; not part of this file"
+ },
+ "pipeline": {
+  "segmentation": "pipeline/segment_alkatt.py segment_episode() with its parameters P unchanged; per-set gripper thresholds by the same percentile rule; cluster for CIs = (set, block of 10 episodes)",
+  "labels": "frozen scripts run UNCHANGED (hashes checked against splits/labels_v2_freeze.json before running) in an isolated HOME (as repro/reproduce.sh): gripper_rule, vision_detect (+ --pre), vision_rule, timing_rule, label_model. Dawid-Skene is re-estimated on the external attempts (that is the frozen procedure). Eligible = label in {success, fail}, as in train_v2.load_labels.",
+  "features": "pipeline/features_v2.py procedure unchanged (DINOv2-B [CLS; mean patch], ResNet18; 3 cameras x 16 frames; strictly causal)",
+  "models": "pipeline/train_v2.py run_tmv / run_sklearn UNCHANGED: external attempts are an extra fold that training never uses (train_ok=False); the pre-registered recipe is fit on all 1,412-attempt eligible original data (inner early-stopping / hyper-parameter split from original data only), 3 seeds averaged as in protocol_v2"
+ },
+ "runs": [
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "cams": [
+    0,
+    1,
+    2
+   ],
+   "role": "PRIMARY"
+  },
+  {
+   "model": "tmv",
+   "h": 0.5,
+   "cams": [
+    2
+   ],
+   "role": "secondary: wrist only (the view that carries the signal)"
+  },
+  {
+   "model": "logreg_mv",
+   "h": 0.5,
+   "cams": [
+    0,
+    1,
+    2
+   ],
+   "role": "secondary baseline"
+  },
+  {
+   "model": "logreg_mid",
+   "h": 0.5,
+   "role": "secondary baseline: midterm recipe"
+  },
+  {
+   "model": "constant",
+   "h": 0.5,
+   "role": "sanity: AUROC 0.5"
+  }
+ ],
+ "metrics": {
+  "primary": "AUROC of tmv_h0.5 on all eligible E1 attempts, 95% CI by cluster bootstrap over (set, block), B=2000",
+  "secondary": [
+   "AUROC per set",
+   "paired AUROC difference tmv - logreg_mid (same bootstrap)",
+   "balanced accuracy at 0.5, Brier, ECE (10 bins)",
+   "label agreement between the three rules on E1 vs on the study data (label-quality proxy; no human labels)"
+  ]
+ },
+ "hypotheses": [
+  "H1: tmv_h0.5 AUROC on E1 >= 0.85 (internal CV: 0.940 all attempts, ~0.82-0.85 on real attempts)",
+  "H2: tmv_h0.5 - logreg_mid > 0 (CI excludes 0)"
+ ],
+ "reporting": "all registered numbers are reported whatever they show; anything not listed here is labelled exploratory",
+ "frozen_refs": {
+  "labels_freeze_sha256": "87abc2413538c1712e3cd114c8160a8ebbf01898b8a33594a9e2dd709c575b2a",
+  "protocol_v2_sha256": "2ea831aaa3196cafd48cb6c4725a35a54c518f3e4f28d26b1254afa5b87f1315",
+  "train_v2_sha256": "fe9932b5481fade2b037fd40294ca19247fa933ca64abf94d13411ddf23ed0e8",
+  "segment_alkatt_sha256": "f3eaa697e48107e8d229d2b6d90416f6d65e918770de6c1fa328936e8384bcf8",
+  "folds_v2_sha256": "d9091f50bec5538a3116e8aa26f8b023249331cdcfae19db224d7ff33510dc31"
+ }
+}

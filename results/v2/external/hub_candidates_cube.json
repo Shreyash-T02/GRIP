@@ -1,0 +1,927 @@
+{
+"alkatt": [
+{
+"id": "Alkatt/eval_ACT_whiteblackcube_16_04_2026_full",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 40,
+"frames": 15679,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_ACT_whiteblackcube_16_04_2026_v1",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 8783,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_ACT_whiteblackcube_16_04_2026_v2",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 6896,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_SMOLVLA_whiteblackcube_16_04_2026_full",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 40,
+"frames": 15680,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_SMOLVLA_whiteblackcube_16_04_2026_v1",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 7685,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_SMOLVLA_whiteblackcube_16_04_2026_v3",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 7995,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_SmolVLA_pickredcube_2026_06_09",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 65,
+"frames": 44711,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_SmolVLA_pickredcube_2026_06_18",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 90,
+"frames": 63091,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_SmolVLA_sortredbluecube_2026_06_19",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 100,
+"frames": 153836,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_SmolVLA_stackredcube_2026_06_19",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 80,
+"frames": 66071,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_act_100k_so101_CubeToBowl_ASN_FORMAL_SEEN_POSITIONS_20251121",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 130,
+"frames": 57193,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_act_100k_so101_CubeToBowl_ASN_FORMAL_UNSEEN_POSITIONS_20251121",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 130,
+"frames": 83107,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_act_so101_CubeToBowl_ASN_FORMAL_20251119",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 50,
+"frames": 30133,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_act_so101_CubeToBowl_ASN_FORMAL_SEEN_POSITIONS_20251120",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 130,
+"frames": 86104,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_act_so101_CubeToBowl_ASN_FORMAL_UNSEEN_POSITIONS_20251121",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 130,
+"frames": 88880,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_smolval_so101_CubeToBowl_ASN_FORMAL_UNSEEN_POSITIONS_20251120",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 130,
+"frames": 69408,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "Alkatt/eval_smolvla_so101_CubeToBowl_ASN_FORMAL_SEEN_POSITIONS_20251120",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 130,
+"frames": 56003,
+"cams": [
+"camera1",
+"camera2",
+"camera3"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+}
+],
+"other": [
+{
+"id": "k1000dai/eval_so101_put_yellow_block_on_conveyor_fast",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 100,
+"frames": 42039,
+"cams": [
+"wrist",
+"top",
+"eval"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "ricky0526/eval_so101_move_block",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 72,
+"frames": 36345,
+"cams": [
+"wrist",
+"side"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "aakashv100/eval_so101-pick-cube-v2-fixed",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 50,
+"frames": 89373,
+"cams": [
+"gripper_cam",
+"top_cam"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "aakashv100/eval_so101-pick-cube-v2-random",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 50,
+"frames": 89414,
+"cams": [
+"gripper_cam",
+"top_cam"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "aakashv100/eval_so101-pick-cube-v2-smolvla-fixed",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 50,
+"frames": 59822,
+"cams": [
+"gripper_cam",
+"top_cam"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "liuhuanjim013/eval_act_so100_block.bak",
+"robot": "so100",
+"ver": "v2.1",
+"fps": 30,
+"eps": 47,
+"frames": 29764,
+"cams": [
+"top",
+"hand"
+],
+"sdim": 6,
+"snames": [
+"main_shoulder_pan",
+"main_shoulder_lift",
+"main_elbow_flex",
+"main_wrist_flex",
+"main_wrist_roll",
+"main_gripper"
+]
+},
+{
+"id": "liuhuanjim013/eval_act_so100_block",
+"robot": "so100",
+"ver": "v2.1",
+"fps": 30,
+"eps": 46,
+"frames": 29763,
+"cams": [
+"top",
+"hand"
+],
+"sdim": 6,
+"snames": [
+"main_shoulder_pan",
+"main_shoulder_lift",
+"main_elbow_flex",
+"main_wrist_flex",
+"main_wrist_roll",
+"main_gripper"
+]
+},
+{
+"id": "zaringleb/eval_pick_yellow_vs_red_or_orange_cube_so101",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 40,
+"frames": 8538,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "zaringleb/eval_pick_red_vs_orange_cube_so101",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 32,
+"frames": 6866,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "msmandelbrot/eval_act_green_cube_black_box",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 32,
+"frames": 22984,
+"cams": [
+"up",
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "robbiegumgum/eval_smolvla-red-cube",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 31,
+"frames": 31109,
+"cams": [
+"external",
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "ilikirobot/eval_pick_place_color_block_merge_20260408_smolvla_v2_red_left_100k",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 23,
+"frames": 10671,
+"cams": [
+"side",
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "ilikirobot/eval_pick_place_color_block_merge_20260408_smolvla_red_left_200k",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 23,
+"frames": 10496,
+"cams": [
+"side",
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "ahnjaeyeong/so101-cube-spatial-eval-rollouts",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 22,
+"frames": 40412,
+"cams": [
+"front",
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "zaringleb/eval_so101_binary_cube_2",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 8906,
+"cams": [
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "fabiangrob/eval_act_wrong_cube_20260226_150224",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 17318,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "fabiangrob/eval_act_c100_b50_wrong_cube_20260301_183437",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 14196,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "yadan0418/eval_so101_merge_TA_pushcube",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 20,
+"eps": 20,
+"frames": 9821,
+"cams": [
+"top",
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_act",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 9328,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "yadan0418/eval_so101_merge_TIES_pushcube",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 20,
+"eps": 20,
+"frames": 8813,
+"cams": [
+"top",
+"wrist"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_181_eps_act_chunk_50_25",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 11123,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_150_eps_act_chunk_50_25",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 11334,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "xsatvik/eval_smolvla_cube3_normal_test1",
+"robot": "so_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 12962,
+"cams": [
+"camera1",
+"camera3",
+"camera2"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "fabiangrob/eval_act_c100_b20_wrong_cube_20260301_224538",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 13462,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "fabiangrob/eval_act_c100_b10_wrong_cube_20260301_144724",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 13644,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_181_eps_smolvla_large_lr_50k",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 12464,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6,
+"snames": [
+"shoulder_pan.pos",
+"shoulder_lift.pos",
+"elbow_flex.pos",
+"wrist_flex.pos",
+"wrist_roll.pos",
+"gripper.pos"
+]
+}
+]
+}
