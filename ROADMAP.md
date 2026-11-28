@@ -218,7 +218,7 @@ Testing for Part B, with the same rules as Part A:
 ## 6. Open items needed from YOU
 
 1. **The final-report rubric** (it decides how much hardware goes into the Dec 7 report).
-2. The cube edge length.
+2. ~~The cube edge length.~~ Done: 30 mm.
 3. The Visionary reference you meant in the proposal (paper or link), for B0.
 4. When the D435 arrives, its serial and a photo of the mount (to check the collision model).
 5. Whether to keep the AI-use disclosure in the midterm `.tex` (recommended: keep).
