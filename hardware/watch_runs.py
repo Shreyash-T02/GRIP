@@ -3,7 +3,7 @@
   python hardware/watch_runs.py                 # summary of every session in hardware/runs/
   python hardware/watch_runs.py --follow        # keep watching; print each new trial and any problem
   python hardware/watch_runs.py --sim           # the same for sim sessions (runs/sim/)
-  python hardware/watch_runs.py --live          # live status of the running session (sync_runs.py live feed), every 2 s
+  python hardware/watch_runs.py --live          # live status of the running session (sync_runs.py live feed), on every change
 
 Per trial it flags what would make the data unusable or the labels suspect:
   - vision label undecided (object pixels in the 250-300 dead band), or vision and stall labels disagree;
@@ -62,21 +62,26 @@ def summary(sess, recs):
     return s
 
 
-def live(root, every=2.0):
-    """Print the live feed (runs/LIVE.json, written by live_recv.py): one line per update, a warning if it goes stale."""
-    f, last = root / "LIVE.json", None
-    print(f"watching {f}  (newest image: runs/<session>/live_d415.jpg; events: runs/<session>/live_events.log; Ctrl-C stops)")
+def live(root, every=0.2):
+    """Print the live feed (runs/LIVE.json, written by live_recv.py) on every change; warn if it goes stale."""
+    f, last, t_seen = root / "LIVE.json", None, 0
+    print(f"watching {f}  (image: runs/<session>/live_d415.jpg; events: runs/<session>/live_events.log; Ctrl-C stops)")
     while True:
         try:
-            L = json.loads(f.read_text()); age = time.time() - L.get("received_t", 0)
-            line = (f"{L.get('t_str')}  {L.get('session')}  {str(L.get('state')):<8} trial {L.get('trial')}  phase {str(L.get('phase')):<9}"
-                    f"  done {L.get('trials_done')}/{L.get('info', {}).get('n')}  held(vision) {L.get('held_vision')}  resets {L.get('resets')}"
-                    + (f"  | {L['message']}" if L.get("message") else ""))
-            bad = {k: v for k, v in (L.get("cams") or {}).items() if v != "ok"}
-            if bad: line += f"  !! camera {bad}"
-            if L.get("state") not in ("ended", "stopped") and age > 10: line = f"!! no update for {age:.0f} s (feed down or laptop asleep)  last: " + line
-            key = line.split("  ", 1)[1] if "  " in line else line        # ignore the clock: print on change only
-            if key != last: print(line); last = key
+            st = f.stat().st_mtime
+            if st != t_seen:
+                t_seen = st; L = json.loads(f.read_text())
+                key = (f"{L.get('session')}  {str(L.get('state')):<8} trial {L.get('trial')}  phase {str(L.get('phase')):<9}"
+                       f"  done {L.get('trials_done')}/{L.get('info', {}).get('n')}  held(vision) {L.get('held_vision')}  resets {L.get('resets')}"
+                       + (f"  | {L['message']}" if L.get("message") else ""))
+                bad = {k: v for k, v in (L.get("cams") or {}).items() if v != "ok"}
+                if bad: key += f"  !! camera {bad}"
+                if key != last:
+                    print(f"{L.get('t_str')}  {key}   [lag {L.get('lag_ms', '?')} ms, rtt {L.get('link_rtt_ms', '?')} ms]"); last = key
+            elif last not in (None, "none", "stale"):
+                age = time.time() - st
+                if age > 5 and '  ended' not in last and '  stopped' not in last:
+                    print(f"!! no update for {age:.0f} s (feed down, sync_runs stopped or laptop asleep)"); last = "stale"
         except FileNotFoundError:
             if last != "none": print("no live feed yet (start sync_runs.py on the laptop)"); last = "none"
         except (json.JSONDecodeError, OSError):

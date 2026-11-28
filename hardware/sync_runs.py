@@ -1,34 +1,35 @@
-"""Laptop -> server: copy finished grasp trials to the lab server while the robot keeps working.
+"""Laptop -> server: live status and finished trials, pushed the moment they exist.
 
-Uses only the Python standard library and the OpenSSH `ssh`/`scp` that ship with Windows 10/11.
+Uses only the Python standard library and the OpenSSH `ssh` that ships with Windows 10/11.
 Run it in a SECOND terminal next to grasp_executor.py:
 
-  python hardware/sync_runs.py --host <user>@<server>           # watch: copy each trial as soon as it is finished
-  python hardware/sync_runs.py --host <user>@<server> --once    # copy everything not yet copied, then exit
+  python hardware/sync_runs.py --host <user>@<server>           # live feed + send each trial as soon as it ends
+  python hardware/sync_runs.py --host <user>@<server> --once    # send everything not yet sent, then exit
 
 (or set the environment variable GRIP_SERVER=<user>@<server> and drop --host).
 Needs key-based SSH login to the server (`ssh <user>@<server>` must work without a password prompt).
 
-What is copied, per session runs/grasp_<time>/:
-  trials/NNNN/    each finished trial (mp4 + depth npz + frames.json), once, after its line is in trials.jsonl
-  trials.jsonl, session.json   re-copied whenever they change (small)
-It never deletes anything, on either side. What was sent is remembered in runs/.synced.json, so it is safe
-to stop and restart. Remote location: ~/grip/hardware/runs/<session>/ on the server.
-
-Live feed (on by default, --no-live to switch off): the newest session's live.json + live_<cam>.jpg (written by
-grasp_executor.py, grip_live/live.py) are streamed every second over ONE persistent SSH connection to
-hardware/live_recv.py on the server. No port is opened on either machine. On the server:
-  python3 hardware/watch_runs.py --live       # status line every 2 s
-  cat ~/grip/hardware/runs/LIVE.json           # newest status;  runs/<session>/live_d415.jpg = newest image
+How (no polling, no per-file logins):
+  - two SSH connections are opened once and kept open, both to hardware/live_recv.py on the server:
+      live  status + camera images, forwarded the moment grasp_executor.py sends them (UDP on 127.0.0.1:47615)
+      bulk  trial recordings; a separate connection so a 5 MB trial never delays a status message
+  - when the executor reports 'trial_done', that trial is sent at once; a scan every --every seconds
+    (default 10) catches anything missed (e.g. sync_runs started late).
+  - every file is acknowledged by the server before it counts as sent (runs/.synced.json); a cut connection
+    reconnects by itself and resends.
+  - a ping every 2 s measures the round trip; the server shows it and the clock-corrected lag in LIVE.json.
+It never deletes anything, on either side. Remote location: ~/grip/hardware/runs/<session>/ on the server.
+On the server:  python3 hardware/watch_runs.py --live    (and --follow for the per-trial checks)
 """
-import argparse, base64, json, os, subprocess, sys, threading, time
-sys.stdout.reconfigure(line_buffering=True)
+import argparse, json, os, queue, socket, subprocess, sys, threading, time
 from pathlib import Path
+sys.stdout.reconfigure(line_buffering=True)
 
 HW = Path(__file__).resolve().parent
 RUNS = HW / "runs"
 STATE = RUNS / ".synced.json"
-REMOTE = "grip/hardware/runs"          # relative to the remote home directory
+RECV = "python3 -u grip/hardware/live_recv.py"     # relative to the remote home directory
+LIVE_PORT = 47615
 
 
 def load_state():
@@ -40,11 +41,49 @@ def save_state(s):
     tmp = STATE.with_suffix(".tmp"); tmp.write_text(json.dumps(s, indent=1)); os.replace(tmp, STATE)
 
 
-def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode != 0: raise RuntimeError(f"{' '.join(cmd[:2])} failed: {r.stderr.strip()[:300]}")
+class Channel:
+    """One persistent `ssh host live_recv.py`. send() writes a message; replies (ack / pong) arrive on a queue."""
+
+    def __init__(self, name, host, opts):
+        self.name, self.host, self.opts = name, host, opts
+        self.proc, self.replies, self.lock = None, queue.Queue(), threading.Lock()
+
+    def _open(self):
+        self.proc = subprocess.Popen(["ssh", *self.opts, "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=3",
+                                      self.host, RECV], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.replies = queue.Queue(); p, q = self.proc, self.replies
+
+        def reader():
+            for line in p.stdout: q.put(line.decode(errors="replace").split())
+            q.put(None)                                         # connection closed
+        threading.Thread(target=reader, daemon=True).start()
+
+    def send(self, header, payload=b""):
+        with self.lock:
+            if self.proc is None or self.proc.poll() is not None: self._open()
+            try:
+                self.proc.stdin.write((json.dumps(header) + "\n").encode() + payload); self.proc.stdin.flush()
+            except OSError:
+                self.close(); raise
+
+    def wait(self, word, ident, timeout):
+        """Next reply `word ident ...` (skipping others); None on timeout or a closed connection."""
+        t_end = time.time() + timeout
+        while time.time() < t_end:
+            try: r = self.replies.get(timeout=max(0.01, t_end - time.time()))
+            except queue.Empty: return None
+            if r is None: return None
+            if len(r) >= 2 and r[0] in (word, "err") and r[1] == str(ident): return r if r[0] == word else None
+        return None
+
+    def close(self):
+        if self.proc is not None:
+            try: self.proc.stdin.close(); self.proc.wait(timeout=3)
+            except Exception: self.proc.kill()
+        self.proc = None
 
 
+# ------------------------------------------------------------------ bulk: finished trials
 def done_trials(sess):
     """Trial indices whose record is complete in trials.jsonl (the trial folder is closed by then)."""
     f = sess / "trials.jsonl"
@@ -56,104 +95,113 @@ def done_trials(sess):
     return out
 
 
-def sync_once(host, state, ssh_opts):
-    n_new = 0
-    for sess in sorted(RUNS.glob("grasp_*")):
-        if not sess.is_dir(): continue
-        st = state.setdefault(sess.name, dict(trials=[], small={}))
-        rdir = f"{REMOTE}/{sess.name}"
-        todo = [i for i in done_trials(sess) if i not in st["trials"] and (sess / "trials" / f"{i:04d}").is_dir()]
-        small = {p.name: p.stat().st_mtime for p in (sess / "trials.jsonl", sess / "session.json") if p.exists()}
-        changed = [k for k, t in small.items() if st["small"].get(k) != t]
-        if not todo and not changed: continue
-        if not st.get("mkdir"):
-            run(["ssh", *ssh_opts, host, f"mkdir -p {rdir}/trials"]); st["mkdir"] = True
-        for i in todo:
-            t0 = time.time()
-            run(["scp", *ssh_opts, "-q", "-r", str(sess / "trials" / f"{i:04d}"), f"{host}:{rdir}/trials/"])
-            st["trials"].append(i); save_state(state); n_new += 1
-            print(f"{sess.name} trial {i:04d} sent ({time.time() - t0:.1f} s)")
-        for k in changed:
-            run(["scp", *ssh_opts, "-q", str(sess / k), f"{host}:{rdir}/"]); st["small"][k] = small[k]
-        save_state(state)
-    return n_new
+class Bulk:
+    def __init__(self, host, opts):
+        self.ch = Channel("bulk", host, opts); self.n = 0
+
+    def send_file(self, path, rel):
+        data = path.read_bytes(); self.n += 1
+        self.ch.send(dict(kind="file", path=rel, size=len(data), id=self.n), data)
+        r = self.ch.wait("ack", self.n, timeout=30 + len(data) / 200e3)   # >= 200 kB/s or it is a stall
+        if r is None or int(r[2]) != len(data): self.ch.close(); raise OSError(f"no ack for {rel}")
+
+    def sync_once(self, state):
+        n_new = 0
+        for sess in sorted(RUNS.glob("grasp_*")):
+            if not sess.is_dir(): continue
+            st = state.setdefault(sess.name, dict(trials=[], small={}))
+            todo = [i for i in done_trials(sess) if i not in st["trials"] and (sess / "trials" / f"{i:04d}").is_dir()]
+            small = {p.name: p.stat().st_mtime for p in (sess / "trials.jsonl", sess / "session.json") if p.exists()}
+            changed = [k for k, t in small.items() if st["small"].get(k) != t]
+            for i in todo:
+                t0 = time.time(); d = sess / "trials" / f"{i:04d}"; size = 0
+                for f in sorted(d.iterdir()):
+                    if f.is_file(): self.send_file(f, f"{sess.name}/trials/{i:04d}/{f.name}"); size += f.stat().st_size
+                st["trials"].append(i); save_state(state); n_new += 1
+                dt = time.time() - t0
+                print(f"{sess.name} trial {i:04d} sent: {size / 1e6:.1f} MB in {dt:.1f} s ({size / 1e6 / max(dt, 1e-3):.1f} MB/s)")
+            for k in changed:
+                self.send_file(sess / k, f"{sess.name}/{k}"); st["small"][k] = small[k]
+            if changed: save_state(state)
+        return n_new
 
 
-class LiveSender(threading.Thread):
-    """Streams the newest session's live.json / live_*.jpg to live_recv.py on the server; reconnects on failure."""
+# ------------------------------------------------------------------ live: status + images
+class Live:
+    def __init__(self, host, opts, kick):
+        self.ch, self.kick = Channel("live", host, opts), kick
+        self.rtt, self.offset, self.n_fwd, self.warned = None, None, 0, False
+        self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4 << 20)
+        self.sock.bind(("127.0.0.1", LIVE_PORT)); self.sock.settimeout(0.5)
 
-    def __init__(self, host, ssh_opts, every=1.0):
-        super().__init__(daemon=True); self.host, self.opts, self.every = host, ssh_opts, every
-        self.proc, self.sent, self.stop = None, {}, threading.Event()
-
-    def connect(self):
-        self.proc = subprocess.Popen(["ssh", *self.opts, "-o", "ServerAliveInterval=15", self.host,
-                                      "python3 -u grip/hardware/live_recv.py"],
-                                     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        self.sent = {}
-
-    def newest(self):
-        c = [p for p in RUNS.glob("grasp_*/live.json")]
-        return max(c, key=lambda p: p.stat().st_mtime).parent if c else None
-
-    def run(self):
-        warned = False
-        while not self.stop.wait(self.every):
+    def forward(self):
+        """UDP from the executor -> live channel, immediately."""
+        while True:
+            try: b, _ = self.sock.recvfrom(65536)
+            except socket.timeout: continue
+            except OSError: return
             try:
-                sess = self.newest()
-                if sess is None: continue
-                msg = dict(session=sess.name, jpg={})
-                for f in [sess / "live.json", *sess.glob("live_*.jpg")]:
-                    try: t = f.stat().st_mtime
-                    except OSError: continue
-                    if self.sent.get(str(f)) == t: continue
-                    data = f.read_bytes()
-                    if f.suffix == ".json": msg["live"] = json.loads(data)
-                    else: msg["jpg"][f.stem[5:]] = base64.b64encode(data).decode()
-                    self.sent[str(f)] = t
-                if "live" not in msg and not msg["jpg"]: continue
-                if self.proc is None or self.proc.poll() is not None: self.connect()
-                self.proc.stdin.write((json.dumps(msg) + "\n").encode()); self.proc.stdin.flush(); warned = False
-            except (OSError, ValueError) as e:              # broken pipe / half-written file: reconnect next round
-                if not warned: print("live feed interrupted (will reconnect):", e); warned = True
-                try: self.proc.kill()
-                except Exception: pass
-                self.proc = None; self.stop.wait(5)
+                m = json.loads(b)
+                if m.get("kind") == "status": m["link"] = dict(rtt_ms=self.rtt, clock_offset_s=self.offset)
+                if m.get("kind") == "trial_done": self.kick.set()                 # send that trial now
+                self.ch.send(m); self.n_fwd += 1; self.warned = False
+            except (OSError, ValueError) as e:
+                if not self.warned: print("live feed interrupted (reconnecting):", e); self.warned = True
+
+    def ping(self):
+        """Every 2 s: round trip + clock offset (server time - laptop time), smoothed over the fastest pings."""
+        best, k = [], 0
+        while True:
+            time.sleep(2); k += 1
+            try:
+                t0 = time.time(); self.ch.send(dict(kind="ping", id=k)); r = self.ch.wait("pong", k, timeout=5); t1 = time.time()
+                if r is None: self.rtt = None; continue
+                rtt = t1 - t0; best = sorted(best + [(rtt, float(r[2]) - (t0 + t1) / 2)])[:5]
+                self.rtt = round(1000 * rtt, 1); self.offset = sum(o for _, o in best) / len(best)
+            except OSError:
+                self.rtt = None
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default=os.environ.get("GRIP_SERVER"), help="<user>@<server> (or env GRIP_SERVER)")
-    ap.add_argument("--once", action="store_true"); ap.add_argument("--every", type=float, default=10, help="seconds")
+    ap.add_argument("--once", action="store_true"); ap.add_argument("--every", type=float, default=10, help="fallback scan [s]")
     ap.add_argument("--port", type=int, default=None, help="SSH port if not 22")
-    ap.add_argument("--no-live", action="store_true", help="do not stream live.json / live_*.jpg")
+    ap.add_argument("--no-live", action="store_true", help="do not forward the live feed")
     a = ap.parse_args()
     if not a.host: sys.exit("give --host <user>@<server> or set GRIP_SERVER")
-    ssh_opts = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=10"] + (["-o", f"Port={a.port}"] if a.port else [])
+    opts = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=10"] + (["-o", f"Port={a.port}"] if a.port else [])
     RUNS.mkdir(exist_ok=True); state = load_state()
-    try:
-        run(["ssh", *ssh_opts, a.host, "true"])
-    except RuntimeError as e:
-        sys.exit(f"cannot reach the server without a password ({e}). Set up an SSH key first (see hardware/WORKFLOW.md).")
-    print(f"syncing {RUNS} -> {a.host}:~/{REMOTE}  ({'once' if a.once else f'every {a.every:.0f} s, Ctrl-C to stop'})")
-    live = None
+    t0 = time.time(); r = subprocess.run(["ssh", *opts, a.host, "true"], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"cannot reach the server without a password ({r.stderr.strip()[:200]}). Set up an SSH key first (see hardware/WORKFLOW.md).")
+    print(f"server reachable (first login {time.time() - t0:.1f} s; from now on the connections stay open)")
+    bulk, kick, live = Bulk(a.host, opts), threading.Event(), None
     if not a.once and not a.no_live:
-        live = LiveSender(a.host, ssh_opts); live.start(); print("live feed on (newest session -> server runs/LIVE.json)")
+        try:
+            live = Live(a.host, opts, kick)
+        except OSError as e:
+            print(f"live feed off: port {LIVE_PORT} busy ({e}); is another sync_runs.py running?")
+        if live is not None:
+            threading.Thread(target=live.forward, daemon=True).start(); threading.Thread(target=live.ping, daemon=True).start()
+            print(f"live feed on: executor -> udp 127.0.0.1:{LIVE_PORT} -> server runs/LIVE.json")
+    print(f"sending {RUNS} -> {a.host}:~/grip/hardware/runs  ({'once' if a.once else 'on trial_done + every %.0f s, Ctrl-C to stop' % a.every})")
+    t_stat = time.time()
     try:
         while True:
             try:
-                sync_once(a.host, state, ssh_opts)
-            except RuntimeError as e:                # network hiccup: never crash, retry next round
-                print("sync error (will retry):", e)
+                bulk.sync_once(state)
+            except OSError as e:                         # network hiccup: never crash, retry soon
+                print("send interrupted (will retry):", e); time.sleep(2); continue
             if a.once: break
-            time.sleep(a.every)
+            kick.wait(a.every); kick.clear()
+            if live is not None and time.time() - t_stat > 60:
+                t_stat = time.time(); print(f"  link: rtt {live.rtt} ms, {live.n_fwd} live messages forwarded")
     except KeyboardInterrupt:
         pass
-    if live is not None:
-        live.stop.set()
-        if live.proc is not None:
-            try: live.proc.stdin.close(); live.proc.wait(timeout=5)
-            except Exception: live.proc.kill()
+    bulk.ch.close()
+    if live is not None: live.ch.close(); live.sock.close()
     print("sync stopped; anything not sent yet goes next time")
 
 

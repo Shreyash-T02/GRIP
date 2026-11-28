@@ -101,29 +101,61 @@ python3 hardware/watch_runs.py --follow              # each finished trial: OK o
 ### Live feed: watching a running session from the server (and from Codex on the laptop)
 
 ```
-LAPTOP                                                        SERVER
-grasp_executor.py                                             ~/grip/hardware/runs/
-  └ writes runs/grasp_<t>/live.json      (0.5 s)                LIVE.json                 newest status
-           runs/grasp_<t>/live_d415.jpg  (1 s, 320x240)         grasp_<t>/live.json, live_d415.jpg
-sync_runs.py ── one persistent SSH connection ──► live_recv.py  grasp_<t>/live_events.log  one line per change
-             ── scp per finished trial ─────────►               grasp_<t>/trials/NNNN/    full recordings
+LAPTOP                                                               SERVER  ~/grip/hardware/runs/
+grasp_executor.py ─ UDP 127.0.0.1:47615, on every event ─┐
+  (also writes runs/grasp_<t>/live.json + live_d415.jpg)  │
+sync_runs.py ◄────────────────────────────────────────────┘
+  ├─ "live" SSH connection, kept open ── status + images ──► live_recv.py ─► LIVE.json, <s>/live.json,
+  │                                                                           <s>/live_d415.jpg, live_events.log
+  └─ "bulk" SSH connection, kept open ── each trial, on 'trial_done' ─────► <s>/trials/NNNN/ (acknowledged)
 ```
-- **No port is opened** on either machine. It is the same outgoing SSH login `sync_runs.py` already uses,
-  so it works through the university network without a VPN tunnel or a public URL. The files on the server are
-  readable only by your user.
-- **Cost on the laptop:** one image copy per second inside the 30 Hz loop; JPEG + file writes run in a
-  background thread. Sim: recorder p99 stays ≈ 7 ms (limit 15 ms). `grasp_executor.py --no-live` switches it off.
-- **If the network drops,** the robot does not notice. The feed reconnects by itself, and finished trials are
-  sent on the next round.
+**Nothing is polled; nothing logs in twice.**
+- The executor pushes each change as it happens: phase, state, message, a joint update at ≤ 10 Hz,
+  images at 4 Hz, and `trial_done`.
+- `sync_runs` forwards it at once over an SSH connection that is already open.
+- The finished trial goes over a second open connection, so 5 MB of video never delays a status message.
+
+**Measured on the server, with a stand-in for the network:**
+
+| | Lag |
+|---|---|
+| Pipeline overhead (event → file on the server) | **≈ 1 ms** |
+| Real lag | that + the network's one-way time: wired campus ≈ 1–5 ms, Wi-Fi ≈ 5–30 ms, off-campus VPN ≈ 20–80 ms |
+| A trial lands on the server | as soon as it is sent after it ends: ≈ 5 MB at Wi-Fi speed ≈ 1–2 s. The next trial takes ≈ 12 s, so it never backs up |
+
+`watch_runs.py --live` prints the measured lag and round trip on every line. `sync_runs` prints the round trip
+once a minute.
+- **For the lowest lag:** plug the laptop into the lab's wired network, and leave `sync_runs` running for the
+  whole session. It logs in once.
+- **No port is opened** on either machine. UDP stays on the laptop's own 127.0.0.1, and both connections are
+  ordinary outgoing SSH, so the university firewall needs no change. The files on the server are readable
+  only by your user.
+- **Cost on the laptop:** inside the 30 Hz loop, at most 4 image copies a second. JPEG encoding and sending
+  run in a background thread. The UDP send never blocks, even if `sync_runs` is not running. Sim:
+  recorder p99 6–8 ms (limit 15 ms). `grasp_executor.py --no-live` switches it off.
+- **If the network drops,** the robot does not notice. Both connections reopen by themselves. A trial only
+  counts as sent once the server acknowledges every file (`runs/.synced.json`), and anything missed is sent
+  by the 10 s fallback scan.
 - **What `live.json` holds:** state (`trial` / `running` / `waiting` / `stopped` / `ended`), phase, trial
   number, done / n, held count, resets, the message shown to you (e.g. "put the cube back"), the last trial's
-  result line, joint values and camera health.
-- **Watching on the server:** the Claude session on the server reads `runs/LIVE.json`, `live_events.log`
-  and the image, and runs `watch_runs.py --follow` for the per-trial checks.
-- **Watching on the laptop (Codex or you):** the same files exist locally in `hardware/runs/grasp_<t>/`:
-  `live.json` and `live_d415.jpg` are the current state; `trials.jsonl` has every finished trial. For the
-  server's per-trial checks:
+  result line, joint values and camera health. On the server it also has `lag_ms` and `link_rtt_ms`.
+- **Watching on the server:** the Claude session follows `live_events.log` (one line per change) and runs
+  `watch_runs.py --follow` for the per-trial checks.
+- **Watching on the laptop (Codex or you):** the same `live.json` / `live_d415.jpg` are written locally in
+  `hardware/runs/grasp_<t>/` at the moment of each event, and `trials.jsonl` has every finished trial.
+  For the server's per-trial checks:
   `ssh %GRIP_SERVER% "cd grip && python3 hardware/watch_runs.py"`.
+
+**Options considered and not used:**
+
+| Option | Why not |
+|---|---|
+| Public tunnel (Cloudflare / ngrok) | the lab network resets these connections, and it would put lab images on a public URL |
+| Reverse SSH port (`ssh -R`) + web page | any user on the shared server could open that port; a web page polls, which adds lag |
+| Tailscale / ZeroTier / MQTT / ZeroMQ | need installs or an open port on a shared server with no sudo; no faster than SSH that is already open |
+| WebRTC video | only buys smoother video; status and trials are the point, and 4 Hz images are enough to watch |
+| Running inference on the server | ruled out earlier: the control loop must not depend on the network |
+
 **After the session (laptop):**
 ```powershell
 python hardware/sync_runs.py --once                  # make sure everything was sent

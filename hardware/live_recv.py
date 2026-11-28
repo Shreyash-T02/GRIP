@@ -1,41 +1,71 @@
-"""Server side of the live feed. Started by sync_runs.py on the laptop over its SSH connection; not run by hand.
+"""Server side of the laptop -> server link. Started by sync_runs.py over SSH (two persistent connections:
+'live' for status/images, 'bulk' for trial recordings); not run by hand.
 
-Reads one JSON message per line on stdin: {"session": name, "live": {...live.json...}, "jpg": {cam: base64}}
-and writes, under ~/grip/hardware/runs/:
-  LIVE.json                       the newest status + "received" time (what `watch_runs.py --live` shows)
-  <session>/live.json, live_<cam>.jpg
-  <session>/live_events.log       one line whenever state / phase / trial / message changes
-Standard library only (runs with the system python3). Files are written atomically and readable only by you.
+Protocol on stdin: one JSON line per message; a "file" message is followed by exactly `size` raw bytes.
+  {"kind":"status","live":{...},"link":{...}}   -> runs/LIVE.json, runs/<session>/live.json, live_events.log
+  {"kind":"image","session":s,"cam":c,"jpg":b64} -> runs/<session>/live_<cam>.jpg
+  {"kind":"trial_done"|..., "session":s, ...}    -> live_events.log
+  {"kind":"ping","id":n}                         -> stdout "pong <n> <server time>"
+  {"kind":"file","path":rel,"size":n,"id":k}     -> runs/<rel> (tmp + rename) -> stdout "ack <k> <n>"
+Paths are checked against the session layout, so nothing can be written outside runs/<session>/.
+Standard library only (system python3). Files are readable only by you.
 """
-import base64, json, os, sys, time
+import base64, json, os, re, sys, time
 from pathlib import Path
 
 RUNS = Path(__file__).resolve().parent / "runs"
+OK_PATH = re.compile(r"^grasp_\d{8}_\d{6}/(trials\.jsonl|session\.json|trials/\d{4}/[A-Za-z0-9_.]+)$")
+OK_SESS = re.compile(r"^grasp_\d{8}_\d{6}$")
 os.umask(0o077)
+inp, out = sys.stdin.buffer, sys.stdout
 
 
 def atomic(path, data):
-    tmp = path.with_name(path.name + ".tmp"); tmp.write_bytes(data); os.replace(tmp, path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".part"); tmp.write_bytes(data); os.replace(tmp, path)
+
+
+def reply(s):
+    out.write(s + "\n"); out.flush()
+
+
+def log_event(sess, text):
+    with open(RUNS / sess / "live_events.log", "a") as f: f.write(text + "\n")
 
 
 last = {}
-for line in sys.stdin:
+while True:
+    line = inp.readline()
+    if not line: break
     try:
-        m = json.loads(line); sess = Path(m["session"]).name           # no path tricks: a bare folder name only
-        if not sess.startswith("grasp_"): continue
-        d = RUNS / sess; d.mkdir(parents=True, exist_ok=True)
-        L = m.get("live")
-        if L is not None:
-            L["received"] = time.strftime("%Y-%m-%d %H:%M:%S"); L["received_t"] = time.time()
+        m = json.loads(line); k = m.get("kind")
+        if k == "file":
+            n = int(m["size"]); data = inp.read(n)
+            if len(data) != n: break                                   # connection cut mid-file: sender resends
+            rel = m["path"]
+            if not OK_PATH.match(rel): reply(f"err {m.get('id')} bad path"); continue
+            atomic(RUNS / rel, data); reply(f"ack {m.get('id')} {n}"); continue
+        if k == "ping": reply(f"pong {m.get('id')} {time.time():.6f}"); continue
+        sess = (m.get("live") or {}).get("session") or m.get("session", "")
+        if not OK_SESS.match(sess): continue
+        d = RUNS / sess; d.mkdir(parents=True, exist_ok=True); now = time.time()
+        if k == "status":
+            L = m["live"]; link = m.get("link") or {}
+            L["received"] = time.strftime("%Y-%m-%d %H:%M:%S"); L["received_t"] = now
+            L["link_rtt_ms"] = link.get("rtt_ms")
+            if link.get("clock_offset_s") is not None:              # laptop event -> written here, clock-corrected
+                L["lag_ms"] = round(1000 * (now - (L["t"] + link["clock_offset_s"])), 1)
             b = json.dumps(L, indent=1).encode(); atomic(d / "live.json", b); atomic(RUNS / "LIVE.json", b)
-            key = tuple(L.get(k) for k in ("state", "phase", "trial", "message")); old = last.get(sess, (None, -1))
-            if old[0] != key or old[1] != L.get("trials_done"):
-                with open(d / "live_events.log", "a") as f:
-                    if old[1] != L.get("trials_done") and L.get("last_trial"): f.write(f"{L.get('t_str')}  DONE     {L['last_trial']}\n")
-                    if old[0] != key: f.write(f"{L.get('t_str')}  {str(L.get('state')):<8} trial {L.get('trial')}  phase {L.get('phase')}"
-                                              + (f"  | {L['message']}" if L.get("message") else "") + "\n")
-                last[sess] = (key, L.get("trials_done"))
-        for cam, b64 in (m.get("jpg") or {}).items():
-            atomic(d / f"live_{Path(cam).name}.jpg", base64.b64decode(b64))
+            key = tuple(L.get(x) for x in ("state", "phase", "trial", "message"))
+            old = last.get(sess, (None, -1))
+            if old[1] != L.get("trials_done") and L.get("last_trial"): log_event(sess, f"{L.get('t_str')}  DONE     {L['last_trial']}")
+            if old[0] != key:
+                log_event(sess, f"{L.get('t_str')}  {str(L.get('state')):<8} trial {L.get('trial')}  phase {L.get('phase')}"
+                          + (f"  | {L['message']}" if L.get("message") else "") + (f"  (lag {L['lag_ms']:.0f} ms)" if "lag_ms" in L else ""))
+            last[sess] = (key, L.get("trials_done"))
+        elif k == "image":
+            atomic(d / f"live_{Path(m['cam']).name}.jpg", base64.b64decode(m["jpg"]))
+        else:
+            log_event(sess, f"{time.strftime('%H:%M:%S')}  EVENT    {k} {json.dumps({x: v for x, v in m.items() if x not in ('kind', 'session')})}")
     except Exception as e:
-        print("live_recv: bad message:", e, file=sys.stderr)
+        print("live_recv: bad message:", repr(e)[:200], file=sys.stderr)

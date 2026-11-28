@@ -140,6 +140,7 @@ def main():
             if a.sim: rec["label"]["truth_held"] = bool(truth.get(i))
             recs.append(rec)
             with open(out / "trials.jsonl", "a") as f: f.write(json.dumps(jsonable(rec)) + "\n")
+            if live is not None: live.event("trial_done", idx=i)          # sync_runs.py sends this trial now
             L = rec["label"]; p = rec["pert"]
             line = (f"[{i}] pert dx {p['dx'] * 1000:+.0f} dy {p['dy'] * 1000:+.0f} dz {p['dz'] * 1000:+.0f} mm dyaw {np.degrees(p['dyaw']):+.0f}"
                   f"  -> vision {L['vision_held']} (obj px {L['n_obj']})  stall {L['stall_held']} (grip {L['grip_hold']:+.2f})"
@@ -167,6 +168,7 @@ def main():
         sess["summary"] = summ; sess["ended"] = time.strftime("%Y-%m-%d %H:%M:%S")
         json.dump(jsonable(sess), open(out / "session.json", "w"), indent=1)
         print("summary:", summ, "\nwrote", out)
+        if live is not None: live.event("session_end", trials=len(recs))
         if live is not None: live.set(summary=summ); live.close("stopped" if live.s["state"] == "stopped" else "ended")
         io.close()
         for c in {id(c): c for c in [cam, *rec_cams.values()]}.values(): c.close()
