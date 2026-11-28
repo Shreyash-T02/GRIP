@@ -17,6 +17,97 @@ Read this first on either machine, whether you are a person or an AI assistant.
 | Git | commits small outputs (`runs/cube_*`, `runs/calib_*`, `trials.jsonl`, `session.json`) and config | pulls and reviews them |
 | Large data | recorded trials (`runs/grasp_*/trials/`, git-ignored), sent by `sync_runs.py` | receives them in `~/grip/hardware/runs/` |
 
+## How it works, end to end
+
+The laptop and the server are joined by a link that streams everything from the laptop to the server as it
+happens. You run two programs on the laptop. Everything else starts by itself.
+
+```
+                     LAPTOP                                              SERVER
+ ┌───────────────────────────────────────────┐            ┌───────────────────────────────┐
+ │ Terminal 1: grasp_executor.py             │            │                               │
+ │   moves the arm at 30 Hz, records cameras │            │                               │
+ │   on every event ──UDP (local only)──┐    │            │                               │
+ │   also writes live.json / jpg locally│    │            │                               │
+ │                                      ▼    │            │                               │
+ │ Terminal 2: sync_runs.py                  │            │ live_recv.py (started by the  │
+ │   ├─ LIVE connection (stays open) ────────┼── SSH ────►│  laptop over SSH) writes:     │
+ │   │    status + 4 images/s                │            │   runs/LIVE.json              │
+ │   │                                       │            │   runs/<session>/live_d415.jpg│
+ │   │                                       │            │   runs/<session>/live_events.log
+ │   └─ BULK connection (stays open) ────────┼── SSH ────►│   runs/<session>/trials/NNNN/ │
+ │        each trial's videos, once finished │            │   (confirmed file by file)    │
+ └───────────────────────────────────────────┘            └───────────────────────────────┘
+        ▲                                                         │
+   Codex reads the local live.json                  Claude watches: watch_runs.py --live / --follow
+```
+
+### One trial, step by step
+
+1. **observe:** the executor gets the cube's position from the D415 depth image.
+   - It sends "phase: observe".
+   - Within milliseconds the server's `LIVE.json` says the same.
+2. **hover → pregrasp → descend → close → lift → hold:** the arm moves.
+   - The recorder saves the D415 video, depth, and joint positions and commands on every 30 Hz tick.
+   - Each phase change goes out as soon as it happens.
+   - A 320×240 snapshot goes out 4 times a second.
+3. **label:** the trial is labelled automatically.
+   - The vision label checks whether the cube is visibly still on the table.
+   - The stall label checks whether the gripper stopped on an object.
+   - Both go into the trial's record.
+4. **place → end:** the cube is put down.
+   - The trial's line is added to `trials.jsonl`.
+   - The executor sends **`trial_done`**.
+5. **Transfer:** `sync_runs` immediately sends that trial's folder (≈ 5 MB: mp4, depth, timing) over the bulk
+   connection.
+   - The server confirms every file.
+   - Only then is the trial marked as sent (`runs/.synced.json`).
+   - It usually arrives before the next trial has finished moving.
+6. **Server check:** `watch_runs.py --follow` checks the trial and prints OK, or flags a problem:
+   - dropped frames;
+   - an undecided label;
+   - the two labels disagreeing;
+   - a recording that is too slow or too long.
+7. **Waiting on you:** if the cube falls off or can't be found, the executor waits for the person at the robot.
+   - The live status shows e.g. "waiting: put the cube back", so the server sees it too.
+
+### Why it doesn't lag or break
+
+- **Nothing checks on a timer.** Each event is pushed the moment it happens.
+  - The pipeline adds ≈ 1 ms. The rest is the network: wired ≈ 1–5 ms, Wi-Fi ≈ 5–30 ms.
+- **SSH logs in once per session.** Both connections stay open, so there's no handshake per file.
+- **Two connections.** Big videos never delay a status message.
+- **The robot never waits on the network.**
+  - Sending over local UDP never blocks.
+  - Images are encoded and sent from a background thread.
+  - If the Wi-Fi drops, the arm doesn't notice. The link reopens and catches up.
+- **No data is lost.**
+  - A trial counts as sent only when the server confirms every file.
+  - A scan every 10 s picks up anything that was missed.
+- **Private.**
+  - No port is opened on either machine.
+  - Everything goes over the normal SSH login.
+  - The files on the server are readable only by the owner.
+
+### Who uses what
+
+- **The person at the robot:**
+  - starts the two terminals (see "A data-collection session" below);
+  - types `go`;
+  - handles the cube when asked.
+- **Claude on the server:**
+  - `watch_runs.py --live` shows what the robot is doing right now, with the measured lag.
+  - `--follow` gives the quality check of each trial.
+  - After a session it extracts DINOv2 features (`pipeline/features_live.py`) and evaluates the models.
+- **Codex on the laptop:**
+  - reads the local `hardware/runs/grasp_<newest>/live.json`, `live_d415.jpg` and `trials.jsonl`;
+  - can ask the server for its checks with `ssh %GRIP_SERVER% "cd grip && python3 hardware/watch_runs.py"`;
+  - watches and reports only, and never controls the robot (see the rules at the end).
+
+**Later (Block 5):**
+- The trained model runs **on the laptop** for the live grasp prediction.
+- Its predictions go out over the same live connection, so the server records them too.
+
 ## Why this split (and what was rejected)
 
 The goal is fast trials on the robot and a demo that cannot fail because of the network.
