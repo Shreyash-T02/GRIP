@@ -3,6 +3,7 @@
   python hardware/watch_runs.py                 # summary of every session in hardware/runs/
   python hardware/watch_runs.py --follow        # keep watching; print each new trial and any problem
   python hardware/watch_runs.py --sim           # the same for sim sessions (runs/sim/)
+  python hardware/watch_runs.py --live          # live status of the running session (sync_runs.py live feed), every 2 s
 
 Per trial it flags what would make the data unusable or the labels suspect:
   - vision label undecided (object pixels in the 250-300 dead band), or vision and stall labels disagree;
@@ -61,11 +62,36 @@ def summary(sess, recs):
     return s
 
 
+def live(root, every=2.0):
+    """Print the live feed (runs/LIVE.json, written by live_recv.py): one line per update, a warning if it goes stale."""
+    f, last = root / "LIVE.json", None
+    print(f"watching {f}  (newest image: runs/<session>/live_d415.jpg; events: runs/<session>/live_events.log; Ctrl-C stops)")
+    while True:
+        try:
+            L = json.loads(f.read_text()); age = time.time() - L.get("received_t", 0)
+            line = (f"{L.get('t_str')}  {L.get('session')}  {str(L.get('state')):<8} trial {L.get('trial')}  phase {str(L.get('phase')):<9}"
+                    f"  done {L.get('trials_done')}/{L.get('info', {}).get('n')}  held(vision) {L.get('held_vision')}  resets {L.get('resets')}"
+                    + (f"  | {L['message']}" if L.get("message") else ""))
+            bad = {k: v for k, v in (L.get("cams") or {}).items() if v != "ok"}
+            if bad: line += f"  !! camera {bad}"
+            if L.get("state") not in ("ended", "stopped") and age > 10: line = f"!! no update for {age:.0f} s (feed down or laptop asleep)  last: " + line
+            key = line.split("  ", 1)[1] if "  " in line else line        # ignore the clock: print on change only
+            if key != last: print(line); last = key
+        except FileNotFoundError:
+            if last != "none": print("no live feed yet (start sync_runs.py on the laptop)"); last = "none"
+        except (json.JSONDecodeError, OSError):
+            pass
+        time.sleep(every)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--follow", action="store_true"); ap.add_argument("--sim", action="store_true")
-    ap.add_argument("--every", type=float, default=10)
+    ap.add_argument("--every", type=float, default=10); ap.add_argument("--live", action="store_true")
     a = ap.parse_args(); root = HW / "runs" / ("sim" if a.sim else "")
+    if a.live:
+        try: live(root)
+        except KeyboardInterrupt: return
     seen = {}
     while True:
         for sess in sorted(root.glob("grasp_*")):

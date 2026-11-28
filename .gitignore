@@ -41,3 +41,6 @@ hardware/runs/.synced.json
 
 # own-robot features (re-creatable with pipeline/features_live.py)
 features_live*/
+# live feed (grip_live/live.py, live_recv.py): transient status files, never committed
+hardware/runs/LIVE.json
+hardware/runs/grasp_*/live*

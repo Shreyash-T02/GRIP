@@ -34,6 +34,7 @@ class Recorder:
         """cams: dict name -> camera with peek() -> (rgb uint8 HxWx3, depth_raw uint16 HxW or None)."""
         self.cams, self.depth_every, self.depth_down, self.fps = cams, depth_every, depth_down, fps
         self.active = False
+        self.live = None                      # optional LiveStatus (grip_live/live.py): newest frame + phase, never blocks
 
     def start(self, out_dir):
         self.dir = Path(out_dir); self.dir.mkdir(parents=True, exist_ok=True)
@@ -56,6 +57,8 @@ class Recorder:
             row["cams"][name] = "ok"
             if draw is not None and self.n % self.depth_every == 0:
                 self.depth[name].append(draw[::self.depth_down, ::self.depth_down].copy()); self.depth_idx[name].append(self.n)
+            if self.live is not None: self.live.frame(name, rgb)
+        if self.live is not None: self.live.tick(phase, row["q"], row["cams"])
         self.meta.append(row); self.n += 1; self.t_cost.append(time.perf_counter() - t0)
 
     def stop(self):

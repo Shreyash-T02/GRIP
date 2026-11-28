@@ -86,15 +86,44 @@ git pull
 conda activate lerobot
 python hardware/grasp_executor.py --n 50            # type 'go'; reset the cube when asked
 ```
-**Laptop, terminal 2 (sync, leave running):**
+**Laptop, terminal 2 (sync + live feed, leave running):**
 ```powershell
 python hardware/sync_runs.py                         # copies each trial as soon as it is finished
+                                                     # + streams the live status to the server (--no-live = off)
 ```
 **Server (check as it arrives):**
 ```bash
 cd ~/grip && git pull
-python hardware/watch_runs.py --follow               # prints each trial: OK or CHECK: <reason>
+python3 hardware/watch_runs.py --live                # what the robot is doing right now (every 2 s)
+python3 hardware/watch_runs.py --follow              # each finished trial: OK or CHECK: <reason>
 ```
+
+### Live feed: watching a running session from the server (and from Codex on the laptop)
+
+```
+LAPTOP                                                        SERVER
+grasp_executor.py                                             ~/grip/hardware/runs/
+  └ writes runs/grasp_<t>/live.json      (0.5 s)                LIVE.json                 newest status
+           runs/grasp_<t>/live_d415.jpg  (1 s, 320x240)         grasp_<t>/live.json, live_d415.jpg
+sync_runs.py ── one persistent SSH connection ──► live_recv.py  grasp_<t>/live_events.log  one line per change
+             ── scp per finished trial ─────────►               grasp_<t>/trials/NNNN/    full recordings
+```
+- **No port is opened** on either machine. It is the same outgoing SSH login `sync_runs.py` already uses,
+  so it works through the university network without a VPN tunnel or a public URL. The files on the server are
+  readable only by your user.
+- **Cost on the laptop:** one image copy per second inside the 30 Hz loop; JPEG + file writes run in a
+  background thread. Sim: recorder p99 stays ≈ 7 ms (limit 15 ms). `grasp_executor.py --no-live` switches it off.
+- **If the network drops,** the robot does not notice. The feed reconnects by itself, and finished trials are
+  sent on the next round.
+- **What `live.json` holds:** state (`trial` / `running` / `waiting` / `stopped` / `ended`), phase, trial
+  number, done / n, held count, resets, the message shown to you (e.g. "put the cube back"), the last trial's
+  result line, joint values and camera health.
+- **Watching on the server:** the Claude session on the server reads `runs/LIVE.json`, `live_events.log`
+  and the image, and runs `watch_runs.py --follow` for the per-trial checks.
+- **Watching on the laptop (Codex or you):** the same files exist locally in `hardware/runs/grasp_<t>/`:
+  `live.json` and `live_d415.jpg` are the current state; `trials.jsonl` has every finished trial. For the
+  server's per-trial checks:
+  `ssh %GRIP_SERVER% "cd grip && python3 hardware/watch_runs.py"`.
 **After the session (laptop):**
 ```powershell
 python hardware/sync_runs.py --once                  # make sure everything was sent
@@ -145,3 +174,8 @@ misbehaves on the day.
 - **Do not train models on the laptop.** Training goes to the server.
 - Before any real run, check that the laptop is up to date (`git pull`) and that the step before it in
   HANDOFF 5.5 has passed.
+- **Watching a running session:** read `hardware/runs/grasp_<newest>/live.json` (current state; `t` is a
+  Unix time, so a value more than ~5 s old means the executor is not running) and `trials.jsonl` (finished
+  trials). Report problems to the person at the robot; never send commands to the robot yourself, and never
+  start `grasp_executor.py` without the person saying so.
+- **Never commit** `runs/*/live*` or `runs/LIVE.json` (ignored; transient).
