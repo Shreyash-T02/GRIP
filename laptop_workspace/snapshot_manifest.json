@@ -1120,5 +1120,185 @@
     "stored": "robot_ws.code-workspace",
     "sha256": "9c8b098426f201593a615d2acd5e88093ef3ec289cceb25fb7f925c577fc0cdb",
     "bytes": 233
+  },
+  {
+    "source": "docs/archive/calibration-before-lr061.json",
+    "stored": "docs/archive/calibration-before-lr061.json",
+    "sha256": "2d4c8aec518198d4c5e42b359bea27654c204ed7826f80cc9d8f3b0071245713",
+    "bytes": 958
+  },
+  {
+    "source": "docs/archive/requirements-lerobot-070.txt",
+    "stored": "docs/archive/requirements-lerobot-070.txt",
+    "sha256": "a23b1f89bcf3b341b8865ca83f7fae7dbbec287ba0d67b53296230ff1af347da",
+    "bytes": 1234
+  },
+  {
+    "source": "docs/archive/test_joint_motion_streamed.py.txt",
+    "stored": "docs/archive/test_joint_motion_streamed.py.txt",
+    "sha256": "008ff8912affba72da84c59a9bdfdc97eb19385e6018a5948d4a8675be8afa93",
+    "bytes": 3671
+  },
+  {
+    "source": "logs/motion/base_profile_test.json",
+    "stored": "logs/motion/base_profile_test.json",
+    "sha256": "e0acd4c18520f3bf16cc8209da1ccd32bce2aeff3953dc87ad20c770f3148c22",
+    "bytes": 41407
+  },
+  {
+    "source": "logs/motion/elbow_flex_20261127T024057156813Z.json",
+    "stored": "logs/motion/elbow_flex_20261127T024057156813Z.json",
+    "sha256": "f7b584842157b7b3681bac61db95dee90bee9c2057ed6defaf35bad5d768f5ee",
+    "bytes": 34912
+  },
+  {
+    "source": "logs/motion/elbow_flex_failed_near_limit.json",
+    "stored": "logs/motion/elbow_flex_failed_near_limit.json",
+    "sha256": "16e5b91c9587dad99d0678f7d3d624ab03bc3cae9add1b6d1840248aaaaf3be8",
+    "bytes": 22411
+  },
+  {
+    "source": "logs/motion/elbow_flex_profile_test.json",
+    "stored": "logs/motion/elbow_flex_profile_test.json",
+    "sha256": "f7b584842157b7b3681bac61db95dee90bee9c2057ed6defaf35bad5d768f5ee",
+    "bytes": 34912
+  },
+  {
+    "source": "logs/motion/elbow_flex_profile_test_before_startup_trial.json",
+    "stored": "logs/motion/elbow_flex_profile_test_before_startup_trial.json",
+    "sha256": "20acdd3b22bd980146e9711f1c3fa3647d1457bf6d2247cfbd349e11e7e02b86",
+    "bytes": 22016
+  },
+  {
+    "source": "logs/motion/elbow_flex_startup_trial_first.json",
+    "stored": "logs/motion/elbow_flex_startup_trial_first.json",
+    "sha256": "a5f8b544a251f3fe0edc7afda2fba919cd752e49a68436cc52a17df618b7d71d",
+    "bytes": 41730
+  },
+  {
+    "source": "logs/motion/gripper_20261127T015019944275Z.json",
+    "stored": "logs/motion/gripper_20261127T015019944275Z.json",
+    "sha256": "ce66c309f7c9339f3e5965b9a5242e86e634db4b3d060bef17a9b2c8448c2486",
+    "bytes": 64299
+  },
+  {
+    "source": "logs/motion/gripper_profile_test.json",
+    "stored": "logs/motion/gripper_profile_test.json",
+    "sha256": "41293bdac0f1c902795ceb33fbc57e2cf71df3cf308357ca45a99acf417ba790",
+    "bytes": 64455
+  },
+  {
+    "source": "logs/motion/motion_test_shoulder_lift.json",
+    "stored": "logs/motion/motion_test_shoulder_lift.json",
+    "sha256": "52c900951e06b4b307936a3a02ca82f59a01105220f521b0f72c10aef9781697",
+    "bytes": 16081
+  },
+  {
+    "source": "logs/motion/motion_test_shoulder_pan.json",
+    "stored": "logs/motion/motion_test_shoulder_pan.json",
+    "sha256": "42d01f774a89171921a2daf8c13737be91d15d569331ed973dca0343945e7d7f",
+    "bytes": 331
+  },
+  {
+    "source": "logs/motion/motion_test_shoulder_pan_first_attempt.json",
+    "stored": "logs/motion/motion_test_shoulder_pan_first_attempt.json",
+    "sha256": "00773e4291e3196f84ecaa1d05ce71ee8cfc437e12ea729b4d531750df2d89eb",
+    "bytes": 321
+  },
+  {
+    "source": "logs/motion/shoulder_lift_20261127T035224417156Z.json",
+    "stored": "logs/motion/shoulder_lift_20261127T035224417156Z.json",
+    "sha256": "efd527655b724d215273c19d9078efc352f75090430fc61c6c0d50f2673693f3",
+    "bytes": 63967
+  },
+  {
+    "source": "logs/motion/shoulder_lift_20261127T035424473627Z.json",
+    "stored": "logs/motion/shoulder_lift_20261127T035424473627Z.json",
+    "sha256": "83ab5dffc48ef703f22c6211dc067e1ccaaf50bca7cd3f84824784186f8da912",
+    "bytes": 111885
+  },
+  {
+    "source": "logs/motion/shoulder_profile_test.json",
+    "stored": "logs/motion/shoulder_profile_test.json",
+    "sha256": "83ab5dffc48ef703f22c6211dc067e1ccaaf50bca7cd3f84824784186f8da912",
+    "bytes": 111885
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T013707198257Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T013707198257Z.json",
+    "sha256": "cc6c580185e8e052d068423459ad4d52edae37181968158bc297ad94364505d5",
+    "bytes": 35097
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T013909480862Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T013909480862Z.json",
+    "sha256": "fb58cb555e2a2acd4762bd10c2e0dfd4ead2d6a2ac5deae5401344ab142fb925",
+    "bytes": 204
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T013939978765Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T013939978765Z.json",
+    "sha256": "672544b75fe5485e7a2bad650a048a3e8827cdafe12cea9d607d987f8df7a7da",
+    "bytes": 55200
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T023614303814Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T023614303814Z.json",
+    "sha256": "6eea4da0292588f96a36f301ff08bc6be097cac91dc16c11d20947a7259da5b3",
+    "bytes": 170
+  },
+  {
+    "source": "logs/motion/wrist_flex_20261127T023701592502Z.json",
+    "stored": "logs/motion/wrist_flex_20261127T023701592502Z.json",
+    "sha256": "3d69cbde653f71d2d9f15bb4d8c75e935373f774907887f446fdc5e65c55e304",
+    "bytes": 102000
+  },
+  {
+    "source": "logs/motion/wrist_flex_midrange_before_startup_trial.json",
+    "stored": "logs/motion/wrist_flex_midrange_before_startup_trial.json",
+    "sha256": "55c9f0597e15676634826312decee78d3cc41a31cc3ac4e7664bfd56add9aa12",
+    "bytes": 28935
+  },
+  {
+    "source": "logs/motion/wrist_flex_near_limit_attempt.json",
+    "stored": "logs/motion/wrist_flex_near_limit_attempt.json",
+    "sha256": "c63733e84cc4e083a43f2ff5c75a7a33d723ec6bf9526c51aa700cfcf1b5edfa",
+    "bytes": 28832
+  },
+  {
+    "source": "logs/motion/wrist_flex_profile_test.json",
+    "stored": "logs/motion/wrist_flex_profile_test.json",
+    "sha256": "2a21f17629b96a6aa5731b97dc6fe0a6118e4b1e0f87f4b42a275cd015b6355a",
+    "bytes": 102377
+  },
+  {
+    "source": "logs/motion/wrist_roll_20261127T014915420664Z.json",
+    "stored": "logs/motion/wrist_roll_20261127T014915420664Z.json",
+    "sha256": "a309deaba29704832141de0e7a4185be028c566004c7cd8ba71c6bb8f41a1554",
+    "bytes": 51767
+  },
+  {
+    "source": "logs/motion/wrist_roll_20261127T023120851045Z.json",
+    "stored": "logs/motion/wrist_roll_20261127T023120851045Z.json",
+    "sha256": "b760cbddba3ac46fefc0f22d9a7e9647e2f55ae5c23a130154bbc48f9d7c4582",
+    "bytes": 64746
+  },
+  {
+    "source": "logs/motion/wrist_roll_20261127T023320389441Z.json",
+    "stored": "logs/motion/wrist_roll_20261127T023320389441Z.json",
+    "sha256": "f2ffa3cc609336dac12a9032eacb7c84eae3eec2f33521f9d80aaf3421aaf0cc",
+    "bytes": 347090
+  },
+  {
+    "source": "logs/motion/wrist_roll_before_direction_check.json",
+    "stored": "logs/motion/wrist_roll_before_direction_check.json",
+    "sha256": "43611bdddf3dbc72adeda73ed0f9a4e526d62dc8d82c2c4234485b974511f21d",
+    "bytes": 51876
+  },
+  {
+    "source": "logs/motion/wrist_roll_profile_test.json",
+    "stored": "logs/motion/wrist_roll_profile_test.json",
+    "sha256": "d102e59f93bb4fe0d72fe8ed0cb13dae5aa1a9496cd8453ec635c082ba06adb4",
+    "bytes": 347239
   }
 ]

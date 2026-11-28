@@ -1,0 +1,1138 @@
+{
+  "joint": "shoulder_lift",
+  "passed": false,
+  "start": 815,
+  "target": 849,
+  "samples": [
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 815,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 816,
+      "actual": 815
+    },
+    {
+      "goal": 817,
+      "actual": 815
+    },
+    {
+      "goal": 817,
+      "actual": 815
+    },
+    {
+      "goal": 817,
+      "actual": 815
+    },
+    {
+      "goal": 817,
+      "actual": 815
+    },
+    {
+      "goal": 817,
+      "actual": 815
+    },
+    {
+      "goal": 818,
+      "actual": 815
+    },
+    {
+      "goal": 818,
+      "actual": 815
+    },
+    {
+      "goal": 818,
+      "actual": 815
+    },
+    {
+      "goal": 818,
+      "actual": 815
+    },
+    {
+      "goal": 819,
+      "actual": 815
+    },
+    {
+      "goal": 819,
+      "actual": 815
+    },
+    {
+      "goal": 819,
+      "actual": 815
+    },
+    {
+      "goal": 819,
+      "actual": 815
+    },
+    {
+      "goal": 820,
+      "actual": 815
+    },
+    {
+      "goal": 820,
+      "actual": 815
+    },
+    {
+      "goal": 820,
+      "actual": 815
+    },
+    {
+      "goal": 820,
+      "actual": 815
+    },
+    {
+      "goal": 821,
+      "actual": 815
+    },
+    {
+      "goal": 821,
+      "actual": 815
+    },
+    {
+      "goal": 822,
+      "actual": 815
+    },
+    {
+      "goal": 822,
+      "actual": 815
+    },
+    {
+      "goal": 822,
+      "actual": 815
+    },
+    {
+      "goal": 823,
+      "actual": 815
+    },
+    {
+      "goal": 823,
+      "actual": 815
+    },
+    {
+      "goal": 823,
+      "actual": 815
+    },
+    {
+      "goal": 824,
+      "actual": 815
+    },
+    {
+      "goal": 824,
+      "actual": 815
+    },
+    {
+      "goal": 825,
+      "actual": 815
+    },
+    {
+      "goal": 825,
+      "actual": 815
+    },
+    {
+      "goal": 825,
+      "actual": 815
+    },
+    {
+      "goal": 826,
+      "actual": 815
+    },
+    {
+      "goal": 826,
+      "actual": 815
+    },
+    {
+      "goal": 827,
+      "actual": 815
+    },
+    {
+      "goal": 827,
+      "actual": 815
+    },
+    {
+      "goal": 827,
+      "actual": 815
+    },
+    {
+      "goal": 828,
+      "actual": 815
+    },
+    {
+      "goal": 828,
+      "actual": 815
+    },
+    {
+      "goal": 829,
+      "actual": 817
+    },
+    {
+      "goal": 829,
+      "actual": 819
+    },
+    {
+      "goal": 830,
+      "actual": 820
+    },
+    {
+      "goal": 830,
+      "actual": 821
+    },
+    {
+      "goal": 831,
+      "actual": 821
+    },
+    {
+      "goal": 831,
+      "actual": 821
+    },
+    {
+      "goal": 832,
+      "actual": 821
+    },
+    {
+      "goal": 832,
+      "actual": 821
+    },
+    {
+      "goal": 833,
+      "actual": 821
+    },
+    {
+      "goal": 833,
+      "actual": 822
+    },
+    {
+      "goal": 833,
+      "actual": 823
+    },
+    {
+      "goal": 834,
+      "actual": 824
+    },
+    {
+      "goal": 834,
+      "actual": 824
+    },
+    {
+      "goal": 835,
+      "actual": 825
+    },
+    {
+      "goal": 835,
+      "actual": 826
+    },
+    {
+      "goal": 836,
+      "actual": 826
+    },
+    {
+      "goal": 836,
+      "actual": 826
+    },
+    {
+      "goal": 837,
+      "actual": 826
+    },
+    {
+      "goal": 837,
+      "actual": 826
+    },
+    {
+      "goal": 838,
+      "actual": 826
+    },
+    {
+      "goal": 838,
+      "actual": 826
+    },
+    {
+      "goal": 838,
+      "actual": 826
+    },
+    {
+      "goal": 839,
+      "actual": 826
+    },
+    {
+      "goal": 839,
+      "actual": 826
+    },
+    {
+      "goal": 840,
+      "actual": 826
+    },
+    {
+      "goal": 840,
+      "actual": 826
+    },
+    {
+      "goal": 840,
+      "actual": 826
+    },
+    {
+      "goal": 841,
+      "actual": 826
+    },
+    {
+      "goal": 841,
+      "actual": 826
+    },
+    {
+      "goal": 842,
+      "actual": 826
+    },
+    {
+      "goal": 842,
+      "actual": 826
+    },
+    {
+      "goal": 842,
+      "actual": 826
+    },
+    {
+      "goal": 843,
+      "actual": 826
+    },
+    {
+      "goal": 843,
+      "actual": 827
+    },
+    {
+      "goal": 843,
+      "actual": 829
+    },
+    {
+      "goal": 844,
+      "actual": 830
+    },
+    {
+      "goal": 844,
+      "actual": 832
+    },
+    {
+      "goal": 844,
+      "actual": 834
+    },
+    {
+      "goal": 844,
+      "actual": 835
+    },
+    {
+      "goal": 845,
+      "actual": 837
+    },
+    {
+      "goal": 845,
+      "actual": 838
+    },
+    {
+      "goal": 845,
+      "actual": 839
+    },
+    {
+      "goal": 845,
+      "actual": 840
+    },
+    {
+      "goal": 846,
+      "actual": 840
+    },
+    {
+      "goal": 846,
+      "actual": 840
+    },
+    {
+      "goal": 846,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 849,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 848,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 847,
+      "actual": 840
+    },
+    {
+      "goal": 846,
+      "actual": 840
+    },
+    {
+      "goal": 846,
+      "actual": 840
+    },
+    {
+      "goal": 846,
+      "actual": 840
+    },
+    {
+      "goal": 846,
+      "actual": 840
+    },
+    {
+      "goal": 845,
+      "actual": 840
+    },
+    {
+      "goal": 845,
+      "actual": 840
+    },
+    {
+      "goal": 845,
+      "actual": 840
+    },
+    {
+      "goal": 844,
+      "actual": 840
+    },
+    {
+      "goal": 844,
+      "actual": 840
+    },
+    {
+      "goal": 844,
+      "actual": 840
+    },
+    {
+      "goal": 844,
+      "actual": 840
+    },
+    {
+      "goal": 843,
+      "actual": 840
+    },
+    {
+      "goal": 843,
+      "actual": 840
+    },
+    {
+      "goal": 843,
+      "actual": 840
+    },
+    {
+      "goal": 842,
+      "actual": 840
+    },
+    {
+      "goal": 842,
+      "actual": 840
+    },
+    {
+      "goal": 842,
+      "actual": 840
+    },
+    {
+      "goal": 841,
+      "actual": 840
+    },
+    {
+      "goal": 841,
+      "actual": 840
+    },
+    {
+      "goal": 841,
+      "actual": 840
+    },
+    {
+      "goal": 840,
+      "actual": 840
+    },
+    {
+      "goal": 840,
+      "actual": 840
+    },
+    {
+      "goal": 839,
+      "actual": 840
+    },
+    {
+      "goal": 839,
+      "actual": 840
+    },
+    {
+      "goal": 838,
+      "actual": 840
+    },
+    {
+      "goal": 838,
+      "actual": 840
+    },
+    {
+      "goal": 838,
+      "actual": 840
+    },
+    {
+      "goal": 837,
+      "actual": 840
+    },
+    {
+      "goal": 837,
+      "actual": 840
+    },
+    {
+      "goal": 836,
+      "actual": 840
+    },
+    {
+      "goal": 836,
+      "actual": 840
+    },
+    {
+      "goal": 835,
+      "actual": 840
+    },
+    {
+      "goal": 835,
+      "actual": 840
+    },
+    {
+      "goal": 834,
+      "actual": 840
+    },
+    {
+      "goal": 834,
+      "actual": 840
+    },
+    {
+      "goal": 834,
+      "actual": 840
+    },
+    {
+      "goal": 833,
+      "actual": 840
+    },
+    {
+      "goal": 833,
+      "actual": 840
+    },
+    {
+      "goal": 832,
+      "actual": 840
+    },
+    {
+      "goal": 832,
+      "actual": 840
+    },
+    {
+      "goal": 831,
+      "actual": 840
+    },
+    {
+      "goal": 831,
+      "actual": 840
+    },
+    {
+      "goal": 830,
+      "actual": 840
+    },
+    {
+      "goal": 830,
+      "actual": 839
+    },
+    {
+      "goal": 829,
+      "actual": 838
+    },
+    {
+      "goal": 829,
+      "actual": 836
+    },
+    {
+      "goal": 829,
+      "actual": 835
+    },
+    {
+      "goal": 828,
+      "actual": 835
+    },
+    {
+      "goal": 828,
+      "actual": 835
+    },
+    {
+      "goal": 827,
+      "actual": 835
+    },
+    {
+      "goal": 827,
+      "actual": 835
+    },
+    {
+      "goal": 826,
+      "actual": 835
+    },
+    {
+      "goal": 826,
+      "actual": 834
+    },
+    {
+      "goal": 826,
+      "actual": 833
+    },
+    {
+      "goal": 825,
+      "actual": 833
+    },
+    {
+      "goal": 825,
+      "actual": 833
+    },
+    {
+      "goal": 824,
+      "actual": 833
+    },
+    {
+      "goal": 824,
+      "actual": 833
+    },
+    {
+      "goal": 823,
+      "actual": 833
+    },
+    {
+      "goal": 823,
+      "actual": 833
+    },
+    {
+      "goal": 823,
+      "actual": 833
+    },
+    {
+      "goal": 822,
+      "actual": 833
+    },
+    {
+      "goal": 822,
+      "actual": 833
+    },
+    {
+      "goal": 822,
+      "actual": 833
+    },
+    {
+      "goal": 821,
+      "actual": 833
+    },
+    {
+      "goal": 821,
+      "actual": 833
+    },
+    {
+      "goal": 821,
+      "actual": 831
+    },
+    {
+      "goal": 820,
+      "actual": 830
+    },
+    {
+      "goal": 820,
+      "actual": 829
+    },
+    {
+      "goal": 820,
+      "actual": 828
+    },
+    {
+      "goal": 820,
+      "actual": 827
+    },
+    {
+      "goal": 819,
+      "actual": 826
+    },
+    {
+      "goal": 819,
+      "actual": 825
+    },
+    {
+      "goal": 819,
+      "actual": 824
+    },
+    {
+      "goal": 818,
+      "actual": 823
+    },
+    {
+      "goal": 818,
+      "actual": 823
+    },
+    {
+      "goal": 818,
+      "actual": 823
+    },
+    {
+      "goal": 818,
+      "actual": 823
+    },
+    {
+      "goal": 817,
+      "actual": 823
+    },
+    {
+      "goal": 817,
+      "actual": 823
+    },
+    {
+      "goal": 817,
+      "actual": 823
+    },
+    {
+      "goal": 817,
+      "actual": 823
+    },
+    {
+      "goal": 817,
+      "actual": 823
+    },
+    {
+      "goal": 817,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 816,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    },
+    {
+      "goal": 815,
+      "actual": 823
+    }
+  ],
+  "outward_actual": 840,
+  "return_actual": 823,
+  "encoder_check_passed": true,
+  "status": "Smoothness failed; further joint tests paused",
+  "torque_off_verified": true,
+  "user_observation": "Shaking throughout shoulder test"
+}

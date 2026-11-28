@@ -1,0 +1,12 @@
+{
+  "joint": "shoulder_pan",
+  "passed": false,
+  "start": 2205,
+  "target": 2239,
+  "outward_actual": 2232,
+  "return_actual": 2209,
+  "torque_off_verified": true,
+  "encoder_check_passed": true,
+  "user_observation": "No visible movement",
+  "status": "Physical motion unconfirmed; further motion paused"
+}
