@@ -1,0 +1,21 @@
+{
+ "name": "logreg_mid_h0.5",
+ "written": "2026-11-27 18:55:16 PST",
+ "run": {
+  "model": "logreg_mid",
+  "h": 0.5,
+  "role": "secondary baseline: midterm recipe"
+ },
+ "sel": [
+  {
+   "fold": 5,
+   "best": "0.01",
+   "inner_auc": 0.7042968740485952
+  }
+ ],
+ "seconds": 2.9,
+ "n_train": 1400,
+ "n_test": 606,
+ "train_v2_sha256": "fe9932b5481fade2b037fd40294ca19247fa933ca64abf94d13411ddf23ed0e8",
+ "auc": 0.5736957242293669
+}

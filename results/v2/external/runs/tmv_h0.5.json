@@ -1,0 +1,42 @@
+{
+ "name": "tmv_h0.5",
+ "written": "2026-11-27 18:54:59 PST",
+ "run": {
+  "model": "tmv",
+  "h": 0.5,
+  "cams": [
+   0,
+   1,
+   2
+  ],
+  "role": "PRIMARY"
+ },
+ "sel": [
+  {
+   "seed": 0,
+   "fold": 5,
+   "best_val_loss": 0.3800814151763916,
+   "epochs": 16,
+   "n_train": 1125
+  },
+  {
+   "seed": 1,
+   "fold": 5,
+   "best_val_loss": 0.46924012899398804,
+   "epochs": 15,
+   "n_train": 1125
+  },
+  {
+   "seed": 2,
+   "fold": 5,
+   "best_val_loss": 0.4303530752658844,
+   "epochs": 15,
+   "n_train": 1125
+  }
+ ],
+ "seconds": 9.1,
+ "n_train": 1400,
+ "n_test": 606,
+ "train_v2_sha256": "fe9932b5481fade2b037fd40294ca19247fa933ca64abf94d13411ddf23ed0e8",
+ "auc": 0.9089161418627776
+}

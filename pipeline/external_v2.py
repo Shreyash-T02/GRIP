@@ -38,6 +38,8 @@ def cmd_prepare(work):
         assert (src / "meta" / "info.json").exists(), f"{src} missing: download first"
         if not (W / "datasets" / folder).exists(): (W / "datasets" / folder).symlink_to(src)
     (W / "datasets" / "extra_dirs.json").write_text(json.dumps(dirs))
+    lf = W / "annotations" / "labels_final.csv"             # midterm human labels: none exist for external sets. gripper_rule.py's
+    if not lf.exists(): lf.write_text("attempt_id,label\n")  # last step compares against them; empty file = empty comparison
     fr = json.loads((REPO / "splits" / "labels_v2_freeze.json").read_text())["sha256"]
     bad = [f for f, h in fr.items() if f.startswith("pipeline/") and sha(REPO / f) != h]
     assert not bad, f"frozen files changed: {bad}"

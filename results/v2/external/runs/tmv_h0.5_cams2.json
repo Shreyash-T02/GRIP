@@ -1,0 +1,40 @@
+{
+ "name": "tmv_h0.5_cams2",
+ "written": "2026-11-27 18:55:04 PST",
+ "run": {
+  "model": "tmv",
+  "h": 0.5,
+  "cams": [
+   2
+  ],
+  "role": "secondary: wrist only (the view that carries the signal)"
+ },
+ "sel": [
+  {
+   "seed": 0,
+   "fold": 5,
+   "best_val_loss": 0.42269113659858704,
+   "epochs": 14,
+   "n_train": 1125
+  },
+  {
+   "seed": 1,
+   "fold": 5,
+   "best_val_loss": 0.5051805377006531,
+   "epochs": 13,
+   "n_train": 1125
+  },
+  {
+   "seed": 2,
+   "fold": 5,
+   "best_val_loss": 0.43346911668777466,
+   "epochs": 14,
+   "n_train": 1125
+  }
+ ],
+ "seconds": 4.2,
+ "n_train": 1400,
+ "n_test": 606,
+ "train_v2_sha256": "fe9932b5481fade2b037fd40294ca19247fa933ca64abf94d13411ddf23ed0e8",
+ "auc": 0.9325952933377527
+}

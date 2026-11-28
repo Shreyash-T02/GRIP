@@ -1,0 +1,3 @@
+data,attempts,label_fail,label_success,label_uncertain,grip=visi,n_gripvisi,grip=timi,n_griptimi,visi=timi,n_visitimi,all3_agree
+study,1412,1216,184,12,0.989,1199,0.749,897,0.706,967,0.744
+E1,621,431,175,15,0.965,513,0.833,389,0.793,426,0.823

@@ -1,0 +1,695 @@
+[
+{
+"id": "fabiangrob/eval_act_extra_objects_20260226_153505",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 17280,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "fabiangrob/eval_act_c100_b20_extra_objects_20260301_230719",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 14059,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place_50_episodes_v2_12_test_case",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 58,
+"frames": 69594,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place_25_episodes_v0_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 24,
+"frames": 18530,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "zaringleb/eval_so101_binary_cube_2",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 8906,
+"cams": [
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "dureduck/eval_so100_act_1109_lp_2loc_5x4_20samples_b16_20trials",
+"robot": "so100_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 12662,
+"cams": [
+"external",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "dureduck/eval_so100_act_1105_9x7x3_20samples",
+"robot": "so100_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 10398,
+"cams": [
+"external",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "armnet/eval_busybox_left_toggle_down_so101-test-s9ovxw_21h07m_25-oct-2026",
+"robot": "so-101",
+"ver": "v3.0",
+"fps": 20,
+"eps": 20,
+"frames": 9531,
+"cams": [
+"front",
+"top",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place-96_episodes_v0-real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 157,
+"frames": 119719,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "fabiangrob/eval_act_c100_b50_extra_objects_20260301_185657",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 13807,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "robbiegumgum/eval_smolvla-red-cube",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 31,
+"frames": 31109,
+"cams": [
+"external",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "fabiangrob/eval_act_wrong_cube_20260226_150224",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 17318,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "weblucas/eval_ball_2_tray_act",
+"robot": "so100_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 26,
+"frames": 24440,
+"cams": [
+"grippercam",
+"envcam"
+],
+"sdim": 6
+},
+{
+"id": "zaringleb/eval_pick_red_vs_orange_cube_so101",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 32,
+"frames": 6866,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "fabiangrob/eval_act_c100_b50_wrong_cube_20260301_183437",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 14196,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place_96_episodes_v0_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 157,
+"frames": 119719,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "k1000dai/eval_so101_put_yellow_block_on_conveyor_fast",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 100,
+"frames": 42039,
+"cams": [
+"wrist",
+"top",
+"eval"
+],
+"sdim": 6
+},
+{
+"id": "yadan0418/eval_so101_merge_TA_pushcube",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 20,
+"eps": 20,
+"frames": 9821,
+"cams": [
+"top",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "liuhuanjim013/eval_act_so100_block.bak",
+"robot": "so100",
+"ver": "v2.1",
+"fps": 30,
+"eps": 47,
+"frames": 29764,
+"cams": [
+"top",
+"hand"
+],
+"sdim": 6
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_act",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 9328,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "fabiangrob/eval_act_c100_b10_extra_objects_20260301_150859",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 14644,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place-bbox_yolo_v1-real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 24,
+"frames": 24619,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place-bbox-yolo_v3-real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 42,
+"frames": 31815,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "liuhuanjim013/eval_act_so100_block",
+"robot": "so100",
+"ver": "v2.1",
+"fps": 30,
+"eps": 46,
+"frames": 29763,
+"cams": [
+"top",
+"hand"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_pick_pen_v3_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 16637,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place_96_episodes_v1_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 24,
+"frames": 16048,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "yadan0418/eval_so101_merge_TIES_pushcube",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 20,
+"eps": 20,
+"frames": 8813,
+"cams": [
+"top",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "grahamwichhh/eval_so101_lego-to-mug_50ep",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 50,
+"frames": 42893,
+"cams": [
+"wrist",
+"top",
+"side45",
+"side0"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_pick_pen-bbox-yolo_v0-real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 33,
+"frames": 28048,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "gainz248ai/eval_so101_ACTLego_40k",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 29,
+"frames": 19193,
+"cams": [
+"front",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_181_eps_act_chunk_50_25",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 11123,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "ricky0526/eval_so101_move_block",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 72,
+"frames": 36345,
+"cams": [
+"wrist",
+"side"
+],
+"sdim": 6
+},
+{
+"id": "YutaMiura/eval_act_bro_pick_place_1",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 22,
+"frames": 22538,
+"cams": [
+"hand",
+"front"
+],
+"sdim": 6
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_150_eps_act_chunk_50_25",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 11334,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "msmandelbrot/eval_act_green_cube_black_box",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 32,
+"frames": 22984,
+"cams": [
+"up",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "armnet/eval_so101_take_actuator_from_box_molmoact2_fft_step20000_50eps",
+"robot": "so-101",
+"ver": "v3.0",
+"fps": 30,
+"eps": 50,
+"frames": 60942,
+"cams": [
+"top",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_pick_pen_v5_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 16006,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "andrele/eval_so101_act_pickup_ring",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 27,
+"frames": 18015,
+"cams": [
+"wrist",
+"front"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place_50_episodes_v4_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 24,
+"frames": 16071,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "andlyu/so101-ball-cup-eval-intervene_7",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 25,
+"frames": 3580,
+"cams": [
+"front",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "zaringleb/eval_pick_yellow_vs_red_or_orange_cube_so101",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 40,
+"frames": 8538,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "Biamterdex/eval_act-lexxpluss_pickNdrop_bottle-02",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 30,
+"frames": 17840,
+"cams": [
+"top",
+"wrist",
+"front"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_car_pick_and_place-bbox_yolo_v0-real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 25,
+"frames": 23131,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "msmandelbrot/eval_act_duck_pb",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 32,
+"frames": 30455,
+"cams": [
+"up",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "armnet/eval_so101_take_actuator_from_box_pi05_fft_step20000_50eps",
+"robot": "so-101",
+"ver": "v3.0",
+"fps": 30,
+"eps": 50,
+"frames": 81502,
+"cams": [
+"top",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "dureduck/eval_so100_act_1106_5x4x3_20samples",
+"robot": "so100_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 8754,
+"cams": [
+"external",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_pick_pen_v4_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 81,
+"frames": 59526,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "dureduck/eval_so100_act_1109_lp_2loc_5x4_20samples_b8_20trials",
+"robot": "so100_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 13675,
+"cams": [
+"external",
+"wrist"
+],
+"sdim": 6
+},
+{
+"id": "fabiangrob/eval_act_c100_b20_wrong_cube_20260301_224538",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 13462,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "fabiangrob/eval_act_c100_b10_wrong_cube_20260301_144724",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 13644,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "zaringleb/eval_pick_single_cube_so101_181_eps_smolvla_large_lr_50k",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 20,
+"frames": 12464,
+"cams": [
+"wrist",
+"top"
+],
+"sdim": 6
+},
+{
+"id": "jonathm126/eval_so101_pick_pen_25_episodes_v0_real_v0",
+"robot": "so101_follower",
+"ver": "v3.0",
+"fps": 30,
+"eps": 20,
+"frames": 16182,
+"cams": [
+"wrist_cam",
+"top_cam"
+],
+"sdim": 6
+},
+{
+"id": "YutaMiura/eval_act_tp_tray_pick_place_various_start_080000_test",
+"robot": "so101_follower",
+"ver": "v2.1",
+"fps": 30,
+"eps": 25,
+"frames": 17542,
+"cams": [
+"hand",
+"front"
+],
+"sdim": 6
+}
+]
