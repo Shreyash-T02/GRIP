@@ -41,7 +41,7 @@
     "grip_empty_max": 0.05
   },
   "cube": {
-    "_doc": "edge of the real cube (top-face size + height checks in grip_live/cube.py). PLACEHOLDER 30 mm until measured",
+    "_doc": "edge of the real cube (top-face size + height checks in grip_live/cube.py). Measured: 3D-printed 30 x 30 x 30 mm (2026-11-27)",
     "edge_m": 0.03
   },
   "marker": {
