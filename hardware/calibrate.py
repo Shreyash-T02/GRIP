@@ -4,7 +4,7 @@ Prerequisites:
   - `lerobot-calibrate --robot.type=so101_follower ...` done (official LeRobot SO-101 procedure)
   - `python joint_check.py` passed (config/cell.json jointmap.verified = true)
   - D415 clamped in place, serial in config/cell.json; marker (config/aruco_marker_print.pdf, 100 %) glued flat
-    on the right-hand side face of the gripper housing; its black-square size in marker.size_m
+    on the right-hand side face of the gripper housing (picture: config/marker_placement.png); its black-square size in marker.size_m
 
 Commands (add --sim to any of them to run against the MuJoCo twin instead of hardware):
   python calibrate.py plan               # sim: choose 60 safe poses where the marker faces the D415 -> config/calib_poses.json
