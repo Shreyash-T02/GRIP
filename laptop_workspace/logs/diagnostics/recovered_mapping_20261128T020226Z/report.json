@@ -1,0 +1,124 @@
+{
+  "calibration_source": "C:\\Users\\shrey\\grip_work\\robot_ws\\config\\calibration\\grip_so101_motor_readback_20261128T004622Z.json",
+  "raw_positions": {
+    "shoulder_pan": 1964,
+    "shoulder_lift": 1609,
+    "elbow_flex": 2442,
+    "wrist_flex": 3232,
+    "wrist_roll": 2235,
+    "gripper": 2030
+  },
+  "normalized_positions": {
+    "shoulder_pan": -9.758241758241759,
+    "shoulder_lift": -41.40659340659341,
+    "elbow_flex": 44.79120879120879,
+    "wrist_flex": 100.04395604395604,
+    "wrist_roll": 16.483516483516482,
+    "gripper": 0.0
+  },
+  "sim_degrees": [
+    -9.758241758241759,
+    -41.40659340659341,
+    44.79120879120879,
+    100.04395604395604,
+    16.483516483516482,
+    -9.999832398418258
+  ],
+  "model_tip_m": [
+    0.10576645469444296,
+    0.009217611254285106,
+    0.06367358374396143
+  ],
+  "settings": {
+    "shoulder_pan": {
+      "Operating_Mode": 0,
+      "Phase": 76,
+      "Present_Voltage": 73,
+      "Status": 0,
+      "Torque_Limit": 1000,
+      "P_Coefficient": 16,
+      "I_Coefficient": 0,
+      "D_Coefficient": 32
+    },
+    "shoulder_lift": {
+      "Operating_Mode": 0,
+      "Phase": 12,
+      "Present_Voltage": 73,
+      "Status": 0,
+      "Torque_Limit": 1000,
+      "P_Coefficient": 16,
+      "I_Coefficient": 0,
+      "D_Coefficient": 32
+    },
+    "elbow_flex": {
+      "Operating_Mode": 0,
+      "Phase": 76,
+      "Present_Voltage": 73,
+      "Status": 0,
+      "Torque_Limit": 1000,
+      "P_Coefficient": 16,
+      "I_Coefficient": 0,
+      "D_Coefficient": 32
+    },
+    "wrist_flex": {
+      "Operating_Mode": 0,
+      "Phase": 76,
+      "Present_Voltage": 73,
+      "Status": 0,
+      "Torque_Limit": 500,
+      "P_Coefficient": 16,
+      "I_Coefficient": 0,
+      "D_Coefficient": 32
+    },
+    "wrist_roll": {
+      "Operating_Mode": 0,
+      "Phase": 76,
+      "Present_Voltage": 74,
+      "Status": 0,
+      "Torque_Limit": 1000,
+      "P_Coefficient": 16,
+      "I_Coefficient": 0,
+      "D_Coefficient": 32
+    },
+    "gripper": {
+      "Operating_Mode": 0,
+      "Phase": 76,
+      "Present_Voltage": 73,
+      "Status": 0,
+      "Torque_Limit": 500,
+      "P_Coefficient": 16,
+      "I_Coefficient": 0,
+      "D_Coefficient": 32
+    }
+  },
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "jointmap": {
+    "_doc": "q_sim[rad] = sign * radians(lerobot_deg) + radians(offset_deg). gripper: lerobot 0..100 mapped linearly so gripper_closed -> -0.1745 rad, gripper_open -> 1.7453 rad. 'verified' is set by joint_check.py; calibrate.py refines offset_deg for shoulder_lift, elbow_flex, wrist_flex.",
+    "sign": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "offset_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gripper_closed": 0.0,
+    "gripper_open": 100.0,
+    "verified": false
+  },
+  "verified": false,
+  "note": "Static evidence only. Requires visual and joint-direction review; no motor writes."
+}

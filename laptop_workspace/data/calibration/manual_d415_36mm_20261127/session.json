@@ -1,0 +1,75 @@
+{
+  "marker": {
+    "_doc": "ArUco taped flat on the -y side face of the gripper (wrist-roll) housing; size = black square edge.",
+    "dict": "DICT_4X4_50",
+    "id": 7,
+    "size_m": 0.036
+  },
+  "jointmap": {
+    "_doc": "q_sim[rad] = sign * radians(lerobot_deg) + radians(offset_deg). gripper: lerobot 0..100 mapped linearly so gripper_closed -> -0.1745 rad, gripper_open -> 1.7453 rad. 'verified' is set by joint_check.py; calibrate.py refines offset_deg for shoulder_lift, elbow_flex, wrist_flex.",
+    "sign": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "offset_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gripper_closed": 0.0,
+    "gripper_open": 100.0,
+    "verified": false
+  },
+  "calibration": {
+    "shoulder_pan": {
+      "id": 1,
+      "drive_mode": 0,
+      "homing_offset": 1700,
+      "range_min": 877,
+      "range_max": 3585
+    },
+    "shoulder_lift": {
+      "id": 2,
+      "drive_mode": 0,
+      "homing_offset": 698,
+      "range_min": 769,
+      "range_max": 3329
+    },
+    "elbow_flex": {
+      "id": 3,
+      "drive_mode": 0,
+      "homing_offset": -374,
+      "range_min": 810,
+      "range_max": 3027
+    },
+    "wrist_flex": {
+      "id": 4,
+      "drive_mode": 0,
+      "homing_offset": 1890,
+      "range_min": 890,
+      "range_max": 2925
+    },
+    "wrist_roll": {
+      "id": 5,
+      "drive_mode": 0,
+      "homing_offset": 1586,
+      "range_min": 0,
+      "range_max": 4095
+    },
+    "gripper": {
+      "id": 6,
+      "drive_mode": 0,
+      "homing_offset": -1648,
+      "range_min": 2043,
+      "range_max": 3507
+    }
+  },
+  "mode": "manual_read_only",
+  "provisional": true,
+  "instruction": "Keep camera and marker mount fixed throughout collection; no automatic application."
+}

@@ -1,0 +1,12 @@
+{
+  "trial": {
+    "Minimum_Startup_Force": 64,
+    "Torque_Limit": 100,
+    "Acceleration": 1,
+    "Goal_Velocity": 50
+  },
+  "samples": [],
+  "passed": false,
+  "error": "Expected EEPROM lock; no settings changed",
+  "torque_off": true
+}

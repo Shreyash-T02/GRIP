@@ -1,0 +1,42 @@
+{
+  "name": "low_folded_rest",
+  "recorded_utc": "20261128T032453Z",
+  "user_description": "User-selected current rest position",
+  "raw_positions": {
+    "shoulder_pan": 2099,
+    "shoulder_lift": 881,
+    "elbow_flex": 3175,
+    "wrist_flex": 2903,
+    "wrist_roll": 2043,
+    "gripper": 2081
+  },
+  "normalized_positions": {
+    "shoulder_pan": 20.52747252747253,
+    "shoulder_lift": -103.6043956043956,
+    "elbow_flex": 96.7032967032967,
+    "wrist_flex": 72.83516483516483,
+    "wrist_roll": -0.3956043956043956,
+    "gripper": 3.4717494894486043
+  },
+  "raw_sample_span_ticks": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "calibration_source": "C:\\Users\\shrey\\grip_work\\robot_ws\\config\\calibration\\verified_20261128T031737Z\\grip_so101_follower.json",
+  "calibration_hash": "8ef595ee8858bf56c05b9c66995051a13e7665dd36360878d2c23e2f06572fbc",
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "reference_only": true,
+  "automatic_return_allowed": false,
+  "note": "Rest reference only; powered entry must be validated against this reference."
+}

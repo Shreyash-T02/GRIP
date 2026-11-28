@@ -1,0 +1,35 @@
+{
+  "raw_positions": {
+    "shoulder_pan": 2132,
+    "shoulder_lift": 789,
+    "elbow_flex": 3118,
+    "wrist_flex": 2868,
+    "wrist_roll": 2008,
+    "gripper": 2025
+  },
+  "normalized_positions": {
+    "shoulder_pan": 13.758241758241759,
+    "shoulder_lift": -16.483516483516485,
+    "elbow_flex": -17.274725274725274,
+    "wrist_flex": 82.98901098901099,
+    "wrist_roll": 11.120879120879122,
+    "gripper": 0.7336757153338225
+  },
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "rest_delta_deg": [
+    4.395604395604394,
+    0.0,
+    0.0,
+    0.0879120879120876,
+    0.17582417582417564
+  ],
+  "calibration_source": "C:\\Users\\shrey\\grip_work\\robot_ws\\config\\calibration\\manual_20261127_185742\\grip_so101_follower.json",
+  "note": "Synthetic planning seed transformed from prior raised reference; not a live robot reading."
+}

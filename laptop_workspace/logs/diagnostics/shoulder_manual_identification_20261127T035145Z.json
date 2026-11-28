@@ -1,0 +1,1691 @@
+{
+  "time_utc": "2026-11-27T03:51:45.493571+00:00",
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "summary": [
+    {
+      "id": 1,
+      "label": "shoulder_pan",
+      "start": 2269,
+      "end": 2269,
+      "span_degrees": 0.97,
+      "net_degrees": 0.0
+    },
+    {
+      "id": 2,
+      "label": "shoulder_lift",
+      "start": 915,
+      "end": 922,
+      "span_degrees": 36.91,
+      "net_degrees": 0.62
+    },
+    {
+      "id": 3,
+      "label": "elbow_flex",
+      "start": 3028,
+      "end": 3029,
+      "span_degrees": 0.62,
+      "net_degrees": 0.09
+    },
+    {
+      "id": 4,
+      "label": "wrist_flex",
+      "start": 2864,
+      "end": 2699,
+      "span_degrees": 27.33,
+      "net_degrees": -14.5
+    },
+    {
+      "id": 5,
+      "label": "wrist_roll",
+      "start": 1762,
+      "end": 1762,
+      "span_degrees": 0.0,
+      "net_degrees": 0.0
+    },
+    {
+      "id": 6,
+      "label": "gripper",
+      "start": 2054,
+      "end": 2054,
+      "span_degrees": 0.0,
+      "net_degrees": 0.0
+    }
+  ],
+  "samples": [
+    {
+      "seconds": 0.0,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 915,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.109,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 915,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.219,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 915,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.313,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 915,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.422,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 915,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.516,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 915,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.625,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 915,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.719,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 913,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.828,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 913,
+        "elbow_flex": 3028,
+        "wrist_flex": 2864,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 0.922,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 917,
+        "elbow_flex": 3029,
+        "wrist_flex": 2861,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.031,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 919,
+        "elbow_flex": 3029,
+        "wrist_flex": 2859,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.125,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 948,
+        "elbow_flex": 3030,
+        "wrist_flex": 2842,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.234,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1022,
+        "elbow_flex": 3030,
+        "wrist_flex": 2801,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.328,
+      "positions": {
+        "shoulder_pan": 2262,
+        "shoulder_lift": 1107,
+        "elbow_flex": 3030,
+        "wrist_flex": 2751,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.438,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1179,
+        "elbow_flex": 3030,
+        "wrist_flex": 2688,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.531,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1224,
+        "elbow_flex": 3028,
+        "wrist_flex": 2631,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.641,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1246,
+        "elbow_flex": 3025,
+        "wrist_flex": 2609,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.734,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1251,
+        "elbow_flex": 3024,
+        "wrist_flex": 2592,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.844,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1251,
+        "elbow_flex": 3024,
+        "wrist_flex": 2573,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 1.938,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1245,
+        "elbow_flex": 3026,
+        "wrist_flex": 2585,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.047,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1243,
+        "elbow_flex": 3027,
+        "wrist_flex": 2630,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.141,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1240,
+        "elbow_flex": 3027,
+        "wrist_flex": 2684,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.25,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1188,
+        "elbow_flex": 3029,
+        "wrist_flex": 2708,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.344,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1103,
+        "elbow_flex": 3030,
+        "wrist_flex": 2745,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.453,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1038,
+        "elbow_flex": 3030,
+        "wrist_flex": 2793,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.563,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 990,
+        "elbow_flex": 3030,
+        "wrist_flex": 2839,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.656,
+      "positions": {
+        "shoulder_pan": 2267,
+        "shoulder_lift": 958,
+        "elbow_flex": 3030,
+        "wrist_flex": 2849,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.766,
+      "positions": {
+        "shoulder_pan": 2267,
+        "shoulder_lift": 959,
+        "elbow_flex": 3030,
+        "wrist_flex": 2844,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.859,
+      "positions": {
+        "shoulder_pan": 2264,
+        "shoulder_lift": 962,
+        "elbow_flex": 3030,
+        "wrist_flex": 2835,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 2.969,
+      "positions": {
+        "shoulder_pan": 2262,
+        "shoulder_lift": 967,
+        "elbow_flex": 3030,
+        "wrist_flex": 2831,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.063,
+      "positions": {
+        "shoulder_pan": 2262,
+        "shoulder_lift": 1021,
+        "elbow_flex": 3030,
+        "wrist_flex": 2801,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.172,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1116,
+        "elbow_flex": 3030,
+        "wrist_flex": 2740,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.266,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1210,
+        "elbow_flex": 3029,
+        "wrist_flex": 2659,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.375,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1279,
+        "elbow_flex": 3024,
+        "wrist_flex": 2578,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.469,
+      "positions": {
+        "shoulder_pan": 2261,
+        "shoulder_lift": 1307,
+        "elbow_flex": 3023,
+        "wrist_flex": 2553,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.578,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1305,
+        "elbow_flex": 3023,
+        "wrist_flex": 2593,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.672,
+      "positions": {
+        "shoulder_pan": 2259,
+        "shoulder_lift": 1266,
+        "elbow_flex": 3025,
+        "wrist_flex": 2637,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.781,
+      "positions": {
+        "shoulder_pan": 2259,
+        "shoulder_lift": 1198,
+        "elbow_flex": 3029,
+        "wrist_flex": 2695,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.875,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1132,
+        "elbow_flex": 3030,
+        "wrist_flex": 2755,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 3.984,
+      "positions": {
+        "shoulder_pan": 2260,
+        "shoulder_lift": 1088,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.078,
+      "positions": {
+        "shoulder_pan": 2265,
+        "shoulder_lift": 1072,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.188,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 1067,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.281,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1052,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.391,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1018,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.484,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 998,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.594,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1002,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.688,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1003,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.797,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1004,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 4.891,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1005,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.0,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1009,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.094,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1052,
+        "elbow_flex": 3030,
+        "wrist_flex": 2772,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.203,
+      "positions": {
+        "shoulder_pan": 2267,
+        "shoulder_lift": 1118,
+        "elbow_flex": 3030,
+        "wrist_flex": 2741,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.297,
+      "positions": {
+        "shoulder_pan": 2265,
+        "shoulder_lift": 1168,
+        "elbow_flex": 3030,
+        "wrist_flex": 2701,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.406,
+      "positions": {
+        "shoulder_pan": 2266,
+        "shoulder_lift": 1180,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.5,
+      "positions": {
+        "shoulder_pan": 2266,
+        "shoulder_lift": 1175,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.609,
+      "positions": {
+        "shoulder_pan": 2267,
+        "shoulder_lift": 1150,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.703,
+      "positions": {
+        "shoulder_pan": 2267,
+        "shoulder_lift": 1109,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.813,
+      "positions": {
+        "shoulder_pan": 2265,
+        "shoulder_lift": 1060,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 5.906,
+      "positions": {
+        "shoulder_pan": 2264,
+        "shoulder_lift": 1018,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.016,
+      "positions": {
+        "shoulder_pan": 2263,
+        "shoulder_lift": 988,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.109,
+      "positions": {
+        "shoulder_pan": 2262,
+        "shoulder_lift": 970,
+        "elbow_flex": 3030,
+        "wrist_flex": 2698,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.219,
+      "positions": {
+        "shoulder_pan": 2262,
+        "shoulder_lift": 974,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.313,
+      "positions": {
+        "shoulder_pan": 2262,
+        "shoulder_lift": 976,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.422,
+      "positions": {
+        "shoulder_pan": 2262,
+        "shoulder_lift": 978,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.516,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1007,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.625,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 1040,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.719,
+      "positions": {
+        "shoulder_pan": 2267,
+        "shoulder_lift": 1041,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.828,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 1028,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 6.922,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 997,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.031,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 947,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.125,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 919,
+        "elbow_flex": 3028,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.234,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 917,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.328,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 922,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.438,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 967,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.531,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 1006,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.641,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 1014,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.734,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 1014,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.844,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 1012,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 7.938,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 973,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.047,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 907,
+        "elbow_flex": 3027,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.141,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 887,
+        "elbow_flex": 3027,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.25,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 895,
+        "elbow_flex": 3028,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.344,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 935,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.453,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 999,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.547,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1036,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.656,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1028,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.766,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 993,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.859,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 936,
+        "elbow_flex": 3028,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 8.969,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 895,
+        "elbow_flex": 3026,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.063,
+      "positions": {
+        "shoulder_pan": 2270,
+        "shoulder_lift": 892,
+        "elbow_flex": 3027,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.172,
+      "positions": {
+        "shoulder_pan": 2267,
+        "shoulder_lift": 894,
+        "elbow_flex": 3028,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.266,
+      "positions": {
+        "shoulder_pan": 2265,
+        "shoulder_lift": 927,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.375,
+      "positions": {
+        "shoulder_pan": 2266,
+        "shoulder_lift": 998,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.469,
+      "positions": {
+        "shoulder_pan": 2264,
+        "shoulder_lift": 1039,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.578,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 1033,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.672,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 1003,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.781,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 954,
+        "elbow_flex": 3030,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.875,
+      "positions": {
+        "shoulder_pan": 2265,
+        "shoulder_lift": 925,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 9.984,
+      "positions": {
+        "shoulder_pan": 2264,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.078,
+      "positions": {
+        "shoulder_pan": 2265,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.188,
+      "positions": {
+        "shoulder_pan": 2264,
+        "shoulder_lift": 925,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.281,
+      "positions": {
+        "shoulder_pan": 2268,
+        "shoulder_lift": 925,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.391,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 925,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.484,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 925,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.594,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 925,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.688,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 925,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.797,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 10.891,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.0,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.094,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.203,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.297,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.406,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 924,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.5,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.609,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.703,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.813,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 11.906,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.016,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.109,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.219,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.313,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.422,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.516,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.625,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.719,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.828,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 12.922,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.031,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.125,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.234,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.328,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.438,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.531,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.641,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.734,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.844,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 13.938,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.047,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 923,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.141,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.25,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.344,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.453,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.547,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.656,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.75,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.859,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 921,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    },
+    {
+      "seconds": 14.953,
+      "positions": {
+        "shoulder_pan": 2269,
+        "shoulder_lift": 922,
+        "elbow_flex": 3029,
+        "wrist_flex": 2699,
+        "wrist_roll": 1762,
+        "gripper": 2054
+      }
+    }
+  ]
+}

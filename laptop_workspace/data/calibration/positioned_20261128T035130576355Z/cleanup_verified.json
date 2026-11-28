@@ -1,0 +1,15 @@
+{
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "wrist_settings": {
+    "I_Coefficient": 0,
+    "Integral_Limit": 0,
+    "Torque_Limit": 500
+  }
+}

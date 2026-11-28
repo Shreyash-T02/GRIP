@@ -1,0 +1,110 @@
+{
+  "calibration_source": "C:\\Users\\shrey\\grip_work\\robot_ws\\config\\calibration\\verified_20261128T031737Z\\grip_so101_follower.json",
+  "calibration_hash": "8ef595ee8858bf56c05b9c66995051a13e7665dd36360878d2c23e2f06572fbc",
+  "calibration": {
+    "shoulder_pan": {
+      "id": 1,
+      "drive_mode": 0,
+      "homing_offset": 1807,
+      "range_min": 767,
+      "range_max": 2964
+    },
+    "shoulder_lift": {
+      "id": 2,
+      "drive_mode": 0,
+      "homing_offset": 688,
+      "range_min": 804,
+      "range_max": 3315
+    },
+    "elbow_flex": {
+      "id": 3,
+      "drive_mode": 0,
+      "homing_offset": -522,
+      "range_min": 974,
+      "range_max": 3176
+    },
+    "wrist_flex": {
+      "id": 4,
+      "drive_mode": 0,
+      "homing_offset": 1856,
+      "range_min": 927,
+      "range_max": 3222
+    },
+    "wrist_roll": {
+      "id": 5,
+      "drive_mode": 0,
+      "homing_offset": -1421,
+      "range_min": 0,
+      "range_max": 4095
+    },
+    "gripper": {
+      "id": 6,
+      "drive_mode": 0,
+      "homing_offset": -1640,
+      "range_min": 2030,
+      "range_max": 3499
+    }
+  },
+  "raw_positions": {
+    "shoulder_pan": 2148,
+    "shoulder_lift": 879,
+    "elbow_flex": 3175,
+    "wrist_flex": 2903,
+    "wrist_roll": 2046,
+    "gripper": 2082
+  },
+  "normalized_positions": {
+    "shoulder_pan": 24.835164835164836,
+    "shoulder_lift": -103.78021978021978,
+    "elbow_flex": 96.7032967032967,
+    "wrist_flex": 72.83516483516483,
+    "wrist_roll": -0.13186813186813187,
+    "gripper": 3.5398230088495577
+  },
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "ranges": {
+    "shoulder_pan": {
+      "min": 767,
+      "max": 2964,
+      "current": 2148,
+      "in_range": true
+    },
+    "shoulder_lift": {
+      "min": 804,
+      "max": 3315,
+      "current": 879,
+      "in_range": true
+    },
+    "elbow_flex": {
+      "min": 974,
+      "max": 3176,
+      "current": 3175,
+      "in_range": true
+    },
+    "wrist_flex": {
+      "min": 927,
+      "max": 3222,
+      "current": 2903,
+      "in_range": true
+    },
+    "wrist_roll": {
+      "min": 0,
+      "max": 4095,
+      "current": 2046,
+      "in_range": true
+    },
+    "gripper": {
+      "min": 2030,
+      "max": 3499,
+      "current": 2082,
+      "in_range": true
+    }
+  }
+}

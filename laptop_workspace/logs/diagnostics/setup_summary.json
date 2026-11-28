@@ -1,0 +1,12 @@
+{
+  "lerobot": "0.6.1",
+  "environment": ".venv-lr061",
+  "calibration_preserved": true,
+  "base_smoothness_confirmed": true,
+  "shoulder_smoothness_confirmed": true,
+  "other_joints_tested": false,
+  "full_grip_trajectories_tested": false,
+  "d415_live_capture_passed": true,
+  "d435_detected": false,
+  "changes_pushed": false
+}
