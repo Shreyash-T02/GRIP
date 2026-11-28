@@ -6,6 +6,9 @@ import av, numpy as np, pandas as pd
 
 ROOT = Path.home() / "grip"
 DIRS = {"actS": "actS@66357121", "smolS": "smolS@62060f74", "actU": "actU@4e9ee1d7", "act100U": "act100U@ae35c314"}
+_EXTRA = ROOT / "datasets" / "extra_dirs.json"      # optional: more pinned sets (external test, pipeline/external_v2.py)
+if _EXTRA.exists():
+    import json as _json; DIRS.update(_json.loads(_EXTRA.read_text()))
 CAMS = ["camera1", "camera2", "camera3"]
 FPS = 30
 
