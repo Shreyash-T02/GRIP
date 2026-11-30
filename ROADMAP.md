@@ -139,9 +139,15 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
 *Gate:* calibration verify and the ruler check pass. Without them, no grasps.
 
 *Laptop status 2026-11-28* (Codex handoff merged; details in `hardware/HANDOFF_LAPTOP.md`):
-- H0 partial: env OK, SSH link not tested.
+- H0 **done 2026-11-29**: key login to `pillar-of-autumn` (`GRIP_SERVER` set), `sync_runs.py --selftest`
+  PASS (round trip median 5.1 ms / p95 6.5 ms, 9.9 MB/s).
 - H1 done: motor calibration matches the verified file.
-- H2: canonical `joint_check.py` not run yet.
+- H2 **done 2026-11-29**: `joint_check.py` run twice (`runs/joint_check_20261129_193757`, `_194432`); all five
+  signs +1, gripper 0 = closed / 100 = open (run 1 answer; run 2's gripper prompt got an empty answer and was
+  corrected by hand in cell.json). Run 1: elbow folded 10.4 deg and did not return (stuck ~8 deg off its goal
+  for the rest of the run, elbow 35 C, no servo fault; registers in `elbow_registers_after.json`). Run 2 in a
+  different pose, hands off: elbow folded 10.0 deg and came back. Elbow overshoots ~2 deg under load; watch it
+  in H3. A second camera is now connected (serial not in cell.json yet).
 - H3: blocked; Codex's own 30-pose collector stopped on wrist_roll voltage glitches. Now handled by
   `grip_live/voltage.py`; use `calibrate.py`.
 - H4: not run.

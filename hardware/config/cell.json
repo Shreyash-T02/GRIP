@@ -24,9 +24,9 @@
       -0.21978021978021978,
       5.714285714285714
     ],
-    "gripper_closed": 1.3614703880190606,
-    "gripper_open": 99.65963240299523,
-    "verified": false
+    "gripper_closed": 0.0,
+    "gripper_open": 100.0,
+    "verified": true
   },
   "cameras": {
     "d415": {

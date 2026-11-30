@@ -1,0 +1,46 @@
+{
+ "time": "Sun Nov 29 19:44:37 2026",
+ "sim": false,
+ "steps": [
+  {
+   "joint": "wrist_roll",
+   "expected": "the gripper ROTATES about its own long axis, counter-clockwise when looking from the wrist toward the fingertips",
+   "answer": "y",
+   "measured_delta_deg": 8.087912087912088
+  },
+  {
+   "joint": "wrist_flex",
+   "expected": "the gripper bends at the wrist in the SAME direction the elbow folds (curling inward, like making a fist)",
+   "answer": "r",
+   "measured_delta_deg": 0.0
+  },
+  {
+   "joint": "elbow_flex",
+   "expected": "the elbow FOLDS (forearm closes toward the upper arm)",
+   "answer": "y",
+   "measured_delta_deg": 10.021978021978022
+  },
+  {
+   "joint": "shoulder_lift",
+   "expected": "the upper arm tilts toward the FRONT of the robot (the front = the side the arm reaches toward)",
+   "answer": "y",
+   "measured_delta_deg": 8.967032967032967
+  },
+  {
+   "joint": "shoulder_pan",
+   "expected": "the whole arm swings to the RIGHT (seen from BEHIND the robot (looking along its forward direction))",
+   "answer": "y",
+   "measured_delta_deg": 7.648351648351646
+  }
+ ],
+ "initial_pose_match": "y",
+ "signs": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gripper_closed": 100.0,
+ "gripper_open": 0.0
+}
