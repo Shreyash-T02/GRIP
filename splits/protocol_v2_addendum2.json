@@ -1,0 +1,43 @@
+{
+ "id": "GRIP-V2-ADDENDUM-2",
+ "written": "2026-12-02 14:58:19 PST",
+ "status": "written before any of these runs; SECONDARY. The registered primary result (tmv_h0.5, fixed hyperparameters) is unchanged whatever this finds.",
+ "amends": {
+  "protocol_v2_sha256": "2ea831aaa3196cafd48cb6c4725a35a54c518f3e4f28d26b1254afa5b87f1315",
+  "train_v2_sha256": "fe9932b5481fade2b037fd40294ca19247fa933ca64abf94d13411ddf23ed0e8"
+ },
+ "why": "Course final report asks for dev-set hyperparameter experiments. tmv used fixed hyperparameters (TMV dict). This adds a nested dev-set search without touching outer test folds.",
+ "H1_dev_grid": {
+  "grid": {
+   "d": [
+    64,
+    128,
+    256
+   ],
+   "layers": [
+    1,
+    2,
+    4
+   ],
+   "dropout": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "lr": [
+    0.0001,
+    0.0003,
+    0.001
+   ]
+  },
+  "fixed": "heads=4, tok_drop=0.1, wd=0.05, bs=64, max_ep=80, patience=12, h=0.5, W=8, cams 0,1,2, DINOv2",
+  "procedure": "For each outer fold f of folds_v2: restrict to outer-training rows; StratifiedGroupKFold(3, shuffle, seed 4672) over their cube-position groups = dev folds; for every config train with the registered tmv procedure (early stopping on 1/5 of the dev-train groups), 1 seed, predict the dev fold; dev score = AUROC of pooled dev predictions within outer fold f.",
+  "report": "table of mean (over the 5 outer folds) dev AUROC per config; marginal effect of each hyperparameter."
+ },
+ "H2_nested": {
+  "selection": "per outer fold, config with the highest dev AUROC (ties within 0.001 -> registered default if tied, else fewer parameters, then lower lr)",
+  "final": "retrain on the full outer-training rows with the selected config, 3 seeds averaged, predict the outer test fold -> run tmv_nested_h0.5",
+  "report": "OOF AUROC with group-bootstrap CI, paired difference vs registered tmv_h0.5, selected configs per fold. Secondary."
+ },
+ "multiplicity": "secondary; no correction"
+}
