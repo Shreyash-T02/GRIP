@@ -1,0 +1,21 @@
+Over all 81 configurations, mean dev \auc{} ranges from 0.914 to 0.940 (Table~\ref{tab:hparam}). The registered default ranks 17 of 81 (dev 0.934). The best mean configuration is $d{=}256$, $L{=}2$, dropout 0.4, learning rate $10^{-4}$. Selecting per outer fold on dev \auc{} and scoring on the untouched test folds (nested CV) gives \auc{} 0.939 [0.910, 0.966], a paired difference of $-0.001$ [$-0.012$, $+0.010$] to the registered model (0 of 5 folds selected the default). Results are therefore not sensitive to these choices. We keep the registered configuration as the primary result, as pre-registered.
+\begin{table}[t]
+\caption{Dev-set hyperparameter search for the transformer: mean dev \auc{} (inner 3-fold grouped CV inside each of the 5 outer training folds), averaged over the other hyperparameters (marginals).}
+\label{tab:hparam}
+\begin{center}\begin{small}
+\begin{tabular}{lc}
+\toprule
+Hyperparameter (values) & Mean dev \auc{} \\
+\midrule
+Width $d$ (64 / 128 / 256) & 0.925 / 0.931 / 0.931 \\
+Layers $L$ (1 / 2 / 4) & 0.930 / 0.929 / 0.928 \\
+Dropout (0 / 0.2 / 0.4) & 0.927 / 0.930 / 0.930 \\
+Learning rate ($10^{-4}$ / $3{\cdot}10^{-4}$ / $10^{-3}$) & 0.929 / 0.928 / 0.930 \\
+\midrule
+Registered default & 0.934 \\
+Best of 81 & 0.940 \\
+\bottomrule
+\end{tabular}
+\end{small}\end{center}
+\vskip -0.2in
+\end{table}
