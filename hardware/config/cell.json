@@ -31,6 +31,9 @@
   "cameras": {
     "d415": {
       "serial": "916512061966",
+      "nominal_pos": [0.29, -0.43, 0.42],
+      "nominal_target": [0.11, 0.0, 0.0],
+      "_doc_nominal": "2026-12-01 final D415 spot. Estimated from one marker view (arm FK + ArUco PnP + depth table plane: 42 cm above table, tilt 42 deg); tape said 20.5 fwd / 52 right / 42 up (+-3 cm) but depth puts the marker 54 cm away, which matches this estimate. Used by calibrate.py plan only; calibrate.py solve measures the real pose.",
       "width": 640,
       "height": 480,
       "fps": 30,
@@ -46,10 +49,12 @@
   },
   "safety": {
     "_doc": "Checked on EVERY streamed command via FK (sim convention). z of the fixed-jaw tip and of the wrist above the table; radial reach of the tip; joint-limit margin; abort if tracking error exceeds max_track_err_deg.",
-    "tip_z_min": 0.006,
+    "tip_z_min": 0.03,
+    "_doc_tip_z_min_TEMP": "TEMPORARY for H3 calibration (table contact 2026-11-29 when the elbow lagged): restore 0.006 after calibration. 0.03 set at the user's request 2026-12-01 (was 0.08): poses are planned at >= 11 cm, the weak elbow sags ~4 deg and a pose sagging below the floor blocks every later path",
     "wrist_z_min": 0.04,
     "r_min": 0.1,
-    "r_max": 0.34,
+    "r_max": 0.29,
+    "_doc_r_max_TEMP": "TEMPORARY for H3 calibration (elbow could not lift the stretched-out arm 2026-12-01): restore 0.34 after calibration; planned poses all <= 0.27, 0.29 only lets the hand-placed start pose pass",
     "joint_margin_deg": 3.0,
     "max_track_err_deg": 20.0
   },

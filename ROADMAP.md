@@ -148,8 +148,30 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   for the rest of the run, elbow 35 C, no servo fault; registers in `elbow_registers_after.json`). Run 2 in a
   different pose, hands off: elbow folded 10.0 deg and came back. Elbow overshoots ~2 deg under load; watch it
   in H3. A second camera is now connected (serial not in cell.json yet).
-- H3: blocked; Codex's own 30-pose collector stopped on wrist_roll voltage glitches. Now handled by
-  `grip_live/voltage.py`; use `calibrate.py`.
+- H3 **in progress, blocked on the elbow servo (2026-12-01)**. Branch `laptop/h3-calibration`.
+  - D415 placed and clamped (front-right, 42 cm above the table, tilted down 42 deg; marker 35 px at 54 cm,
+    seen 100 %). `cameras.d415.nominal_pos` = [0.29, -0.43, 0.42], estimated from one marker view (FK + ArUco
+    PnP + depth table plane), not the tape (tape put the camera ~8 cm too far). The D435 needs USB 3 cables
+    (both cameras on USB 2.1 drop the D415 to ~1 fps); serial 927522073127, left out of cell.json for now.
+  - Four real `calibrate.py collect --speed 10` runs, none completed (no calib data saved: collect only writes
+    `calib_data.npz` at the end). Causes, in order: start pose violated joint limits (folded rest); tip
+    sagged under the 8 cm floor so every later path was "unsafe"; elbow could not lift; elbow sagged 19 deg
+    at pose 10 and the next lift tripped the 20 deg tracking abort. Each abort disconnects -> torque off ->
+    the arm drops (no damage so far).
+  - **Root cause: elbow_flex cannot lift the forearm.** Elbow-only test (`hardware/tools/laptop_diag/
+    elbow_test.py`, log `runs/elbow_test_20261201/log.json`): asked to straighten 10 deg it moved 1 deg; load
+    rose linearly to 37 % / 0.53 A at 8 deg error, no status flags, voltage fine. LeRobot's 8 deg
+    max_relative_target clamp x P=16 caps the elbow at ~37 % effort; the model says the forearm needs
+    0.4-0.5 N m in every camera-visible calibration pose (none below 0.30 N m exists). Other joints are fine.
+    Suspect a weaker (leader-arm, 1/191 or 1/147) servo in the elbow; **check its label (must be 1/345 /
+    C001)**. If it is 1/345: consider elbow-only P 16 -> 32 (controller change, needs a decision).
+  - Workarounds tried (all in `hardware/tools/laptop_diag/`): poses ordered so the elbow only folds
+    (`reorder_poses.py`), planned 3 cm above the tip floor (`plan_margin.py`), start pose checked read-only and
+    the pose list trimmed to the held elbow angle (`check_start.py --trim`). The sim dry run passes all gates.
+  - **TEMPORARY safety values in cell.json for H3 only, restore after calibration:** `tip_z_min` 0.03 (normal
+    0.006; set at the user's request, poses are planned at >= 11 cm) and `r_max` 0.29 (normal 0.34).
+  - Voltage: wrist_roll 6.4 V single outliers only (known glitch). An earlier run (2026-11-29) also showed
+    gripper 5.5 V / wrist_flex 6.3 V single samples under load.
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
