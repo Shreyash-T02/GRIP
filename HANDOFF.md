@@ -18,7 +18,7 @@ The ordered plan for both machines (v2 finish + testing, new dataset, hardware, 
 | v2 verification: clean-clone reproduction + test suite | **Done 2026-11-27**: every number reproduces bit-exactly from raw video (`repro/`), tests 36/36 (`tests/run_tests.py`); found and fixed a crash in `train_v2 --frac` (no reported number affected) |
 | Own-robot trials -> v2 feature format (`pipeline/features_live.py`) | **Done, tested on sim trials** (encoder identical to features_v2) |
 | GRIP-Live: sim twin, IK, scripted grasp, safety layer | **Done, tested in sim** |
-| GRIP-Live: joint check (`hardware/joint_check.py`) | **Done, tested in sim; next: run on the real arm** |
+| GRIP-Live: joint check (`hardware/joint_check.py`) | **Done on the real arm 2026-11-29 (H2): all signs +1, gripper 0 = closed; see ROADMAP laptop status** |
 | GRIP-Live: kinematic + D415 calibration (`hardware/calibrate.py`) | **Done, tested in sim** (incl. noise, wrong sign, wrong marker size, off-nominal camera); next: run on the real arm |
 | GRIP-Live: cube localization (`hardware/localize.py`, `grip_live/cube.py`) | **Done, tested in sim** (median 2 mm / 0.4° with D415-like noise and calibration error); next: run on the real arm |
 | GRIP-Live: grasp executor + automatic label + automatic reset (`hardware/grasp_executor.py`, `grip_live/grasp.py`) | **Done, tested in sim** (100-trial unattended session: 67 % held; vision label = sim truth 100/100 after threshold tuning, 50/50 on a fresh seed); next: run on the real arm |
