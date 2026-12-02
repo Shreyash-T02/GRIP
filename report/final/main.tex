@@ -1,0 +1,235 @@
+%%%%%%%% CSCI 467 final report: GRIP %%%%%%%%
+% Built on the required CSCI 467 template (ICML 2021 style). Upload this folder into the course Overleaf
+% template project (it supplies icml2021.sty / icml2021.bst / algorithm*.sty) and compile with pdfLaTeX + BibTeX.
+% TODO(owner) markers: author list, repo visibility, final read-through.
+
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2021}
+
+\newcommand{\auc}{AUROC}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{GRIP: Predicting Whether a Robot Grasp Will Hold, Half a Second Before the Gripper Closes}
+
+\begin{icmlauthorlist}
+\icmlauthor{Shreyash T.}{} % TODO(owner): full names of all group members
+\end{icmlauthorlist}
+
+\vskip 0.3in
+]
+
+\begin{abstract}
+We predict, $0.5$\,s before a learned policy closes the gripper of a low-cost SO-101 arm, whether the close will end with the cube held for at least one second. Our midterm system, trained on 148 hand-labeled attempts with a single side camera, was not better than a constant baseline (balanced accuracy 0.553, CI includes chance). For the final system we replaced hand labels with three automatic labeling functions combined by Dawid--Skene, validated against 181 held-out human decisions (accuracy 0.983, $\kappa=0.934$). This let us label all 1,400 eligible closes from four public policy-evaluation datasets. We then trained a small temporal multi-view transformer over frozen DINOv2 features from three cameras with only causal inputs. With grasp attempts grouped by cube position in 5-fold cross-validation, it reaches \auc{} 0.940 [0.913, 0.965] versus 0.706 for the midterm recipe (paired difference $+0.234$ [0.137, 0.352]). On the 144 human-labeled real attempts it reaches 0.845. On 606 closes from three later datasets that we never used for development, the frozen model reaches 0.909. Ablations show that the wrist camera carries almost all of the signal. Manual error analysis shows that most remaining false positives are cubes that are well centred 0.5\,s before the close but slip out as the fingers close.
+\end{abstract}
+
+\section{Introduction}
+Learned manipulation policies on low-cost arms frequently close the gripper and miss, push the object away, or let it slip. A predictor that can tell \emph{before} a grasp completes whether it will hold could trigger an abort and retry, flag rollouts for review, or measure where a policy breaks down. We study a narrow, well-defined version of this problem.
+
+\textbf{Task.} Each commanded gripper close by a policy is one example. At prediction time $t_p = t_{\text{close}} - h$ (primary $h=0.5$\,s) the input is everything recorded \emph{up to} $t_p$: the last 2\,s of frames from three cameras (top, side, wrist), the measured joint state, and the commanded actions. The output is $p(\text{held})$, where \emph{held} means that the cube is between the fingers for at least 1\,s within 4\,s after the close. Inputs are strictly causal: no frame after $t_p$ is used, which our code asserts.
+
+\textbf{From midterm to final.} At the midterm we predicted the outcome of 148 hand-labeled attempts from a single side camera and found no reliable improvement over a constant baseline. Our midterm error analysis named three causes: noisy, scarce labels; a view in which the cube was often tiny or hidden; and a prediction time ($t_{\text{close}}-2$\,s) that came before many outcome-relevant events. The final system addresses each one: (1)~automatic, validated labels for all 1,400 eligible closes; (2)~all three views, including the wrist camera; (3)~a prediction time defined relative to the close, with a sweep over $h$. The new model is a temporal multi-view transformer over frozen DINOv2 features.
+
+\textbf{Results.} The transformer reaches \auc{} 0.940 on all eligible closes and 0.845 on human-labeled real attempts (midterm recipe: 0.706 and 0.613). It keeps 0.909 on 606 closes from three later datasets used only once, after freezing. The wrist camera alone gives 0.928, and removing it drops performance to 0.696. A dev-set hyperparameter search (Section~\ref{sec:hparam}) confirms the default configuration. Our honest headline is lower than 0.94: on grasps that a detector judges to be real attempts, \auc{} is 0.82, because closes far from the cube are easy negatives.
+
+\section{Related Work}
+\textbf{Grasp success prediction.} \citet{levine2016} learned a CNN that predicts grasp success from images and a candidate motion, using 800,000 grasp attempts collected by 14 robots. Dex-Net 2.0 \citep{mahler2017} trained a grasp-quality CNN on 6.7 million synthetic depth images. Both predict success of a \emph{planned} grasp to choose actions, and both had data collected specifically for that purpose. \citet{calandra2017} showed that adding tactile sensing improves outcome prediction over vision alone. We have no touch sensor and far less data, and we predict the outcome of a grasp chosen by someone else's policy, from evaluation recordings in which failures occur naturally.
+
+\textbf{Failure detection for learned policies.} FINO-Net \citep{inceoglu2021} detects manipulation failures from multimodal sensor streams \emph{during or after} execution. REFLECT \citep{liu2023reflect} and AHA \citep{duan2024aha} use large (vision-)language models to detect and explain failures after the fact. \citet{agia2024sentinel} monitor generative policies at runtime through the consistency of their sampled actions and through progress judged by a VLM. Our setting differs in two ways: we predict a specific event (the close) \emph{ahead} of time, and we use a small model that runs in milliseconds on frozen features, so it could gate an action. Compared with these, our contribution is mainly the careful evaluation: grouped splits, pre-registered protocols, external test data, and label validation.
+
+\textbf{Labels without hand labeling.} We combine several noisy labeling functions with the Dawid--Skene EM model \citep{dawid1979}, following the weak-supervision idea of Snorkel \citep{ratner2017snorkel}. One labeling function uses the open-vocabulary detector OWLv2 \citep{minderer2023owlv2}. \citet{northcutt2021} show that test-label errors can change model rankings. This motivated validating our labels against held-out human decisions before training any model.
+
+\section{Dataset and Evaluation}
+\textbf{Data.} We use four public Alkatt SO-101 ``cube to bowl'' policy-evaluation datasets \citep{alkatt} recorded with LeRobot \citep{cadene2024lerobot}: ACT \citep{zhao2023act} and SmolVLA \citep{shukor2025smolvla} at seen cube positions, and two ACT checkpoints at unseen positions. In total there are 520 episodes at 30\,fps with three cameras. Each commanded close is one example (1,830 closes). After the midterm's automatic eligibility rules remove 418 closes that cannot be grasp attempts (e.g.\ closes at rest), 1,412 eligible closes remain. 12 have an \emph{uncertain} automatic label and are dropped, which leaves \textbf{1,400 closes (184 held, 13.1\%)} in 26 cube-position groups.
+
+\textbf{Changes since the midterm.} (1)~The target is held vs.\ not held over all eligible closes, instead of success vs.\ fail over human-selected real attempts. Separating ``not a real attempt'' from ``failed attempt'' was where the midterm human labels drifted, and automatic tools also could not separate them reliably (\auc{} 0.81). (2)~Labels are automatic. (3)~Inputs are strictly causal: at midterm the action window ran to $t_{\text{close}}+0.3$\,s.
+
+\textbf{Automatic labels.} Three labeling functions vote \emph{held}, \emph{not held} or abstain: (a)~a gripper-stall rule (the measured gripper stalls partly open, as on a 3\,cm cube, from 0.5 to 2\,s after the close, instead of closing fully); (b)~a vision rule (OWLv2 finds ``a white cube'' in the fixed in-hand zone of the wrist image for at least 1\,s within 4\,s); (c)~a timing rule (the episode ends soon after a successful close, while a failed close is followed by a re-approach and another close). Dawid--Skene EM combines the votes into a posterior. We designed the vision and timing rules on a \emph{dev} half of the 353 human decisions from the midterm, split by group. The gripper thresholds had been set earlier from the 148 midterm labels, which overlap both halves, so its holdout score may be slightly optimistic. We then froze the rules with file hashes and scored the \emph{holdout} half exactly once (Table~\ref{tab:labels}). The combined label makes no false \emph{held} calls on the holdout.
+
+\begin{table}[t]
+\caption{Automatic labels vs.\ human labels on the held-out half of the midterm human decisions (181 eligible closes, 89 real attempts), scored once after freezing the rules.}
+\label{tab:labels}
+\begin{center}\begin{small}
+\begin{tabular}{lccc}
+\toprule
+Labeling function & Coverage & Accuracy & $\kappa$ \\
+\midrule
+Gripper stall & 0.88 & 0.969 & 0.890 \\
+OWLv2 wrist vision & 0.97 & 0.977 & 0.915 \\
+Episode timing & 0.70 & 0.693 & 0.394 \\
+\textbf{Dawid--Skene combined} & \textbf{0.98} & \textbf{0.983} & \textbf{0.934} \\
+\quad real attempts only & 0.98 & 0.966 & 0.919 \\
+\bottomrule
+\end{tabular}
+\end{small}\end{center}
+\vskip -0.15in
+\end{table}
+
+\textbf{Splits.} Images at the same cube position look nearly identical, so random splits would leak. We use StratifiedGroupKFold (5 folds, seed 4672) over the 26 cube-position groups. The folds were frozen with a hash before any model was trained. Each outer fold is the \emph{test} set once. Inside the training part, a group-disjoint \emph{dev} split is used for early stopping (1/5 of groups) and for hyperparameter selection (inner 3-fold grouped CV). Test folds are never used for any choice.
+
+\textbf{Metrics.} The primary metric is out-of-fold \auc{} at $h=0.5$\,s, because it does not depend on the threshold under 13\% prevalence. Secondary metrics are AUPRC, balanced accuracy at 0.5, and Brier score. 95\% CIs come from a cluster bootstrap over cube-position groups (2,000 resamples). The primary hypothesis (transformer $>$ midterm recipe, paired CI excluding 0) and 34 runs were pre-registered before training. We also report: (i)~the same out-of-fold predictions scored against \emph{human} labels on the 144 real attempts that overlap the midterm set; (ii)~an \textbf{external test} of 606 eligible closes from three Alkatt datasets released later (ACT-100 seen, SmolVLA unseen, ACT-19). These were pre-registered and downloaded only after the model was frozen, and scored once.
+
+\section{Methods}
+\textbf{Features.} For each close we take $W{=}8$ frames spaced 0.25\,s apart, ending at $t_p$, from each camera. Each frame is resized to 224\,px and encoded with frozen DINOv2-B/14 \citep{oquab2023dinov2} into $[\text{CLS}; \text{mean patch}]$ (1,536 dims). An ImageNet ResNet-18 \citep{he2016resnet} (512 dims) is used for the encoder ablation and for the midterm recipe. At each frame time we also record the 6 measured joint positions and the 6 commanded actions. Frames before the episode start are masked.
+
+\textbf{Baselines.} \emph{Constant} predicts the training-fold prevalence. \emph{Midterm recipe} (LogReg / MLP) is the midterm method made causal: side-camera ResNet-18 last frame, PCA to 32, plus state and the actions in the window. \emph{Multi-view LogReg} is a stronger linear baseline: DINOv2 last frame from each camera, PCA to 32 per camera (fit on training data), plus state and actions, with L2 logistic regression and balanced class weights.
+
+\textbf{Temporal multi-view transformer (tmv).} Each (camera, time) feature becomes a token through a per-camera LayerNorm and a linear map to $d$ dimensions. Each time step also gets a proprioception token (12 dims $\rightarrow d$). We add learned camera and time embeddings and prepend a CLS token. This gives $1 + 4W = 33$ tokens, which pass through a pre-LN transformer encoder \citep{vaswani2017} ($L$ layers, 4 heads, FFN $2d$, dropout). A linear head on the CLS output gives the logit. During training, 10\% of tokens are randomly masked (token dropout). This forces the model not to rely on a single view or frame. Training uses BCE with a positive-class weight equal to the class ratio, AdamW (weight decay 0.05, batch 64), and early stopping on the dev split by validation loss (patience 12, at most 80 epochs, 21 epochs on average). We average 3 seeds. Registered hyperparameters: $d{=}128$, $L{=}2$, dropout 0.2, learning rate $3\cdot10^{-4}$ (0.87M parameters, most of them in the three input projections).
+
+\textbf{Why this should fix the midterm failure.} The midterm model saw one small side view, 2\,s early, and learned from 148 noisy labels. The wrist camera shows the cube between the fingers. Frozen self-supervised features avoid fitting a CNN on 1,400 examples. Attention over time and cameras lets the model weigh the frames closest to the close. Token dropout and seed averaging limit overfitting to particular views.
+
+\textbf{Hyperparameter selection.} For LogReg, $C\in\{10^{-3},10^{-2},10^{-1},1\}$ is chosen per outer fold by inner 3-fold grouped CV on dev \auc{} (selected: $C{=}0.01$ in 3 folds, $0.1$ in 2). For the transformer we pre-registered (Addendum~2) a grid of 81 configurations, $d\in\{64,128,256\}$, $L\in\{1,2,4\}$, dropout $\in\{0,0.2,0.4\}$, learning rate $\in\{10^{-4},3\cdot10^{-4},10^{-3}\}$. Each configuration is scored by dev \auc{} with inner 3-fold grouped CV \emph{inside} every outer training fold (405 dev evaluations). We then retrain the configuration selected per fold and score it on the untouched outer fold (nested CV).
+
+\section{Experiments}
+\begin{table*}[t]
+\caption{Main results at $h=0.5$\,s. Out-of-fold \auc{} with 95\% group-bootstrap CIs. ``Auto'': all 1,400 eligible closes vs.\ automatic labels. ``Human'': the same predictions on the 144 human-labeled real attempts. ``External'': 606 untouched closes from three later datasets (frozen models, scored once). Balanced accuracy and Brier are on the auto set at threshold 0.5.}
+\label{tab:main}
+\begin{center}\begin{small}
+\begin{tabular}{lccccc}
+\toprule
+Model & Auto \auc{} & AUPRC & Bal.\ acc. & Human \auc{} & External \auc{} \\
+\midrule
+Constant & 0.470 [0.36, 0.58] & 0.123 & 0.500 & 0.521 & 0.500 \\
+Midterm recipe, LogReg & 0.706 [0.59, 0.80] & 0.248 & 0.644 & 0.613 & 0.574 [0.46, 0.69] \\
+Midterm recipe, MLP & 0.666 [0.56, 0.76] & 0.217 & 0.528 & 0.562 & -- \\
+Multi-view LogReg (DINOv2) & 0.916 [0.88, 0.95] & 0.608 & 0.852 & 0.813 & 0.914 [0.82, 0.97] \\
+\textbf{Temporal multi-view transformer} & \textbf{0.940 [0.91, 0.97]} & \textbf{0.714} & \textbf{0.887} & \textbf{0.845} & 0.909 [0.82, 0.97] \\
+\quad wrist camera only & 0.928 [0.89, 0.96] & 0.685 & 0.865 & 0.833 & \textbf{0.933 [0.88, 0.97]} \\
+\bottomrule
+\end{tabular}
+\end{small}\end{center}
+\vskip -0.15in
+\end{table*}
+
+\textbf{Main result.} Table~\ref{tab:main} and Figure~\ref{fig:main} show the pre-registered comparison. The transformer beats the midterm recipe by $+0.234$ \auc{} [0.137, 0.352] (primary hypothesis supported) and the constant baseline by a wide margin. It is ahead of the multi-view LogReg by $+0.025$ [$-0.002$, 0.055], which is not significant. Most of the gain over the midterm therefore comes from the labels, the views and the features, and not from the model class. On human labels the ranking is the same (0.845 vs.\ 0.813 vs.\ 0.613). Repeating the whole procedure with 5 different fold assignments gives $0.936\pm0.006$ for the transformer, and the gap to the midterm recipe is between 0.19 and 0.23 every time. On the external test the frozen transformer reaches 0.909. The 95\% CI is wide because there are only 31 position clusters, and one small set (ACT-19, 17 held) is weak at 0.72. The midterm recipe falls to 0.574 there.
+
+\begin{figure}[t]
+\begin{center}
+\centerline{\includegraphics[width=\columnwidth]{figs/fig_main_h05.pdf}}
+\caption{Out-of-fold \auc{} at $h=0.5$\,s with 95\% group-bootstrap CIs, scored against automatic labels on all eligible closes (circles) and against human labels on real attempts (diamonds).}
+\label{fig:main}
+\end{center}
+\vskip -0.3in
+\end{figure}
+
+\begin{table}[t]
+\caption{Ablations of the transformer at $h=0.5$\,s (auto \auc{}). Paired difference to the full model with 95\% CI where registered.}
+\label{tab:abl}
+\begin{center}\begin{small}
+\begin{tabular}{lcc}
+\toprule
+Variant & \auc{} & $\Delta$ vs.\ full \\
+\midrule
+Full (3 cameras, DINOv2, $W{=}8$) & 0.940 & -- \\
+Wrist camera only & 0.928 & $-0.013$ [$-0.03$, 0.00] \\
+Top camera only & 0.567 & -- \\
+Side camera only & 0.765 & -- \\
+Top + side (no wrist) & 0.696 & $-0.244$ [$-0.32$, $-0.18$] \\
+ResNet-18 instead of DINOv2 & 0.910 & $-0.031$ [$-0.06$, 0.00] \\
+No proprioception & 0.936 & $-0.005$ [$-0.01$, 0.00] \\
+Proprioception only & 0.564 & $-0.377$ [$-0.48$, $-0.29$] \\
+Single frame ($W{=}1$) & 0.943 & $+0.002$ [$-0.01$, 0.02] \\
+$W{=}4$ (1\,s history) & 0.949 & -- \\
+25\% / 50\% of training groups & 0.916 / 0.927 & -- \\
+Shuffled training labels & 0.497 & -- \\
+\bottomrule
+\end{tabular}
+\end{small}\end{center}
+\vskip -0.2in
+\end{table}
+
+\textbf{Ablations} (Table~\ref{tab:abl}). The wrist view carries almost all of the signal: alone it gives 0.928, and without it the model drops to 0.696. DINOv2 beats ResNet-18 slightly. Proprioception and temporal history add nothing measurable at $h=0.5$\,s: a single frame is as good as eight. The learning curve is flat above 50\% of the training groups. Shuffled labels give chance, so the pipeline does not leak.
+
+\textbf{Prediction horizon} (Figure~\ref{fig:horizon}). \auc{} falls smoothly from 0.953 at $h=0.25$\,s to 0.834 at $h=2$\,s. At $h=2$\,s the multi-view LogReg catches up with the transformer (0.847), but the midterm recipe stays near 0.72 at every horizon.
+
+\begin{figure}[t]
+\begin{center}
+\centerline{\includegraphics[width=0.9\columnwidth]{figs/fig_horizon.pdf}}
+\caption{\auc{} vs.\ prediction lead time $h$ (bands: 95\% group-bootstrap CI). $h=2$\,s is closest to the midterm setting.}
+\label{fig:horizon}
+\end{center}
+\vskip -0.35in
+\end{figure}
+
+\textbf{Dev-set hyperparameter search.}\label{sec:hparam} \input{tab_hparam.tex}
+
+\textbf{Calibration and robustness.} The positive-class weight makes raw probabilities over-confident (ECE 0.138). Platt scaling \citep{platt1999} fit only on the dev split lowers ECE to 0.039 (0.060 on real attempts) without changing \auc{}. With 20\% of training labels flipped at random, the transformer keeps 0.936 \auc{}, while the multi-view LogReg drops to 0.798. This robustness to label noise is the clearest advantage of the transformer over the linear model. Training on human labels instead of automatic labels for the same 346 clips gives similar test scores on real attempts (0.79 vs.\ 0.85), so the automatic labels cost no accuracy. To check that the model does not just copy the vision labeler, which also uses the wrist camera, we trained on gripper-rule labels only: real-attempt \auc{} is 0.80 (0.83 for wrist-only), so the result does not depend on a shared camera.
+
+\section{Discussion}
+\textbf{Manual error analysis of the final model.} Before looking at any clip, we fixed a random sample (seed 4672) of 15 false positives and 10 false negatives of the transformer at threshold 0.5, plus 5 true positives and 5 true negatives, out of 175 FP / 15 FN overall. For each, we viewed the wrist and top frames from $t_p-1$\,s to $t_{\text{close}}+1.5$\,s with the label and prediction hidden, wrote down the outcome we saw and a category, and only then joined the key (Table~\ref{tab:err}, Figure~\ref{fig:err}).
+
+\begin{table}[t]
+\caption{Second-round manual error analysis (random sample, categories assigned blind to label and prediction).}
+\label{tab:err}
+\begin{center}\begin{small}
+\begin{tabular}{lcc}
+\toprule
+Category (what the clip shows) & FP (15) & FN (10) \\
+\midrule
+Cube centred at $t_p$, slips out at the close & 9 & -- \\
+Close too early (cube ahead of fingertips) & 2 & -- \\
+Clear miss (cube beside the fingers) & 3 & -- \\
+Clean grasp, $p$ just below 0.5 & -- & 9 \\
+Probable label error (looks not held) & -- & 1 \\
+Ambiguous & 1 & -- \\
+\bottomrule
+\end{tabular}
+\end{small}\end{center}
+\vskip -0.2in
+\end{table}
+
+\begin{figure}[t]
+\begin{center}
+\centerline{\includegraphics[width=\columnwidth]{figs/fig_error_examples.pdf}}
+\caption{Wrist-camera frames of four sampled errors. Column 2 is the last input frame. Row 1: cube centred at $t_p$ but squeezed out at the close. Row 2: the cube is still ahead of the fingertips when the gripper closes. Row 3: a confident miss. Row 4: a rotated cube that the fingers align and hold, scored low.}
+\label{fig:err}
+\end{center}
+\vskip -0.35in
+\end{figure}
+
+Three patterns emerge. \emph{(1) Most false positives are not visible at $t_p$.} In 9 of 15, the cube sits between the fingers 0.5\,s before the close and is squeezed out as the fingers close. These are mostly ACT rollouts with off-centre or rotated cubes. The outcome is decided by contact physics after the prediction time. Shorter horizons help only a little (0.953 at 0.25\,s), and touch or force sensing would likely be needed \citep{calandra2017}. \emph{(2) The wrist view has a depth ambiguity.} In two early-close errors, the cube looks centred but is still ahead of the fingertips. The three confident misses (up to $p=0.97$) show cubes just beside the finger, where a single 2D view is ambiguous. Occlusion saliency (Appendix, Figure~\ref{fig:sal}) confirms that the model attends to the cube in the finger gap. \emph{(3) False negatives are mostly a threshold problem.} 9 of 10 are clean grasps that we would call easy, scored 0.14--0.49, and 6 of 10 are SmolVLA rollouts, so the decision threshold is not well placed. After Platt scaling, a threshold chosen on dev data would fix many of them. Only 1 of 34 clear clips looks like a label error (the label says held, but no cube is visible after the close). This agrees with the 0.983 label accuracy and suggests that label noise no longer limits the model, unlike at the midterm.
+
+\textbf{Performance vs.\ expectations.} We expected that better labels and a wrist view would help. We did not expect the jump to be this large, or that a linear model on the same features would get within 0.025 \auc{}. The headline number is optimistic, though. Many eligible closes happen far from the cube and are easy to reject. On closes that an attempt detector (trained on dev human labels) calls real attempts, the transformer scores 0.822 and the multi-view LogReg 0.819. We regard 0.82--0.85 as the honest number for real grasp attempts. Generalization across policies is good (ACT$\rightarrow$SmolVLA 0.86, SmolVLA$\rightarrow$ACT 0.90). Training only on unseen positions and testing on seen ones drops to 0.84, while LogReg keeps 0.92, so neither model is better in every split.
+
+\textbf{Limitations and next steps.} All data comes from one lab, one cube and one table, and the external sets share cube positions with the development data. As a step toward broader validation, we built GRIP-Live: our own SO-101 with a fixed RealSense D415 and a wrist-mounted D435. A scripted grasp controller adds logged pose offsets so that we get controlled successes and failures, and each trial is labeled automatically and recorded. In a MuJoCo twin of the cell, the full pipeline (calibration error 1.0\,mm, cube localization 2\,mm, automatic label equal to ground truth in 150/150 trials) runs unattended (Appendix~\ref{app:live}). Next steps: (i)~zero-shot and fine-tuned transfer of the frozen transformer to own-robot data, comparing wrist and scene views; (ii)~a live abort-and-retry monitor. Offline, a calibrated threshold of 0.05 already catches 45\% of failed real attempts with 6.5\% false aborts. (iii)~Adding gripper current or touch to resolve the slip cases.
+
+\section{Conclusion}
+Grasp-outcome prediction from policy rollouts went from chance at the midterm to 0.94 \auc{} (0.85 on real attempts, 0.91 on untouched external data). What changed most was the data, not the model. Validated automatic labels made 10$\times$ more training examples usable. The wrist camera and frozen DINOv2 features made the outcome visible. With these, even a linear model does well. The transformer adds a small, consistent gain and clear robustness to label noise. The remaining errors are mostly physical: slips that happen at contact, after the last input frame. A camera alone cannot see them 0.5\,s ahead. We also learned that careful evaluation (grouped folds, pre-registration, a one-shot label holdout, an untouched external test) changed our conclusions more than once: it exposed easy negatives inflating the headline, and a label drift at the midterm.
+
+\textbf{Code and data.} All code, frozen splits, labels, pre-registrations, result files and the exact command for every number: \url{https://github.com/Shreyash-T02/GRIP} (\texttt{logs/RUN\_COMMANDS.md}; a clean-clone rerun reproduces all v2 numbers bit-exactly). Raw videos are the public Alkatt datasets \citep{alkatt}, downloaded by \texttt{pipeline/download\_sources.py}. % TODO(owner): make the repository public (or share it with course staff) before submitting.
+
+\textbf{AI use.} We used Claude (Anthropic) as a coding and writing assistant: it wrote most of the data, labeling, training and evaluation code under our direction, and it drafted this report. The first-pass manual error categories were assigned by the assistant from extracted video frames, following the blind protocol above, and were then checked by the author. Study design decisions, pre-registrations and final checks of all numbers and text were done by the author, who takes responsibility for the content. % TODO(owner): confirm.
+
+\bibliography{main}
+\bibliographystyle{icml2021}
+
+\clearpage
+\appendix
+\section{Additional Results}
+
+\begin{figure}[h]
+\begin{center}
+\centerline{\includegraphics[width=\columnwidth]{figs/fig_saliency.pdf}}
+\caption{Occlusion saliency on the wrist frame at $t_p$ (drop in logit when a $32$\,px patch is grayed out). Left: mean over 120 test attempts. The model attends to the cube in the finger gap and to the fingertips.}
+\label{fig:sal}
+\end{center}
+\vskip -0.2in
+\end{figure}
+
+\textbf{Abort-and-retry utility (offline).} Using calibrated out-of-fold probabilities and aborting when $p<\tau$: on real attempts, $\tau=0.05$ catches 45\% of failed attempts with 6.5\% of held grasps wrongly aborted; $\tau=0.2$ catches 62\% with 13\%. Over all eligible closes, $\tau=0.05$ catches 70\% of failed closes with 3.3\% false aborts.
+
+\textbf{Generalization splits.} The transformer and multi-view LogReg are trained on one part and tested on the other, with the same hyperparameters. ACT$\rightarrow$SmolVLA 0.865 / 0.879; SmolVLA$\rightarrow$ACT 0.902 / 0.758; seen$\rightarrow$unseen positions 0.942 / 0.918; unseen$\rightarrow$seen 0.841 / 0.921. Midterm recipe: 0.43--0.73.
+
+\textbf{External test per set} (transformer / wrist-only / LogReg multi-view): ACT-100 seen 0.922 / 0.912 / 0.935; SmolVLA unseen 0.981 / 0.977 / 0.973; ACT-19 (17 held) 0.719 / 0.851 / 0.786.
+
+\section{GRIP-Live: Hardware Pipeline}\label{app:live}
+Our own SO-101 follower arm (no leader arm, so grasps come from a scripted controller), a fixed RealSense D415 (RGB-D) and a D435 on a 3D-printed wrist mount. Each trial: the cube (30\,mm) is localized from D415 depth. A perturbation (shift, yaw, height) is drawn and logged. Then the arm approaches, closes, lifts and holds. The trial is labeled automatically by checking from depth whether the cube top is above the table, and the cube is released for the next trial. All streams, joints and phase timestamps are recorded, and an exporter converts trials into the same feature format as Section~4. A MuJoCo digital twin built from the official SO-101 model was used to test every component before the robot ran: hand-eye calibration (1.0\,mm mean tip error with noise), cube localization (median 2\,mm / 0.4$^\circ$), automatic labels (100/100 and 50/50 equal to sim ground truth on two seeds), and a 100-trial unattended session (67\% held). Real-robot bring-up (joint check, calibration) is in progress. The twin is a test bench only and is never used as training data.
+
+\end{document}

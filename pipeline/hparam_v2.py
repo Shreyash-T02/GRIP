@@ -35,7 +35,9 @@ def load():
 def cmd_dev(a):
     d, folds, F = load(); f_out = OUT / "dev_scores.csv"
     done = set(pd.read_csv(f_out).apply(lambda r: (r.outer, r.config), axis=1)) if f_out.exists() else set()
-    for f in range(T.K):
+    import os
+    outers = [int(x) for x in os.environ.get("GRIP_OUTER", "0,1,2,3,4").split(",")]
+    for f in outers:
         sub = d[folds != f].reset_index(drop=True)           # outer-training rows only
         inner = np.full(len(sub), -1)
         for k, (_, te) in enumerate(StratifiedGroupKFold(3, shuffle=True, random_state=T.SEED).split(sub, sub.y, sub.group)):

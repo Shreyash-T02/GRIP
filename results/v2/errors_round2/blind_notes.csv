@@ -1,0 +1,36 @@
+case,my_outcome,category,note
+C00,not,slip_at_close,cube between fingers at t_p; squeezed out sideways at close; empty over bowl
+C01,not,slip_at_close,cube near right finger edge at t_p; pushed to finger side; empty over bowl
+C02,not,clear_miss,cube leaves wrist view before t_p; fingers close on air
+C03,held,clean_grasp,centred cube; held into bowl
+C04,not,slip_at_close,cube centred at t_p; ends outside right finger after close
+C05,held,clean_grasp,centred; held into bowl
+C06,held,clean_grasp,centred; held into bowl
+C07,held,clean_grasp,centred; held into bowl
+C08,held,clean_grasp,centred; held into bowl
+C09,held,clean_grasp,centred; held into bowl
+C10,not,clear_miss,cube small/far and moving; fingers close on nothing
+C11,held,clean_grasp,centred; held into bowl
+C12,held,clean_grasp,centred; held into bowl
+C13,not,clear_miss,cube far left outside fingers
+C14,not,clear_miss,cube upper right outside fingers
+C15,not,cube_not_visible,cube barely visible at t_p (small and low in frame); gripper empty after
+C16,not,clear_miss,cube large left outside fingers
+C17,not,slip_at_close,cube between fingers at close; knocked/rotated out; on table after
+C18,not,slip_at_close,cube between fingers at close; falls out within 0.5 s; on table
+C19,held,clean_grasp,centred; held into bowl
+C20,not?,ambiguous,cube between fingers at close then not visible; gripper looks empty; arm does not move to bowl
+C21,not,clear_miss,cube rotated left of fingers; closes beside it
+C22,not,slip_at_close,cube between fingers at t_p; outside left finger after close
+C23,not,clear_miss,cube right outside fingers
+C24,held,clean_grasp,centred; held into bowl
+C25,not,early_close,cube ahead of fingertips (not yet between) when closing
+C26,not,not_an_attempt,close over/near bowl far from cube (retry phase)
+C27,held,clean_grasp,rotated cube between fingers; aligned on close; held into bowl
+C28,held,clean_grasp,held into bowl
+C29,held,clean_grasp,held into bowl
+C30,not,slip_at_close,cube at fingertips; slips out; empty over bowl
+C31,not,slip_at_close,cube off-centre left at t_p; empty after
+C32,not,early_close,cube ahead of fingertips; closes short; cube remains ahead
+C33,not,slip_at_close,rotated cube in gap; slips out; empty over bowl
+C34,held,clean_grasp,centred; held into bowl

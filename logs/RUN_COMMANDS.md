@@ -58,3 +58,12 @@ python -I pipeline/train_v2.py metrics    # results/v2/{metrics,gold,paired}.csv
 python -I pipeline/error_analysis_v2.py   # -> results/v2/errors/
 python -I pipeline/figures_v2.py          # -> report/figs_v2/*.pdf|png (main, horizon, ablation, roc_calibration, label_audit, errors)
 tmux ... python -I pipeline/attempt_detector.py; python -I pipeline/extras_v2.py all   # addendum A1-A7 -> results/v2/addendum/
+
+# Final report additions (2026-12-02)
+# Addendum 2 (splits/protocol_v2_addendum2.json, committed before running): nested dev-set hyperparameter search for tmv
+GRIP_OUTER=0 CUDA_VISIBLE_DEVICES=0 nice -n 10 python -I pipeline/hparam_v2.py dev   # one process per outer fold 0..4 (GRIP_OUTER), -> results/v2/addendum2/dev_scores.csv
+python -I pipeline/hparam_v2.py nested    # per-fold selection on dev AUROC -> results/v2/runs/tmv_nested_h0.5.csv
+python -I pipeline/hparam_v2.py summary   # -> results/v2/addendum2/{dev_table,dev_marginals}.csv, nested_summary.json
+# Manual error analysis round 2 (sampling rule in the script docstring, committed before viewing)
+python -I pipeline/error_round2.py        # -> results/v2/errors_round2/{key,sample}.csv + blind sheets; blind_notes.csv = categories written before joining key.csv; analysis.csv = joined
+# Report: report/final/main.tex (+ main.bib, figs/, tab_hparam.tex); compile in the course Overleaf template (pdfLaTeX + BibTeX)
