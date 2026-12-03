@@ -1,0 +1,10 @@
+{
+ "n": 646,
+ "held": 283,
+ "groups": 16,
+ "tmv_fp": 73,
+ "fp_oracle_says_held": 30,
+ "fp_oracle_says_fail": 43,
+ "tmv_fn": 62,
+ "seed_sd_tmv_h05": 0.01723851961226437
+}
