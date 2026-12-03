@@ -1,0 +1,78 @@
+{
+ "name": "Addendum 3: GRIP on learned-policy rollouts in simulation (MuJoCo twin)",
+ "written": "2026-12-03, before any demo, policy, rollout or GRIP model in this addendum was run",
+ "status": "secondary / appendix. Sim results are reported separately and never pooled with the real (Alkatt) results. The registered primary result (protocol_v2.json) is unchanged.",
+ "question": "Does GRIP work on closes produced by a learned visuomotor policy when labels come from physics (no label noise), and are the failures it misses predictable from the true pre-close geometry (the 'slip at close' explanation from manual error round 2)?",
+
+ "sim": {
+  "scene": "hardware/sim/twin.py build(): SO-101 MJCF, table, 30 mm cube (20 g), d415 scene camera, d435 wrist camera; timestep 2 ms, 30 Hz control",
+  "render": "both cameras 320x240 RGB (EGL). Policy input = INTER_AREA downsample to 160x120. GRIP features use the 320x240 frames.",
+  "cube_start": "twin.sample_cube(rng): r ~ U(0.16, 0.27) m, theta ~ U(-0.6, 0.6) rad, yaw ~ U(-45, 45) deg",
+  "start_pose": "q_home = (0, -1.2, 1.2, 0.6, 0) rad, gripper open (1.2 rad), as in twin.grasp_trial"
+ },
+
+ "demos": {
+  "source": "twin.grasp_trial scripted top-down grasp (home -> pregrasp -> descend -> close -> lift -> hold, 183 ticks)",
+  "noise": "nominal only: dx, dy, dz ~ N(0, 2 mm), dyaw ~ N(0, 3 deg)",
+  "n": "first 100 demos that end held (seed 1); failed demos are discarded and counted",
+  "recorded": "per tick: both camera images, state = measured joints (5 arm + gripper, rad), action = commanded joints (5 arm + gripper, rad)"
+ },
+
+ "policy": {
+  "model": "LeRobot 0.6.1 ACTPolicy (ResNet-18 ImageNet backbone, VAE, dim_model 512, defaults unless listed)",
+  "inputs": "observation.images.scene, observation.images.wrist (3x120x160), observation.state (6)",
+  "chunk_size": 50, "n_action_steps": 25,
+  "optim": "AdamW lr 1e-4, backbone lr 1e-5, weight decay 1e-4, batch 32, 30000 steps, seed 0",
+  "normalization": "images: ImageNet mean/std; state and action: mean/std over demo ticks",
+  "checkpoints": [5000, 10000, 20000, 30000],
+  "no tuning": "nothing about the policy is tuned on rollout outcomes"
+ },
+
+ "rollouts": {
+  "episodes": "150 cube starts (seed 2, the same 150 for every checkpoint) x 4 checkpoints = 600 episodes, 300 ticks (10 s) each",
+  "close_event": "every tick where the commanded gripper crosses below the midpoint (0.515 rad) from above; a new close needs the command back above the midpoint first. t_close = first tick below.",
+  "label": "held = cube bottom >= 2 cm above the table for >= 30 consecutive ticks (1 s) within [t_close, t_close + 120 ticks (4 s)]. Physics truth, no annotators.",
+  "eligible": "t_close >= 15 ticks and t_close + 120 <= 300",
+  "stored": "frames at t_close - round(m * 7.5), m = 0..15 (features) and t_close + 15, + 45 (review sheets); true cube and jaw poses every tick"
+ },
+
+ "contingency": "Decided from counts only, before any GRIP model is fit: if eligible closes < 300 or the minority class < 60, run 300 more episodes (new starts, seed 3) from the 5000-step checkpoint and from an ACT trained the same way on the first 25 demos (5000 steps). Reported either way.",
+
+ "grip": {
+  "features": "identical to features_v2 / features_live: pad_resize -> 224, DINOv2-B [CLS; mean patch] (1536) per camera (0 = scene, 1 = wrist); 16 frames at 0.25 s spacing ending at t_close; state / action in sim radians",
+  "groups": "cube start cell: 4 r-bins x 4 theta-bins over the sampling ranges (16 groups; one start position -> one group across checkpoints)",
+  "folds": "StratifiedGroupKFold(5, shuffle, random_state 4672) over groups",
+  "models": {
+   "constant": "train-fold base rate",
+   "logreg_mv": "train_v2 recipe unchanged, cams (0, 1)",
+   "tmv": "train_v2 run_tmv, registered default hyperparameters (protocol_v2), cams (0, 1), 3 seeds, W = 8, trained on sim only"
+  },
+  "horizons": "tmv at h = 0.5 (primary), also h = 0 and h = 1.0",
+  "metric": "AUROC; 95% CI by cluster (group) bootstrap, 2000 resamples, seed 4672; paired differences on the same resamples",
+  "not_run": "the real-trained tmv is not applied zero-shot: it expects three Alkatt camera views, the sim has two different ones"
+ },
+
+ "oracle": {
+  "features": "true state at t_p = t_close - 0.5 s: cube centre in the jaw-centre frame (x, y, z), |cube yaw - gripper yaw| folded to [0, 45] deg, cube height above the table, jaw-centre speed; and the same at t_close",
+  "model": "standardized logistic regression (C = 1) on the same folds",
+  "outputs": [
+   "AUROC of oracle(t_p), oracle(t_close) and tmv(h=0.5)",
+   "of tmv false positives at threshold 0.5: share the oracle(t_p) also scores >= 0.5 (failure not predictable from pre-close geometry) vs share it scores < 0.5 (predictable, missed by GRIP)"
+  ]
+ },
+
+ "hypotheses": {
+  "S1": "tmv AUROC on sim policy closes > 0.5 (CI excludes 0.5)",
+  "S2": "tmv - logreg_mv paired difference (reported, no direction claimed)",
+  "S3": "tmv AUROC does not increase as h goes 0 -> 0.5 -> 1.0",
+  "S4": "oracle(t_p) AUROC vs tmv AUROC (how much pre-close information GRIP leaves unused)"
+ },
+
+ "commands": [
+  "MUJOCO_GL=egl CUDA_VISIBLE_DEVICES=<free> nice -n 10 hardware/.venv-lr/bin/python -I hardware/sim/policy_sim.py demos",
+  "... policy_sim.py train",
+  "... policy_sim.py rollout --ckpt 5000 (and 10000, 20000, 30000)",
+  "... pipeline/sim_grip.py features",
+  "... pipeline/sim_grip.py eval"
+ ]
+}
