@@ -47,3 +47,4 @@ hardware/runs/grasp_*/live*
 hardware/runs/linktest/
 hardware/runs/laptop_sim/
 features_sim/
+features_sim_v0/

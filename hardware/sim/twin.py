@@ -14,9 +14,11 @@ from grip_live.kin import HW, MJCF, ARM, Arm, min_jerk, site_target, GRIP_OPEN, 
 
 CUBE = 0.03          # cube edge [m]; set to the real cube
 FOVY = 42.0          # D415 / D435 colour vertical FOV [deg]
+CONTACT_SOLREF, CONTACT_SOLIMP = [0.004, 1.0], [0.95, 0.99, 0.001, 0.5, 2.0]   # stiff cube contacts (timeconst = 2 x timestep)
 
 
-def build(cube_xy=(0.22, 0.0), scene_cam_pos=(0.30, -0.42, 0.32), scene_cam_target=(0.18, 0.0, 0.06), spec_hook=None):
+def build(cube_xy=(0.22, 0.0), scene_cam_pos=(0.30, -0.42, 0.32), scene_cam_target=(0.18, 0.0, 0.06), spec_hook=None,
+          finger_boxes=True):
     s = mujoco.MjSpec.from_file(str(MJCF))
     s.option.timestep = 0.002
     s.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC; s.option.impratio = 10
@@ -27,7 +29,7 @@ def build(cube_xy=(0.22, 0.0), scene_cam_pos=(0.30, -0.42, 0.32), scene_cam_targ
     cube = w.add_body(name="cube", pos=[cube_xy[0], cube_xy[1], CUBE / 2])
     cube.add_freejoint(name="cube_free")
     cube.add_geom(name="cube_geom", type=mujoco.mjtGeom.mjGEOM_BOX, size=[CUBE / 2] * 3, rgba=[0.95, 0.95, 0.95, 1],
-                  mass=0.02, friction=[1.0, 0.02, 0.001], condim=4)
+                  mass=0.02, friction=[1.0, 0.02, 0.001], condim=4, solref=CONTACT_SOLREF, solimp=CONTACT_SOLIMP)
     # scene camera (D415), looking at the workspace
     p, t = np.array(scene_cam_pos), np.array(scene_cam_target)
     fwd = (t - p) / np.linalg.norm(t - p); right = np.cross(fwd, [0, 0, 1]); right /= np.linalg.norm(right)
@@ -39,9 +41,43 @@ def build(cube_xy=(0.22, 0.0), scene_cam_pos=(0.30, -0.42, 0.32), scene_cam_targ
     for g in s.geoms:      # grippy jaws
         if g.name != "table" and g.name != "cube_geom":
             g.friction = [1.2, 0.02, 0.001]; g.condim = 4
+    if finger_boxes: _finger_boxes(s)
     if spec_hook is not None: spec_hook(s)
     m = s.compile()
     return m, mujoco.MjData(m)
+
+
+SLICED = {"gripper": "wrist_roll_follower_so101_v1", "moving_jaw_so101_v1": "moving_jaw_so101_v1"}
+
+
+def _finger_boxes(s, n=14):
+    """MuJoCo collides a mesh through its convex hull. The hulls of the fixed-jaw part (gripper body) and of the moving
+    jaw are solid wedges that fill the gap between the fingers, so a cube could never sit between the jaws (jaws sank
+    15-22 mm into the cube; found 2026-12-03). Replace those two collision meshes by n boxes each: the mesh is cut into
+    n slices along its long (PCA) axis and each slice gets the tight box in the mesh's PCA frame."""
+    m0 = s.compile()
+    for body, mesh in SLICED.items():
+        mid = m0.mesh(mesh).id
+        gs = [g for g in range(m0.ngeom) if m0.geom_dataid[g] == mid and m0.geom_contype[g] and m0.body(m0.geom_bodyid[g]).name == body]
+        assert len(gs) == 1, (body, gs); g = gs[0]
+        v = m0.mesh_vert[m0.mesh_vertadr[mid]:m0.mesh_vertadr[mid] + m0.mesh_vertnum[mid]]
+        R = np.zeros(9); mujoco.mju_quat2Mat(R, m0.geom_quat[g]); v = v @ R.reshape(3, 3).T + m0.geom_pos[g]   # body frame
+        mu = v.mean(0); _, _, Vt = np.linalg.svd(v - mu, full_matrices=False); P = Vt.T
+        if np.linalg.det(P) < 0: P[:, 2] *= -1
+        u = (v - mu) @ P; edges = np.linspace(u[:, 0].min(), u[:, 0].max(), n + 1)
+        q = np.zeros(4); mujoco.mju_mat2Quat(q, P.flatten())
+        b = s.body(body)
+        for k in range(n):
+            sl = u[(u[:, 0] >= edges[k]) & (u[:, 0] <= edges[k + 1])]
+            if len(sl) < 4: continue
+            lo, hi = np.r_[edges[k], sl[:, 1:].min(0)], np.r_[edges[k + 1], sl[:, 1:].max(0)]
+            b.add_geom(name=f"{body}_box{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=((hi - lo) / 2).tolist(),
+                       pos=(mu + P @ ((hi + lo) / 2)).tolist(), quat=q.tolist(), contype=1, conaffinity=1, group=3,
+                       friction=[1.2, 0.02, 0.001], condim=4, mass=0, rgba=[1, 0.3, 0.3, 0.5],
+                       solref=CONTACT_SOLREF, solimp=CONTACT_SOLIMP)
+    for gs in s.geoms:
+        if gs.type == mujoco.mjtGeom.mjGEOM_MESH and gs.meshname in SLICED.values() and gs.parent.name in SLICED and gs.contype:
+            gs.contype = 0; gs.conaffinity = 0
 
 
 def grasp_trial(m, d, cube_xy, cube_yaw, pert, fps=30, render=None, seed=0):

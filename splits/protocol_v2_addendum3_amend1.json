@@ -1,0 +1,9 @@
+{
+ "name": "Addendum 3, amendment 1: physics fix and full rerun",
+ "written": "2026-12-03, after the first Addendum 3 run, before any rerun",
+ "reason": "Visual inspection of the live viewer (reported by the owner) showed the jaws passing through the cube. Measured over 10 policy episodes: jaw-cube penetration up to 22.5 mm (cube edge 30 mm), cube-table up to 9.2 mm. Cause: MuJoCo collides meshes through their convex hulls; the hulls of the fixed-jaw part (wrist_roll_follower_so101_v1 on body 'gripper') and of the moving jaw are solid wedges that fill the gap between the fingers, so the cube was squeezed between hulls instead of held between the fingers. The first run's physics labels are therefore not valid.",
+ "fix": "hardware/sim/twin.py: those two collision meshes are replaced by 14 boxes each (mesh cut into slices along its long PCA axis, tight box per slice); cube and finger-box contacts use solref [0.004, 1], solimp [0.95, 0.99, 0.001, 0.5, 2]. All other collision geometry, actuators, cameras and rendering are unchanged.",
+ "fix_check": "scripted grasps (twin.sample_pert, 60 trials, seed 0): cube penetration median 1.4 mm, p95 3.0 mm, max 5.4 mm; nominal grasps held 35/35; perturbed 0.80. hardware unit tests 16/16, sim/test_grasp.py and sim/test_cube.py (20/20 held) pass.",
+ "rerun": "Everything in protocol_v2_addendum3.json is rerun unchanged on the fixed twin: demos (seed 1), ACT training (same config, seed 0), rollouts (same 150 starts x 4 checkpoints), features, models, oracle, metrics, contingency rule.",
+ "first_run": "kept for the record, not reported as a result: results/v2/sim_policy_v0_invalid/ (and datasets/sim_policy_v0/, features_sim_v0/ on the server). The report states that a first run with wrong collision geometry was discarded and why."
+}
