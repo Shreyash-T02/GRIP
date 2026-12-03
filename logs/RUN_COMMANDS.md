@@ -67,3 +67,16 @@ python -I pipeline/hparam_v2.py summary   # -> results/v2/addendum2/{dev_table,d
 # Manual error analysis round 2 (sampling rule in the script docstring, committed before viewing)
 python -I pipeline/error_round2.py        # -> results/v2/errors_round2/{key,sample}.csv + blind sheets; blind_notes.csv = categories written before joining key.csv; analysis.csv = joined
 # Report: report/final/main.tex (+ main.bib, figs/, tab_hparam.tex); compile in the course Overleaf template (pdfLaTeX + BibTeX)
+
+## Addendum 3: ACT policy rollouts in sim (2026-12-03; protocol splits/protocol_v2_addendum3.json, committed cbadbe1 before running)
+```
+export MUJOCO_GL=egl
+CUDA_VISIBLE_DEVICES=1 nice -n 10 hardware/.venv-lr/bin/python -I hardware/sim/policy_sim.py demos
+CUDA_VISIBLE_DEVICES=1 nice -n 10 hardware/.venv-lr/bin/python -I hardware/sim/policy_sim.py train --tag act100
+for c in 5000 10000 20000 30000; do CUDA_VISIBLE_DEVICES=0 nice -n 10 hardware/.venv-lr/bin/python -I hardware/sim/policy_sim.py rollout --tag act100 --ckpt $c; done
+hardware/.venv-lr/bin/python -I hardware/sim/policy_sim.py summary      # results/v2/sim_policy/rollout_summary.csv
+CUDA_VISIBLE_DEVICES=0 nice -n 10 hardware/.venv-lr/bin/python -I pipeline/sim_grip.py features   # features_sim/
+CUDA_VISIBLE_DEVICES=0 nice -n 10 hardware/.venv-lr/bin/python -I pipeline/sim_grip.py eval       # results/v2/sim_policy/{oof,metrics}.csv, summary.json
+hardware/.venv-lr/bin/python -I pipeline/sim_grip.py sheets                                         # fp_sheet.png
+```
+Contingency (protocol) not triggered: 609 eligible closes, 186 held.
