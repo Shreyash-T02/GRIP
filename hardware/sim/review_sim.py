@@ -43,8 +43,7 @@ def kind(r):
 
 cl["kind"] = [kind(r) for r in cl.itertuples()]
 EPIS = [(ro, ep, g.sort_values("t_close")) for (ro, ep), g in cl.groupby(["rollout", "episode"])]
-FILT = {"all": "all episodes", "fa": "false alarms (GRIP said hold, it failed)", "miss": "missed holds (GRIP said fail, it held)",
-        "ok": "correct calls"}
+FILT = {"all": "all", "fa": "false alarms", "miss": "missed holds", "ok": "correct"}
 n_scored = int((cl.kind != "unscored").sum())
 
 # ------------------------------------------------------------------ sim / rendering
@@ -56,12 +55,12 @@ m.vis.global_.offwidth, m.vis.global_.offheight = max(VW, 640), max(VH, 480)
 view = mujoco.Renderer(m, VH, VW); IW = (SW - 30) // 2; IH = IW * 3 // 4; ins = mujoco.Renderer(m, IH, IW)
 fc = mujoco.MjvCamera(); fc.lookat[:] = [0.19, 0.0, 0.05]; fc.distance = 0.42; fc.azimuth = 150; fc.elevation = -30
 
-FD = "/usr/share/fonts/truetype/dejavu/"
-F = {k: ImageFont.truetype(FD + ("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf"), int(s * W / 1640))
-     for k, (s, b) in dict(huge=(64, True), big=(30, True), mid=(22, True), txt=(20, False), sm=(16, False)).items()}
-BG, PANEL, INK, MUTE = (16, 17, 26), (28, 30, 44), (236, 236, 244), (150, 152, 172)
-GREEN, RED, AMBER, BLUE = (70, 205, 115), (240, 85, 75), (255, 196, 60), (110, 160, 255)
-VERD = {"ok": ("CORRECT", GREEN), "fa": ("FALSE ALARM", RED), "miss": ("MISSED HOLD", AMBER), "unscored": ("NOT SCORED", MUTE)}
+FD = "/usr/share/fonts/truetype/liberation2/"
+F = {k: ImageFont.truetype(FD + ("LiberationSans-Bold.ttf" if b else "LiberationSans-Regular.ttf"), int(s * W / 1640))
+     for k, (s, b) in dict(huge=(64, False), big=(30, False), mid=(22, True), txt=(20, False), sm=(16, False)).items()}
+BG, LINE, INK, MUTE = (14, 14, 14), (60, 60, 60), (235, 235, 235), (140, 140, 140)
+GREEN, RED = (60, 170, 90), (215, 65, 55)
+VERD = {"ok": ("CORRECT", GREEN), "fa": ("FALSE ALARM", RED), "miss": ("MISSED HOLD", RED), "unscored": ("NOT SCORED", MUTE)}
 
 S = dict(i=-1, t=0, pause=False, slow=True, autostop=True, stop_left=0, filt=a.filter, drag=None, wait=0, img=None,
          speed=a.speed)
@@ -95,12 +94,12 @@ def current_close(t):
 
 def phase(t, r):
     tc, tp = int(r.t_close), int(r.t_close) - H_PRED
-    if t < tp - 20: return "approaching the cube", MUTE
-    if t < tp: return "GRIP predicts in %.1f s" % ((tp - t) / FPS), BLUE
-    if t < tc: return "GRIP has predicted  -  close in %.1f s" % ((tc - t) / FPS), BLUE
-    if t < tc + 6: return "gripper closing", INK
-    if t < tc + 120 and t < len(S["q"]) - 1 and not resolved(t, r): return "lifting / holding: is it up 2 cm for 1 s?", INK
-    return "outcome decided", INK
+    if t < tp - 20: return "approaching", MUTE
+    if t < tp: return "prediction in %.1f s" % ((tp - t) / FPS), INK
+    if t < tc: return "predicted  |  close in %.1f s" % ((tc - t) / FPS), INK
+    if t < tc + 6: return "closing", INK
+    if t < tc + 120 and t < len(S["q"]) - 1 and not resolved(t, r): return "lifting", INK
+    return "done", MUTE
 
 
 def resolved(t, r):
@@ -111,18 +110,18 @@ def resolved(t, r):
 
 # ------------------------------------------------------------------ drawing
 def bar(dr, x, y, w, h, p, col):
-    dr.rounded_rectangle((x, y, x + w, y + h), 6, fill=(45, 48, 66))
-    if p is not None: dr.rounded_rectangle((x, y, x + max(int(w * p), 12), y + h), 6, fill=col)
-    dr.line((x + w // 2, y - 5, x + w // 2, y + h + 5), fill=INK, width=2)
+    dr.rectangle((x, y, x + w, y + h), fill=(40, 40, 40))
+    if p is not None: dr.rectangle((x, y, x + int(w * p), y + h), fill=col)
+    dr.line((x + w // 2, y - 4, x + w // 2, y + h + 4), fill=MUTE, width=1)
 
 
-def pcol(p): return GREEN if p >= 0.5 else RED
+def pcol(p): return INK
 
 
 def compose():
     t = S["t"]; r = current_close(t); tc = int(r.t_close); tp = tc - H_PRED
     out_known = r.y in (0, 1) and resolved(t, r) and t >= tc
-    m.geom_rgba[cube_g] = CUBE_RGBA if not out_known else ([0.45, 0.9, 0.55, 1] if r.y == 1 else [1, 0.5, 0.45, 1])
+    m.geom_rgba[cube_g] = CUBE_RGBA if not out_known else ([0.5, 0.8, 0.55, 1] if r.y == 1 else [0.9, 0.5, 0.45, 1])
     set_state(t)
     view.update_scene(d, camera=fc); big = Image.fromarray(view.render())
     ins.update_scene(d, camera="d435"); wr = Image.fromarray(ins.render())
@@ -132,73 +131,72 @@ def compose():
 
     # --- top-left banner on the 3D view
     E = episodes()
-    dr.rectangle((0, 0, VW, int(44 * s)), fill=(0, 0, 0))
-    dr.text((int(14 * s), int(8 * s)), f"Episode {S['i'] + 1}/{len(E)}   ({S['ro'].replace('act100_', 'ckpt ').replace('_s2', '')}, start {S['ep']})",
+    dr.rectangle((0, 0, VW, int(44 * s)), fill=BG)
+    dr.text((int(14 * s), int(8 * s)), f"{S['i'] + 1}/{len(E)}   {S['ro'].replace('act100_c', 'ckpt ').replace('_s2', '')}   start {S['ep']}",
             font=F["mid"], fill=INK)
     dr.text((VW - int(14 * s), int(10 * s)), f"t = {t / FPS:4.1f} s", font=F["mid"], fill=INK, anchor="ra")
     ph, pc = phase(t, r)
-    dr.rectangle((0, VH - int(52 * s), VW, VH), fill=(0, 0, 0))
+    dr.rectangle((0, VH - int(52 * s), VW, VH), fill=BG)
     dr.text((int(14 * s), VH - int(42 * s)), ph, font=F["big"], fill=pc)
     tags = ("PAUSED  " if S["pause"] else "") + (f"{S['speed']:.2g}x" if S["speed"] != 1 else "") + \
            ("  slow-mo" if in_slow(t) and S["slow"] else "")
-    dr.text((VW - int(14 * s), VH - int(38 * s)), tags, font=F["mid"], fill=AMBER, anchor="ra")
+    dr.text((VW - int(14 * s), VH - int(38 * s)), tags, font=F["txt"], fill=MUTE, anchor="ra")
 
     # --- right panel: cameras
     x0 = VW + 10; y = int(8 * s)
     dr.text((x0, y), "wrist camera", font=F["txt"], fill=MUTE); dr.text((x0 + IW + 10, y), "scene camera", font=F["txt"], fill=MUTE)
     y += int(28 * s); im.paste(wr, (x0, y)); im.paste(sc, (x0 + IW + 10, y)); y += IH + int(12 * s)
-    dr.text((x0, y), "these two images are all GRIP sees", font=F["sm"], fill=MUTE); y += int(30 * s)
+    dr.text((x0, y), "GRIP input", font=F["sm"], fill=MUTE); y += int(30 * s)
 
     # --- right panel: the prediction
-    px1 = W - 10; dr.rounded_rectangle((x0, y, px1, VH), 12, fill=PANEL); yy = y + int(14 * s)
+    px1 = W - 10; dr.line((x0, y, px1, y), fill=LINE, width=1); yy = y + int(14 * s)
     k = len(S["g"]); kk = list(S["g"].attempt_id).index(r.attempt_id) + 1
-    dr.text((x0 + 16, yy), f"Will this grasp hold?" + (f"   (close {kk} of {k})" if k > 1 else ""), font=F["mid"], fill=INK)
+    dr.text((x0 + 16, yy), f"P(held)" + (f"   close {kk} of {k}" if k > 1 else ""), font=F["mid"], fill=INK)
     yy += int(42 * s); bw = px1 - x0 - 32
     if r.kind == "unscored":
         dr.text((x0 + 16, yy), "close too late in the episode to score", font=F["txt"], fill=MUTE); yy += int(70 * s)
     elif t < tp:
-        dr.text((x0 + 16, yy), "GRIP:  waiting for t = close - 0.5 s", font=F["txt"], fill=MUTE); yy += int(34 * s)
+        dr.text((x0 + 16, yy), "GRIP   -", font=F["txt"], fill=MUTE); yy += int(34 * s)
         bar(dr, x0 + 16, yy, bw, int(22 * s), None, MUTE); yy += int(56 * s)
     else:
         dr.text((x0 + 16, yy + int(8 * s)), "GRIP", font=F["big"], fill=INK)
         dr.text((x0 + int(120 * s), yy - int(10 * s)), f"{100 * r.p:.0f}%", font=F["huge"], fill=pcol(r.p))
-        dr.text((x0 + int(300 * s), yy + int(4 * s)), "says HOLD" if r.p >= 0.5 else "says FAIL", font=F["big"], fill=pcol(r.p))
+        dr.text((x0 + int(300 * s), yy + int(4 * s)), "hold" if r.p >= 0.5 else "fail", font=F["big"], fill=MUTE)
         yy += int(74 * s); bar(dr, x0 + 16, yy, bw, int(22 * s), r.p, pcol(r.p)); yy += int(34 * s)
-        dr.text((x0 + 16, yy), f"exact-geometry oracle: {100 * r.p_or:.0f}%", font=F["txt"], fill=MUTE); yy += int(36 * s)
-    dr.text((x0 + 16, yy), "Outcome:", font=F["big"], fill=INK)
+        dr.text((x0 + 16, yy), f"oracle (exact geometry)   {100 * r.p_or:.0f}%", font=F["txt"], fill=MUTE); yy += int(36 * s)
+    dr.text((x0 + 16, yy), "Outcome", font=F["big"], fill=INK)
     if r.y not in (0, 1): dr.text((x0 + int(190 * s), yy), "episode ends first", font=F["big"], fill=MUTE)
-    elif not out_known: dr.text((x0 + int(190 * s), yy + int(4 * s)), "known when the cube stays up 1 s, or after 4 s", font=F["txt"], fill=MUTE)
+    elif not out_known: dr.text((x0 + int(190 * s), yy + int(4 * s)), "-", font=F["txt"], fill=MUTE)
     else:
         dr.text((x0 + int(190 * s), yy), "HELD" if r.y == 1 else "NOT HELD", font=F["big"], fill=GREEN if r.y == 1 else RED)
         if r.kind != "unscored":
             v, c = VERD[r.kind]; yy += int(48 * s)
-            dr.rounded_rectangle((x0 + 16, yy, x0 + 16 + int(260 * s), yy + int(44 * s)), 8, fill=c)
-            dr.text((x0 + 16 + int(130 * s), yy + int(22 * s)), v, font=F["big"], fill=BG, anchor="mm")
+            dr.text((x0 + 16, yy), v.capitalize(), font=F["big"], fill=c)
 
     # --- bottom: timeline
     ty0 = H - int(220 * s); L, R_ = int(70 * s), W - int(30 * s); T = len(S["q"])
     X = lambda u: L + (R_ - L) * u / (T - 1)
     gy0, gy1 = ty0 + int(52 * s), H - int(36 * s); zmax = 8.0
     Y = lambda cm: gy1 - (gy1 - gy0) * min(max(cm, 0), zmax) / zmax
-    dr.text((10, ty0 + 4), "Timeline   cube height (cm, white)   gripper (blue band = closed)   held = at least 2 cm for 1 s within 4 s of the close",
+    dr.text((10, ty0 + 4), "cube height (cm)   bar: gripper closed   held = 2 cm for 1 s within 4 s",
             font=F["sm"], fill=MUTE)
     for c in S["g"].itertuples():
         tcc = int(c.t_close); col = GREEN if c.y == 1 else (RED if c.y == 0 else MUTE)
-        dr.rectangle((X(tcc), gy0, X(min(tcc + 120, T - 1)), gy1), fill=(30, 34, 48))
-        dr.line((X(tcc - H_PRED), gy0 - 6, X(tcc - H_PRED), gy1), fill=BLUE, width=2)
-        dr.text((X(tcc - H_PRED) - 4, gy0 - 6), "GRIP", font=F["sm"], fill=BLUE, anchor="rb")
-        dr.line((X(tcc), gy0 - 6, X(tcc), gy1), fill=col, width=3)
+        dr.rectangle((X(tcc), gy0, X(min(tcc + 120, T - 1)), gy1), fill=(24, 24, 24))
+        dr.line((X(tcc - H_PRED), gy0 - 6, X(tcc - H_PRED), gy1), fill=MUTE, width=1)
+        dr.text((X(tcc - H_PRED) - 4, gy0 - 6), "t_p", font=F["sm"], fill=MUTE, anchor="rb")
+        dr.line((X(tcc), gy0 - 6, X(tcc), gy1), fill=col, width=2)
         dr.text((X(tcc) + 4, gy0 - 6), "close", font=F["sm"], fill=col, anchor="lb")
     closed = S["cmd"][:, 5] < (twin.GRIP_OPEN + twin.GRIP_CLOSED) / 2
-    for u in np.where(closed)[0]: dr.line((X(u), gy1 + 4, X(u) + 2, gy1 + 4), fill=BLUE, width=int(8 * s))
-    dr.line((L, Y(2.0), R_, Y(2.0)), fill=(90, 90, 110), width=1); dr.text((L - 6, Y(2.0)), "2 cm", font=F["sm"], fill=MUTE, anchor="rm")
+    for u in np.where(closed)[0]: dr.line((X(u), gy1 + 4, X(u) + 2, gy1 + 4), fill=(90, 90, 90), width=int(6 * s))
+    dr.line((L, Y(2.0), R_, Y(2.0)), fill=LINE, width=1); dr.text((L - 6, Y(2.0)), "2 cm", font=F["sm"], fill=MUTE, anchor="rm")
     dr.text((L - 6, Y(zmax)), f"{zmax:.0f}", font=F["sm"], fill=MUTE, anchor="rm"); dr.text((L - 6, Y(0)), "0", font=F["sm"], fill=MUTE, anchor="rm")
-    pts = [(X(u), Y(S["cz"][u])) for u in range(T)]; dr.line(pts, fill=(120, 120, 135), width=2)
-    dr.line(pts[:t + 1], fill=INK, width=3)
-    dr.line((X(t), gy0 - 10, X(t), gy1 + 10), fill=AMBER, width=3)
+    pts = [(X(u), Y(S["cz"][u])) for u in range(T)]; dr.line(pts, fill=(70, 70, 70), width=2)
+    dr.line(pts[:t + 1], fill=INK, width=2)
+    dr.line((X(t), gy0 - 10, X(t), gy1 + 10), fill=INK, width=1)
     for i in range(0, T, 30): dr.text((X(i), gy1 + int(14 * s)), f"{i // 30}s", font=F["sm"], fill=MUTE, anchor="ma")
-    dr.text((10, VH + int(10 * s)), f"showing: {FILT[S['filt']]}", font=F["txt"], fill=AMBER)
-    dr.text((W - 10, VH + int(12 * s)), "space pause   ←→ step   N/P episode   1 all  2 false alarms  3 missed  4 correct   S slow-mo   A auto-stop   +/- speed   R restart",
+    dr.text((10, VH + int(10 * s)), FILT[S['filt']], font=F["txt"], fill=MUTE)
+    dr.text((W - 10, VH + int(12 * s)), "space pause   ←→ step   N/P episode   1-4 filter   S slow   A stop   +/- speed   R restart",
             font=F["sm"], fill=MUTE, anchor="ra")
     return im
 
