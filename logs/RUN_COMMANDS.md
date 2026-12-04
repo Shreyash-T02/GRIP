@@ -86,3 +86,6 @@ Watch live: DISPLAY=:3 MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/si
 
 ### Sim review tool (replay of Addendum 3 rollouts with out-of-fold GRIP predictions; no GPU needed)
     DISPLAY=:3 MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/review_sim.py [--ckpt 20000|all] [--filter all|fa|miss|ok]
+
+### Report figure: sim examples (Appendix app:simpol)
+    MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/fig_sim.py
