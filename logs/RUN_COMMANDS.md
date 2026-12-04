@@ -83,3 +83,6 @@ Contingency (protocol) not triggered: 609 eligible closes, 186 held.
 Amendment 1 (splits/protocol_v2_addendum3_amend1.json, a398c4c): twin jaw collision fix; the commands above were rerun unchanged
 (logs/sim_policy/rerun.sh). First run archived in results/v2/sim_policy_v0_invalid/. Rerun: 646 closes, 283 held.
 Watch live: DISPLAY=:3 MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/watch_policy.py --ckpt 20000
+
+### Sim review tool (replay of Addendum 3 rollouts with out-of-fold GRIP predictions; no GPU needed)
+    DISPLAY=:3 MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/review_sim.py [--ckpt 20000|all] [--filter all|fa|miss|ok]
