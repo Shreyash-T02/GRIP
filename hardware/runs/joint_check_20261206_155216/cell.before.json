@@ -1,0 +1,114 @@
+{
+  "robot": {
+    "port": "COM8",
+    "id": "grip_so101_follower",
+    "max_relative_target_deg": 8.0,
+    "max_speed_deg_s": 30.0,
+    "fps": 30,
+    "calibration_dir": "../../../config/calibration/newarm_20261206",
+    "_doc_calibration_dir": "2026-12-06: NEW follower arm (all six servos 1/345: Phase 12 / Max_Volt 8.0, model 777, IDs 1-6 set one at a time with laptop_diag/set_joint_id.py, power-cycled). Full lerobot-calibrate; spans within 5 % of the old verified arm (pan 2301, lift 2400, elbow 2258, wrist_flex 2313, gripper 1517 ticks). The old arm was a leader kit (1/191 / 1/147 servos except shoulder_lift); its calibrations verified_20261128T031737Z and elbowswap_20261201 are history only.",
+    "_doc": "Laptop values (2026-11-28). calibration_dir is relative to hardware/ -> C:/Users/shrey/grip_work/robot_ws/config/calibration/verified_20261128T031737Z (motor calibration matched to readback). Optional 'motor_profiles' (servo acceleration / speed caps, see io_real._safe_configure) are OFF here: 50 ticks/s ~ 4.4 deg/s would trip the tracking-error abort during grasps. Scripts lower speed with --speed."
+  },
+  "jointmap": {
+    "_doc": "q_sim[rad] = sign * radians(lerobot_deg) + radians(offset_deg). gripper: lerobot 0..100 mapped linearly so gripper_closed -> -0.1745 rad, gripper_open -> 1.7453 rad. 'verified' is set by joint_check.py; calibrate.py refines offset_deg for shoulder_lift, elbow_flex, wrist_flex. Offsets/gripper range = Codex rebase onto the verified 2026-11-28 motor calibration (laptop_workspace/config/calibration/verified_20261128T031737Z/rebuilt); provisional until joint_check.py + calibrate.py.",
+    "sign": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "offset_deg": [
+      -23.164835164835164,
+      -0.7472527472527473,
+      0.8351648351648352,
+      -0.21978021978021978,
+      5.714285714285714
+    ],
+    "gripper_closed": 0.0,
+    "gripper_open": 100.0,
+    "verified": true
+  },
+  "cameras": {
+    "d415": {
+      "serial": "916512061966",
+      "nominal_pos": [0.29, -0.43, 0.42],
+      "nominal_target": [0.11, 0.0, 0.0],
+      "_doc_nominal": "2026-12-01 final D415 spot. Estimated from one marker view (arm FK + ArUco PnP + depth table plane: 42 cm above table, tilt 42 deg); tape said 20.5 fwd / 52 right / 42 up (+-3 cm) but depth puts the marker 54 cm away, which matches this estimate. Used by calibrate.py plan only; calibrate.py solve measures the real pose.",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "depth": true
+    },
+    "d435": {
+      "serial": "",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "depth": false
+    }
+  },
+  "safety": {
+    "_doc": "Checked on EVERY streamed command via FK (sim convention). z of the fixed-jaw tip and of the wrist above the table; radial reach of the tip; joint-limit margin; abort if tracking error exceeds max_track_err_deg.",
+    "tip_z_min": 0.03,
+    "_doc_tip_z_min_TEMP": "TEMPORARY for H3 calibration (table contact 2026-11-29 when the elbow lagged): restore 0.006 after calibration. 0.03 set at the user's request 2026-12-01 (was 0.08): poses are planned at >= 11 cm, the weak elbow sags ~4 deg and a pose sagging below the floor blocks every later path",
+    "wrist_z_min": 0.04,
+    "r_min": 0.1,
+    "r_max": 0.29,
+    "_doc_r_max_TEMP": "TEMPORARY for H3 calibration (elbow could not lift the stretched-out arm 2026-12-01): restore 0.34 after calibration; planned poses all <= 0.27, 0.29 only lets the hand-placed start pose pass",
+    "joint_margin_deg": 3.0,
+    "max_track_err_deg": 20.0
+  },
+  "poses": {
+    "_doc": "sim radians, 5 arm joints + gripper. observe = ready panned 90 deg to the robot's left, away from the D415 (right side): arm occludes none of the workspace for cube localization (sim/test_cube.py)",
+    "rest": [
+      0.0,
+      -1.55,
+      1.5,
+      0.75,
+      0.0,
+      0.0
+    ],
+    "ready": [
+      0.0,
+      -1.2,
+      1.2,
+      0.6,
+      0.0,
+      1.2
+    ],
+    "observe": [
+      -1.571,
+      -1.2,
+      1.2,
+      0.6,
+      0.0,
+      1.2
+    ]
+  },
+  "grasp": {
+    "_doc": "grip_live/grasp.py label thresholds. Vision: object pixels 8 mm..edge above the table near the cube's spot after the lift (sim: held <= 191, not held >= 418). Stall: gripper (sim rad) at end of hold above grip_empty_max = something in the jaws; TUNE ON HARDWARE (sim jaws close fully either way).",
+    "table_px_min": 300,
+    "held_px_max": 250,
+    "label_radius_m": 0.12,
+    "grip_empty_max": 0.05
+  },
+  "cube": {
+    "_doc": "edge of the real cube (top-face size + height checks in grip_live/cube.py). Measured: 3D-printed 30 x 30 x 30 mm (2026-11-27)",
+    "edge_m": 0.03
+  },
+  "marker": {
+    "_doc": "ArUco taped flat on the -y side face of the gripper (wrist-roll) housing; size = black square edge.",
+    "dict": "DICT_4X4_50",
+    "id": 7,
+    "size_m": 0.036
+  },
+  "voltage": {
+    "_doc": "grip_live/voltage.py guard, checked by RealIO during motion. Abort if the median over all servos < low_v (supply sag), if any servo < hard_floor_v, or if one servo stays outside [low_v, high_v] for >= sustain_s. Single-sample outliers are logged, not fatal (wrist_roll reports isolated 6.2-6.4 V samples that clear within ~2 ms with torque off; sensor glitch, see laptop_workspace/docs/voltage-dip-investigation.md).",
+    "low_v": 6.5,
+    "high_v": 8.0,
+    "hard_floor_v": 5.5,
+    "sustain_s": 0.3,
+    "check_every": 3
+  }
+}

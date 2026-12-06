@@ -179,8 +179,13 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   calibration write, power-cycle the servos before motion.** New arm: all six servos 1/345 (model 777), IDs
   1-6 set one at a time (`laptop_diag/set_joint_id.py`), power-cycled, full `lerobot-calibrate` into
   `config/calibration/newarm_20261206` (spans within 5 % of the old arm); `cell.json` points there.
-  Bus at 7.2-7.4 V idle (first gripper read 6.9 V). Next: H2 again on the new arm, then H3 (base must go
-  back in the same spot; camera pose and marker re-checked).
+  Bus at 7.2-7.4 V idle (first gripper read 6.9 V).
+  - H2 on the new arm **done 2026-12-06** (`runs/joint_check_20261206_155216`): all five signs +1, gripper
+    0 = closed. Measured for +8 deg: roll 6.9, wrist_flex 7.9, elbow 9.3, lift 10.5, pan 7.7. Run in a reaching
+    pose (tip ~33 cm forward, 16 cm up): after its test shoulder_lift stayed ~10 deg forward of its goal
+    (LeRobot clamped the return to 8 deg per step), i.e. gravity load at near-full reach. Watch lift tracking
+    in H3. Still to do: shoulder_pan `offset_deg` (-23.2) is the old arm's value and calibrate.py does not
+    solve it; re-measure with the arm pointing straight forward. The D415 view changed; re-check its pose.
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 

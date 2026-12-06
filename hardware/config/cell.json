@@ -32,8 +32,16 @@
   "cameras": {
     "d415": {
       "serial": "916512061966",
-      "nominal_pos": [0.29, -0.43, 0.42],
-      "nominal_target": [0.11, 0.0, 0.0],
+      "nominal_pos": [
+        0.29,
+        -0.43,
+        0.42
+      ],
+      "nominal_target": [
+        0.11,
+        0.0,
+        0.0
+      ],
       "_doc_nominal": "2026-12-01 final D415 spot. Estimated from one marker view (arm FK + ArUco PnP + depth table plane: 42 cm above table, tilt 42 deg); tape said 20.5 fwd / 52 right / 42 up (+-3 cm) but depth puts the marker 54 cm away, which matches this estimate. Used by calibrate.py plan only; calibrate.py solve measures the real pose.",
       "width": 640,
       "height": 480,
