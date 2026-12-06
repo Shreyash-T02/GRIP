@@ -4,7 +4,7 @@ import json, sys, time
 from pathlib import Path
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 
-CAL = Path(r"C:\Users\shrey\grip_work\robot_ws\config\calibration\verified_20261128T031737Z")
+CAL = Path(r"C:\Users\shrey\grip_work\robot_ws\config\calibration\newarm_20261206")
 r = SO101Follower(SO101FollowerConfig(port="COM8", id="grip_so101_follower", calibration_dir=CAL, use_degrees=True))
 bus = r.bus
 bus.connect()

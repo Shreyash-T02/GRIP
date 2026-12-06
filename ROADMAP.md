@@ -148,7 +148,7 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   for the rest of the run, elbow 35 C, no servo fault; registers in `elbow_registers_after.json`). Run 2 in a
   different pose, hands off: elbow folded 10.0 deg and came back. Elbow overshoots ~2 deg under load; watch it
   in H3. A second camera is now connected (serial not in cell.json yet).
-- H3 **in progress, blocked on the elbow servo (2026-12-01)**. Branch `laptop/h3-calibration`.
+- H3 **in progress; was blocked on the elbow servo (2026-12-01), new arm built 2026-12-06 (below)**. Branch `laptop/h3-calibration`.
   - D415 placed and clamped (front-right, 42 cm above the table, tilted down 42 deg; marker 35 px at 54 cm,
     seen 100 %). `cameras.d415.nominal_pos` = [0.29, -0.43, 0.42], estimated from one marker view (FK + ArUco
     PnP + depth table plane), not the tape (tape put the camera ~8 cm too far). The D435 needs USB 3 cables
@@ -163,8 +163,9 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     rose linearly to 37 % / 0.53 A at 8 deg error, no status flags, voltage fine. LeRobot's 8 deg
     max_relative_target clamp x P=16 caps the elbow at ~37 % effort; the model says the forearm needs
     0.4-0.5 N m in every camera-visible calibration pose (none below 0.30 N m exists). Other joints are fine.
-    Suspect a weaker (leader-arm, 1/191 or 1/147) servo in the elbow; **check its label (must be 1/345 /
-    C001)**. If it is 1/345: consider elbow-only P 16 -> 32 (controller change, needs a decision).
+    **Confirmed (2026-12-01): the elbow was a 1/191 leader-kit servo.** Register profile of the old arm:
+    every joint except shoulder_lift had Phase 76 / Max_Volt 12.0 (leader kit = 1/191 / 1/147 everywhere
+    except a 1/345 shoulder_lift), i.e. the old arm was built from the leader kit.
   - Workarounds tried (all in `hardware/tools/laptop_diag/`): poses ordered so the elbow only folds
     (`reorder_poses.py`), planned 3 cm above the tip floor (`plan_margin.py`), start pose checked read-only and
     the pose list trimmed to the held elbow angle (`check_start.py --trim`). The sim dry run passes all gates.
@@ -172,6 +173,14 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     0.006; set at the user's request, poses are planned at >= 11 cm) and `r_max` 0.29 (normal 0.34).
   - Voltage: wrist_roll 6.4 V single outliers only (known glitch). An earlier run (2026-11-29) also showed
     gripper 5.5 V / wrist_flex 6.3 V single samples under load.
+- **New follower arm (2026-12-06).** Loose servos bench-tested first (`laptop_diag/bench_motor.py`,
+  `bench_sweep.py`): six pass as 1/345 (free speed 86-95 deg/s at 30 % torque, Phase 12 / Max_Volt 8.0).
+  Two "defective" replacement elbow servos (only drove upward) passed after a power cycle: **after any ID or
+  calibration write, power-cycle the servos before motion.** New arm: all six servos 1/345 (model 777), IDs
+  1-6 set one at a time (`laptop_diag/set_joint_id.py`), power-cycled, full `lerobot-calibrate` into
+  `config/calibration/newarm_20261206` (spans within 5 % of the old arm); `cell.json` points there.
+  Bus at 7.2-7.4 V idle (first gripper read 6.9 V). Next: H2 again on the new arm, then H3 (base must go
+  back in the same spot; camera pose and marker re-checked).
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 

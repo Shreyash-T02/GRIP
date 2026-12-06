@@ -5,7 +5,8 @@
     "max_relative_target_deg": 8.0,
     "max_speed_deg_s": 30.0,
     "fps": 30,
-    "calibration_dir": "../../../config/calibration/verified_20261128T031737Z",
+    "calibration_dir": "../../../config/calibration/newarm_20261206",
+    "_doc_calibration_dir": "2026-12-06: NEW follower arm (all six servos 1/345: Phase 12 / Max_Volt 8.0, model 777, IDs 1-6 set one at a time with laptop_diag/set_joint_id.py, power-cycled). Full lerobot-calibrate; spans within 5 % of the old verified arm (pan 2301, lift 2400, elbow 2258, wrist_flex 2313, gripper 1517 ticks). The old arm was a leader kit (1/191 / 1/147 servos except shoulder_lift); its calibrations verified_20261128T031737Z and elbowswap_20261201 are history only.",
     "_doc": "Laptop values (2026-11-28). calibration_dir is relative to hardware/ -> C:/Users/shrey/grip_work/robot_ws/config/calibration/verified_20261128T031737Z (motor calibration matched to readback). Optional 'motor_profiles' (servo acceleration / speed caps, see io_real._safe_configure) are OFF here: 50 ticks/s ~ 4.4 deg/s would trip the tracking-error abort during grasps. Scripts lower speed with --speed."
   },
   "jointmap": {

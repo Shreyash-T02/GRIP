@@ -4,7 +4,7 @@ import json, time, statistics
 from pathlib import Path
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 
-CAL = Path(r"C:\Users\shrey\grip_work\robot_ws\config\calibration\verified_20261128T031737Z")
+CAL = Path(r"C:\Users\shrey\grip_work\robot_ws\config\calibration\newarm_20261206")
 cal = json.loads((CAL / "grip_so101_follower.json").read_text())["gripper"]
 lo, hi = cal["range_min"], cal["range_max"]           # joint_check: increasing value OPENS (lo = closed)
 r = SO101Follower(SO101FollowerConfig(port="COM8", id="grip_so101_follower", calibration_dir=CAL, use_degrees=True))
