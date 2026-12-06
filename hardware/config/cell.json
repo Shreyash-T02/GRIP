@@ -10,7 +10,7 @@
     "_doc": "Laptop values (2026-11-28). calibration_dir is relative to hardware/ -> C:/Users/shrey/grip_work/robot_ws/config/calibration/verified_20261128T031737Z (motor calibration matched to readback). Optional 'motor_profiles' (servo acceleration / speed caps, see io_real._safe_configure) are OFF here: 50 ticks/s ~ 4.4 deg/s would trip the tracking-error abort during grasps. Scripts lower speed with --speed."
   },
   "jointmap": {
-    "_doc": "q_sim[rad] = sign * radians(lerobot_deg) + radians(offset_deg). gripper: lerobot 0..100 mapped linearly so gripper_closed -> -0.1745 rad, gripper_open -> 1.7453 rad. 'verified' is set by joint_check.py; calibrate.py refines offset_deg for shoulder_lift, elbow_flex, wrist_flex. Offsets/gripper range = Codex rebase onto the verified 2026-11-28 motor calibration (laptop_workspace/config/calibration/verified_20261128T031737Z/rebuilt); provisional until joint_check.py + calibrate.py.",
+    "_doc": "q_sim[rad] = sign * radians(lerobot_deg) + radians(offset_deg). gripper: lerobot 0..100 mapped linearly so gripper_closed -> -0.1745 rad, gripper_open -> 1.7453 rad. 'verified' is set by joint_check.py; calibrate.py refines offset_deg for shoulder_lift, elbow_flex, wrist_flex. Offsets/gripper range = Codex rebase onto the verified 2026-11-28 motor calibration (laptop_workspace/config/calibration/verified_20261128T031737Z/rebuilt); provisional until joint_check.py + calibrate.py. NEW ARM 2026-12-06: offset_deg[0] (pan) = 18.6, measured with the arm pointed straight forward by eye (laptop_diag/pan_forward.py; old arm's value was -23.2). offset_deg[4] (wrist_roll, 5.7) is still the old arm's value and calibrate.py does not solve it: re-measure before grasps (H5).",
     "sign": [
       1,
       1,
@@ -19,7 +19,7 @@
       1
     ],
     "offset_deg": [
-      -23.164835164835164,
+      18.6,
       -0.7472527472527473,
       0.8351648351648352,
       -0.21978021978021978,
