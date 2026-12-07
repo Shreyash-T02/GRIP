@@ -94,8 +94,14 @@ try:
         for i, (s, cl) in enumerate(lines):
             cv2.putText(disp, s, (10, 32 + 34 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.85, cl, 2)
         allok = all(cl == (0, 200, 0) for _, cl in lines)
-        cv2.putText(disp, "ALL OK - also check: whole robot + hand of wall above it" if allok else "adjust until all green",
-                    (10, 705), cv2.FONT_HERSHEY_SIMPLEX, 0.8, col(allok, True), 2)
+        frame_col = (0, 200, 0) if allok else (0, 0, 255)
+        cv2.rectangle(disp, (0, 0), (959, 719), frame_col, 18)                  # whole-window status frame
+        banner = "ALL OK" if allok else f"NOT YET ({sum(cl == (0, 200, 0) for _, cl in lines)}/{len(lines)} green)"
+        (tw, th), _ = cv2.getTextSize(banner, cv2.FONT_HERSHEY_SIMPLEX, 1.6, 4)
+        cv2.rectangle(disp, (950 - tw - 30, 20), (940, 40 + th + 20), frame_col, -1)
+        cv2.putText(disp, banner, (950 - tw - 15, 40 + th), cv2.FONT_HERSHEY_SIMPLEX, 1.6, (255, 255, 255), 4)
+        cv2.putText(disp, "also check: whole robot in view, table in front of it" if allok else "adjust until all green",
+                    (24, 695), cv2.FONT_HERSHEY_SIMPLEX, 0.8, col(allok, True), 2)
 
         now = time.time()
         if now - t_print > 1:

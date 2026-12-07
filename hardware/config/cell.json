@@ -32,16 +32,9 @@
   "cameras": {
     "d415": {
       "serial": "916512061966",
-      "nominal_pos": [
-        0.29,
-        -0.43,
-        0.42
-      ],
-      "nominal_target": [
-        0.11,
-        0.0,
-        0.0
-      ],
+      "nominal_pos": [0.288, -0.385, 0.41],
+      "nominal_target": [0.229, 0.0, 0.0],
+      "_doc_nominal_20261206": "New arm / new table spot 2026-12-06: laptop_diag/cam_from_marker.py at rest (marker 30/30 frames, PnP 0.14 px): camera at (0.288, -0.385) in the base frame, 41.4 cm above the table plane (FK z 0.38), tilt down 47 deg, optical axis hits the table at x 0.229 on the centre line. viewer.py all green (marker 39 px at 49 cm). Supersedes the 2026-12-01 values below.",
       "_doc_nominal": "2026-12-01 final D415 spot. Estimated from one marker view (arm FK + ArUco PnP + depth table plane: 42 cm above table, tilt 42 deg); tape said 20.5 fwd / 52 right / 42 up (+-3 cm) but depth puts the marker 54 cm away, which matches this estimate. Used by calibrate.py plan only; calibrate.py solve measures the real pose.",
       "width": 640,
       "height": 480,
