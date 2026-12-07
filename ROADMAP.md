@@ -195,6 +195,9 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     was detected in 1/8 poses (paper curled, white border missing on two sides, servo cable over a corner).
     Fixes: `calibrate.py plan` limits (tip >= 8 cm, reach <= 25 cm, gravity load lift <= 0.40 / elbow <= 0.46
     N m) -> 30 poses; marker to be re-stuck flat with a full white border, cable routed away.
+    Then: marker re-stuck (viewer all green, 37 px at 52 cm), D415 moved and re-estimated (0.378, -0.365, 44 cm up,
+    tilt 52 deg), new rest_down recorded; plan re-run -> 60 poses from 145 candidates (margin 50 px), NN-ordered.
+    Sim collect 60/60 + solve all PASS. Next: real collect 3 at 10 deg/s.
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
