@@ -186,6 +186,15 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     (LeRobot clamped the return to 8 deg per step), i.e. gravity load at near-full reach. Watch lift tracking
     in H3. Still to do: shoulder_pan `offset_deg` (-23.2) is the old arm's value and calibrate.py does not
     solve it; re-measure with the arm pointing straight forward. The D415 view changed; re-check its pose.
+  - 2026-12-06 H3 on the new arm: pan offset 18.6 (pointing forward), D415 re-placed (viewer all green) and
+    re-estimated; every real run now starts folded in `poses.rest_down` and parks back (grip_live/rest.py).
+    Collect 1: all poses refused (elbow sags 5.4 deg at park -> model tip 2.3 cm < 3 cm floor); floor 1.5 cm at
+    the user's request, park handles the sag (rest_test OK). Collect 2 (`runs/calib_20261206_163245`, partial):
+    shoulder_lift sagged 7-17 deg at low far-out poses (tip 4-6 cm up, reach 27-29 cm, gravity load 0.5-0.6 N m;
+    LeRobot's 8 deg clamp x P=16 caps the effort) until the gripper reached the table at pose 7; and the marker
+    was detected in 1/8 poses (paper curled, white border missing on two sides, servo cable over a corner).
+    Fixes: `calibrate.py plan` limits (tip >= 8 cm, reach <= 25 cm, gravity load lift <= 0.40 / elbow <= 0.46
+    N m) -> 30 poses; marker to be re-stuck flat with a full white border, cable routed away.
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 

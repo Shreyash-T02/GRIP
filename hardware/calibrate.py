@@ -65,16 +65,35 @@ def cmd_plan(a, cfg):
     pos, tgt = nominal_cam(cfg)
     m, d = build_with_marker(cfg, scene_cam_pos=pos, scene_cam_target=tgt)
     io = SimIO(m, d); cam = SimCamera(m, d, "d415"); ctrl = Controller(io, cfg); det = calib.detector(cfg["marker"])
+    import mujoco
+    from grip_live.kin import Arm, load_model
+    gm, gd = load_model(); garm = Arm(gm, gd)
+    dofs = [gm.jnt_dofadr[gm.joint(n).id] for n in ("shoulder_lift", "elbow_flex")]
+
+    def load_ok(q6):
+        """Real-arm limits learned on the new arm (2026-12-06): the shoulder sags > 8 deg (LeRobot's 8 deg clamp
+        x P=16 caps its effort) when stretched out low, and the gripper then reaches the table."""
+        tip = garm.fk(q6[:5])[0]
+        if tip[2] < a.z_min or np.hypot(tip[0], tip[1]) > a.r_max: return False
+        gd.qpos[:] = 0; gd.qpos[garm.qadr] = q6[:5]; gd.qvel[:] = 0; mujoco.mj_forward(gm, gd)
+        tau = np.abs(gd.qfrc_bias[dofs])
+        return tau[0] <= a.lift_tau_max and tau[1] <= a.elbow_tau_max
 
     def visible(q6):
+        if not load_ok(q6): return False
         io.set_q(q6); c = calib.detect(det, cam.read()[0], cfg["marker"]["id"])
         if c is None: return False
         side = np.linalg.norm(c[0] - c[1]); margin = min(c[:, 0].min(), c[:, 1].min(), cam.w - c[:, 0].max(), cam.h - c[:, 1].max())
-        return side > 22 and margin > 40           # big enough and away from the image border (real camera pose differs)
+        return side > a.side_min and margin > a.margin   # big enough and away from the image border (real camera pose differs)
+    print(f"plan limits: tip z >= {a.z_min * 100:.0f} cm, reach <= {a.r_max * 100:.0f} cm, gravity load lift <= {a.lift_tau_max} "
+          f"/ elbow <= {a.elbow_tau_max} N m, marker >= {a.side_min} px, >= {a.margin} px from the image edge")
     t0 = time.time()
     poses, ncand = calib.plan_poses(ctrl.arm, ctrl.safety, visible, n=a.n, n_cand=a.n_cand, seed=a.seed)
+    limits = dict(z_min=a.z_min, r_max=a.r_max, lift_tau_max=a.lift_tau_max, elbow_tau_max=a.elbow_tau_max,
+                  side_min=a.side_min, margin=a.margin)
     POSES.write_text(json.dumps(dict(created=time.strftime("%Y-%m-%d %H:%M:%S"), nominal_cam_pos=pos, nominal_cam_target=tgt,
-                                     marker=cfg["marker"], n_candidates_visible=ncand, poses_sim_rad=poses.round(5).tolist()), indent=1))
+                                     marker=cfg["marker"], n_candidates_visible=ncand, plan_limits=limits,
+                                     poses_sim_rad=poses.round(5).tolist()), indent=1))
     print(f"{len(poses)} poses from {ncand} visible candidates ({time.time() - t0:.0f}s) -> {POSES}")
 
 
@@ -217,6 +236,13 @@ def main():
     ap.add_argument("--n", type=int, default=60); ap.add_argument("--n-cand", type=int, default=3000); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--speed", type=float, default=20.0, help="max joint speed during collect [deg/s]")
     ap.add_argument("--force", action="store_true")
+    g = ap.add_argument_group("plan limits (defaults from the new arm, 2026-12-06)")
+    g.add_argument("--z-min", type=float, default=0.10, help="min fingertip height [m]")
+    g.add_argument("--r-max", type=float, default=0.25, help="max fingertip reach from the base axis [m]")
+    g.add_argument("--lift-tau-max", type=float, default=0.40, help="max gravity load on shoulder_lift [N m]")
+    g.add_argument("--elbow-tau-max", type=float, default=0.46, help="max gravity load on elbow_flex [N m]")
+    g.add_argument("--side-min", type=float, default=26.0, help="min marker side in the planned image [px]")
+    g.add_argument("--margin", type=float, default=60.0, help="min marker distance from the image edge [px]")
     a = ap.parse_args(); cfg = load_cfg()
     dict(plan=cmd_plan, collect=cmd_collect, solve=cmd_solve, verify=cmd_verify, apply=cmd_apply)[a.cmd](a, cfg)
 
