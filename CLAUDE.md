@@ -5,7 +5,7 @@ on public Alkatt CubeToBowl data (v2, done), and GRIP-Live on our own SO-101 arm
 final report (CSCI-467) is due 2026-12-07.
 
 Read before working: `HANDOFF.md` (what exists and why), `ROADMAP.md` (order of work), `hardware/WORKFLOW.md`
-(the server and laptop split). On the laptop, also read `HANDOFF_WINDOWS.md` and `hardware/HANDOFF_LAPTOP.md` (Codex's
+(the server and laptop split). On the laptop, also read `HANDOFF_WINDOWS.md` (current laptop handoff, 2026-12-06) and `hardware/HANDOFF_LAPTOP.md` (Codex's
 laptop history up to 2026-11-28).
 
 ## Which machine am I on?

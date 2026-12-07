@@ -184,17 +184,9 @@ Shared server rules:
 
 ## 4. Final report (CSCI-467)
 
-- Not written yet. **Needed: the final-report rubric.** If there is none, follow the midterm structure
-  (`report/grip_midterm_draft.tex`).
-- Planned sections:
-  - automatic labeling and its validation;
-  - model;
-  - main results;
-  - ablations;
-  - addendum A1–A7;
-  - error analysis;
-  - (optional) GRIP-Live preliminary results.
-- Also planned: a reproducibility README (one command per result) and final polish.
+- **Written (2026-12-06)**: `report/final/main.tex`, snapshot branch `report/final`; Overleaf bundle
+  `report/GRIP_final_report_overleaf.zip`. Contents, headline numbers and the owner's pre-submission checklist:
+  `HANDOFF_WINDOWS.md` section 2. Every number's command: `logs/RUN_COMMANDS.md`.
 
 ---
 
