@@ -14,10 +14,19 @@ import numpy as np, cv2, pyrealsense2 as rs
 HERE = Path(__file__).parent
 TEST = int(sys.argv[sys.argv.index("--test") + 1]) if "--test" in sys.argv else 0
 
-p = rs.pipeline(); c = rs.config(); c.enable_device("916512061966")
-c.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 30)
-c.enable_stream(rs.stream.depth, 640, 480, rs.format.z16, 30)
-prof = p.start(c)
+def start_pipe():
+    """(Re)start the D415; retries until it is plugged in (prints once per try)."""
+    while True:
+        try:
+            p = rs.pipeline(); c = rs.config(); c.enable_device("916512061966")
+            c.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 30)
+            c.enable_stream(rs.stream.depth, 640, 480, rs.format.z16, 30)
+            return p, p.start(c)
+        except RuntimeError as e:
+            print(f"D415 not available ({e}); check its USB cable, retrying in 2 s", flush=True); time.sleep(2)
+
+
+p, prof = start_pipe()
 scale = prof.get_device().first_depth_sensor().get_depth_scale()
 align = rs.align(rs.stream.color)
 intr = prof.get_stream(rs.stream.color).as_video_stream_profile().get_intrinsics()
@@ -60,7 +69,13 @@ if not TEST:
     alive = [True]; root.protocol("WM_DELETE_WINDOW", lambda: alive.__setitem__(0, False))
 try:
     while (TEST and k < TEST) or (not TEST and alive[0]):
-        fs = align.process(p.wait_for_frames(5000)); k += 1
+        try:
+            fs = align.process(p.wait_for_frames(5000)); k += 1
+        except RuntimeError as e:                                  # USB bumped: reconnect instead of crashing
+            print(f"D415 disconnected ({e}); reconnecting...", flush=True)
+            try: p.stop()
+            except Exception: pass
+            p, prof = start_pipe(); hits = []; continue
         img = np.asanyarray(fs.get_color_frame().get_data()).copy()
         dep = np.asanyarray(fs.get_depth_frame().get_data()).astype(np.float32) * scale
         corners, ids, _ = det.detectMarkers(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
@@ -112,7 +127,8 @@ try:
             ph = tk.PhotoImage(data=cv2.imencode(".ppm", disp)[1].tobytes()); lab.configure(image=ph); lab.image = ph
             root.update()
 finally:
-    p.stop()
+    try: p.stop()
+    except Exception: pass
     if root:
         try: root.destroy()
         except Exception: pass
