@@ -1,4 +1,4 @@
-# Part B status (paused 2026-12-06, server reboot pending for CUDA)
+# Part B status (resumed 2026-12-07 on GPU)
 
 ## Done (CPU only, nothing pre-registered, nothing reported)
 - W0-lite spike: `clips.py` (Alkatt closes -> 5 Hz fixed-cam clips), `w0_spike.py` (tokenizer recon + rollouts).
@@ -14,7 +14,26 @@
 - Checks 2-3 sweep (`w0_sweep.sh`): done for c4 with shift -1/0/+1 and for c8 (`worldmodel/cache/w0s/`).
   Interrupted: c16 (3/8 lines in `sweep_partial.log`) and c8 with 16 sampler steps.
 
-## Resume here
+## 2026-12-07: GPU back, sweep finished
+- CUDA works after the reboot. `~/ext/visionary/.venv` had CPU-only jaxlib; added `jax[cuda13]==0.11.0` (uv).
+  Run with `CUDA_VISIBLE_DEVICES=0 XLA_PYTHON_CLIENT_PREALLOCATE=false`. ~2 s per rollout (CPU took minutes).
+- Reran c16 (convert,zero) and c8 with 16 sampler steps (log `logs/wm/sweep_gpu.log`). Mean PSNR over 4 clips x 2 cams:
+
+  | setting | convert | convert last | zero | top | side |
+  |---|---|---|---|---|---|
+  | c4 shift -1 | 21.19 | 18.46 | - | 22.41 | 19.97 |
+  | c4 shift 0  | 21.61 | 18.36 | - | 23.28 | 19.93 |
+  | c4 shift +1 | 20.90 | 18.05 | - | 22.57 | 19.23 |
+  | c8          | 22.09 | 18.89 | 20.96 | 23.40 | 20.77 |
+  | c8, 16 steps| 22.15 | 18.95 | - | 23.38 | 20.93 |
+  | c16         | 22.60 | 20.11 | 21.05 | 23.60 | 21.60 |
+
+- Takeaways: shift 0 (Visionary convention) is right; longer context helps (c16 best); 16 sampler steps add
+  nothing over 4. Real actions beat zero by ~1.5 dB (~2 dB on the last frame). Qualitatively unchanged: on
+  Alkatt the arm still dissolves after ~1 s (grid rows: real / recon / convert / zero). Only n=4 clips, spike only.
+- Defaults for W0: ctx 16, shift 0, 4 steps.
+
+## Resume here (old steps 1-2 done)
 1. After the reboot: `nvidia-smi`, then check JAX sees the GPU from `~/ext/visionary/.venv`.
 2. Rerun the missing sweep settings: `--ctx 16 --variants convert,zero` and `--ctx 8 --sample_steps 16 --variants convert`
    (on GPU, drop `JAX_PLATFORMS=cpu`; pin `CUDA_VISIBLE_DEVICES`).
