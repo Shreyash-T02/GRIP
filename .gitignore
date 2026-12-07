@@ -48,3 +48,4 @@ hardware/runs/linktest/
 hardware/runs/laptop_sim/
 features_sim/
 features_sim_v0/
+worldmodel/cache/

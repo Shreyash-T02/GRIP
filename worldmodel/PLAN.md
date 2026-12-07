@@ -30,6 +30,14 @@ outside this repo). Apache-2.0.
   `alkatt`, `CubeToBowl`, `megamix` do **not** appear in the repo list or the camera metadata, so our Alkatt
   sets are probably not in pretraining. Still, the primary test stays on our own robot, as proposed.
 - Not stated anywhere: GPU memory, speed, sampler steps. Measured in W0.
+- **Joint convention (found 2026-12-06).** The world model's SO-101 corpus (MolmoAct2) uses LeRobot's
+  pre-PR-#777 convention; Alkatt and our robot (LeRobot 0.6.1) use the new one. Raw Alkatt actions fall
+  outside the model's q01–q99 for shoulder_lift / elbow (lift −101…53 vs 24…197) and get clipped. The exact
+  conversion (Visionary `docs/molmoact2_findings.md` §1): `lift_old = 90 − lift`, `elbow_old = elbow + 90`;
+  after it Alkatt's ranges fall inside the training ranges. Every adapter (Alkatt, own robot) must apply it.
+- 5 Hz stream = 30 Hz stride 6; frame k is conditioned on the action of frame k−1. Eval defaults: 4 context
+  frames, 4 sampler steps, context_tau 0.9.
+- Runs on CPU (JAX 0.11, 48 cores): tokenizer 14 frames ≈ 3 s, a 10-frame (2 s) rollout ≈ 35 s.
 
 ## 3. How the work done so far maps onto the proposal
 
