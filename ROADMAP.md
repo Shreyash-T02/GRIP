@@ -229,6 +229,9 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     offset -2.9 mm (OK, < 4) but tilt 3.1 deg vs the base frame (CHECK, > 1): normal (0.032, -0.043, 0.999), i.e. the
     table drops ~8 mm per 25 cm along +x and rises ~11 mm per 25 cm toward -y relative to the robot's base plane.
     Base not flat on the table (clamp / cable under it), or a depth-plane bias; to resolve before the touch test.
+    2026-12-07: user re-seated the base; re-verify (collect 7 pose) unchanged: tilt 3.16 deg, offset -1.9 mm, overlay
+    still on the arm (base did not shift measurably). Next: hover test (fingertip 3 cm above the table at 3 spots,
+    gap measured by ruler) to tell real tilt from depth bias.
     Next: `calibrate.py verify` (torque on, no motion: table plane + overlay), then the touch test (< 5 mm), then
     restore tip_z_min 0.006 / r_max 0.34, re-measure the wrist_roll offset (still 5.7, old arm), H4 localize --watch.
 - H4: not run.
