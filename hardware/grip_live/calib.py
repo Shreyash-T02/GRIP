@@ -52,14 +52,16 @@ class RealModel:
     (calib_result.json + calib_data.npz). Used to plan poses that are visible to the real D415: the sim twin's
     look-at camera has no roll and the twin's arm lacks the solved joint corrections (2026-12-06: 50-70 px off)."""
 
-    def __init__(self, arm: Arm, run_dir, T_cam_base=None):
+    def __init__(self, arm: Arm, run_dir, T_cam_base=None, applied=False):
         """T_cam_base overrides the run's camera (e.g. after the camera moved: tilt_viewer.py's live estimate);
-        marker placement on the gripper and joint corrections still come from the run."""
+        marker placement on the gripper and joint corrections still come from the run. applied=True: the run's joint
+        corrections are already in config jointmap (calibrate.py apply), so they are not added again."""
         run = Path(run_dir); R = json.loads((run / "calib_result.json").read_text()); data = np.load(run / "calib_data.npz")
         self.arm, self.run = arm, run.name
         self.K, self.dist = data["K"], data["dist"]; self.obj = marker_obj(R["marker_size_fit_m"])
         self.Tcb, self.Tgm = np.array(R["T_cam_base"] if T_cam_base is None else T_cam_base), np.array(R["T_gripper_marker"])
-        self.dq = np.zeros(5); self.dq[EST_J] = np.radians([R["joint_offset_deg"][k] for k in ("shoulder_lift", "elbow_flex", "wrist_flex")])
+        self.dq = np.zeros(5)
+        if not applied: self.dq[EST_J] = np.radians([R["joint_offset_deg"][k] for k in ("shoulder_lift", "elbow_flex", "wrist_flex")])
         self.w, self.h = 640, 480
 
     def T_cam_marker(self, q):

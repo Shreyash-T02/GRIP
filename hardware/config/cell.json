@@ -22,14 +22,15 @@
     ],
     "offset_deg": [
       18.6,
-      -0.7472527472527473,
-      0.8351648351648352,
-      -0.21978021978021978,
+      4.76,
+      -6.639,
+      0.741,
       5.714285714285714
     ],
     "gripper_closed": 0.0,
     "gripper_open": 100.0,
-    "verified": true
+    "verified": true,
+    "calibrated_from": "calib_20261206_185002"
   },
   "cameras": {
     "d415": {
@@ -100,14 +101,14 @@
       1.2
     ],
     "rest_down": [
-      -0.05052,
-      -1.83892,
-      1.72231,
-      1.08172,
-      0.3552,
-      -0.15428
+      0.11059,
+      -1.74894,
+      1.57806,
+      1.28108,
+      0.32145,
+      -0.1353
     ],
-    "_doc_rest_down": "Folded rest (arm lying on itself, torque off), measured 2026-12-06 16:58 with tools/laptop_diag/record_rest.py. Every real run starts here and parks back here (grip_live/rest.py); 'rest' is the safe park pose just above it."
+    "_doc_rest_down": "Folded rest (arm lying on itself, torque off), measured 2026-12-06 19:02 with tools/laptop_diag/record_rest.py. Every real run starts here and parks back here (grip_live/rest.py); 'rest' is the safe park pose just above it."
   },
   "grasp": {
     "_doc": "grip_live/grasp.py label thresholds. Vision: object pixels 8 mm..edge above the table near the cube's spot after the lift (sim: held <= 191, not held >= 418). Stall: gripper (sim rad) at end of hold above grip_empty_max = something in the jaws; TUNE ON HARDWARE (sim jaws close fully either way).",

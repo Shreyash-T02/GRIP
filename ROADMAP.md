@@ -215,6 +215,12 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     ~3-4 px lower than predicted. The camera did not move (static background shifts < 1 px over the run), and no single
     step (base / marker / joint zero) explains the late poses -> something on the arm side loosened or crept during the
     run (base clamp, wrist/gripper screws, marker). More gripper voltage dips (down to 5.7 V, floor 5.5 V).
+    Collect 5 (`runs/calib_20261206_185002`, same plan, after the user checked the arm): 60/60, rms 1.24 px,
+    held-out 0.88 px (~0.75 mm), all PASS; offsets lift 5.5 / elbow -7.5 / wrist 1.0 deg (collect 4: 7.9 / -9.1 / 1.3).
+    The worst poses are mostly the same pose indices as in collect 4 (pose-dependent, repeatable; not a time drift).
+    APPLIED: jointmap offset_deg -> [18.6, 4.76, -6.64, 0.74, 5.71], config/calib_d415.json written; rest_down
+    re-recorded under the new offsets. Collect 6 planned with `--cam-model` collect 5 (corrections not re-added):
+    60 poses from 239; sim paths OK. Gripper voltage dipped to 5.6 V (floor 5.5 V).
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 

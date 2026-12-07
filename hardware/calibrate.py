@@ -81,8 +81,10 @@ def cmd_plan(a, cfg):
 
     Tcb_over = np.array(json.loads(Path(a.cam_pose).read_text())["T_cam_base"]) if a.cam_pose else None
     if a.cam_pose and not a.cam_model: raise SystemExit("--cam-pose needs --cam-model RUN (marker placement + joint corrections)")
-    real = calib.RealModel(garm, a.cam_model, Tcb_over) if a.cam_model else None
+    applied = bool(a.cam_model) and cfg["jointmap"].get("calibrated_from") == Path(a.cam_model).name
+    real = calib.RealModel(garm, a.cam_model, Tcb_over, applied=applied) if a.cam_model else None
     if real is not None and a.cam_pose: real.run += f" + camera from {Path(a.cam_pose).name}"
+    if applied: real.run += " (its joint corrections already applied)"
 
     def visible(q6):
         if not load_ok(q6): return False
