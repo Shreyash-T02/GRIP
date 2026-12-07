@@ -22,7 +22,7 @@ from .kin import min_jerk
 
 TOL_DEG = np.array([10.0, 8.0, 8.0, 10.0, 25.0])   # how close (per arm joint) counts as "in the rest pose"
 MAX_OVERSHOOT_DEG = 10.0                           # joint-limit overshoot tolerated at the folded end
-ARRIVE_TOL_DEG = 5.0                               # leave_rest must end this close to the park pose
+ARRIVE_TOL_DEG = 8.0                              # leave_rest must end this close to the park pose
 STOP_SHORT_DEG = 2.0                              # park stops this far short of rest_down (lift, elbow, wrist_flex)
 
 
@@ -51,11 +51,19 @@ def at_rest(q, cfg):
     return bool(np.all(np.abs(np.degrees(np.asarray(q)[:5] - down[:5])) <= TOL_DEG))
 
 
-def corridor_check(ctrl, q_folded, q_park, n=40):
+def _near_segment(q, a, b, tol_deg):
+    """True if arm pose q is within tol_deg (every joint) of the straight joint segment a -> b."""
+    q, a, b = (np.asarray(x, float)[:5] for x in (q, a, b)); d = b - a
+    t = np.clip((q - a) @ d / max(d @ d, 1e-12), 0.0, 1.0)
+    return bool(np.degrees(np.abs(q - (a + t * d))).max() <= tol_deg)
+
+
+def corridor_check(ctrl, q_folded, q_park, n=40, safe_end=True):
     """Relaxed check of the straight joint path between the folded rest and the park pose (either direction).
+    safe_end=False: the upper end is a pose on the way between rest and park (e.g. sagged), not checked itself.
     Raises SafetyError with the reason."""
     arm, S = ctrl.arm, ctrl.safety
-    S.check(q_park)                                                       # the park end is fully safe
+    if safe_end: S.check(q_park)                                          # the park end is fully safe
     path = min_jerk(np.asarray(q_folded, float), np.asarray(q_park, float), n)
     over = lambda w: np.maximum(0.0, np.maximum(arm.lo - w[:5], w[:5] - arm.hi))
     o0 = over(path[0])
@@ -114,18 +122,21 @@ def park(ctrl, cfg):
     if at_rest(q, cfg): return q
     target = np.r_[park_q[:5], q[5]]
     print(f"parking: back to rest at {_speed(cfg):.0f} deg/s", flush=True)
-    if not ctrl.path_ok(target):
-        hub = np.r_[np.array(cfg["poses"]["ready"])[:5], q[5]]
-        if not (ctrl.path_ok(hub) and ctrl.path_ok(target, q0=hub)):
-            raise RestError("no safe path back to the park pose; support the arm and fold it by hand")
-        _move(ctrl, cfg, hub)
-    _move(ctrl, cfg, target)
+    on_way = _near_segment(q, down, park_q, ARRIVE_TOL_DEG)       # between rest and park (e.g. sagged at park)
+    if not on_way:
+        if not ctrl.path_ok(target):
+            hub = np.r_[np.array(cfg["poses"]["ready"])[:5], q[5]]
+            if not (ctrl.path_ok(hub) and ctrl.path_ok(target, q0=hub)):
+                raise RestError("no safe path back to the park pose; support the arm and fold it by hand "
+                                f"({ctrl.path_why(target)})")
+            _move(ctrl, cfg, hub)
+        _move(ctrl, cfg, target)
     q = ctrl.q(); folded = down[:5].copy()
     # stop 2 deg short on lift / elbow / wrist_flex: the servos never press the arm into itself; the last
     # 2 deg settle when torque goes off
     folded[1:4] += np.radians(STOP_SHORT_DEG) * np.sign(park_q[1:4] - down[1:4])
     folded = np.r_[folded, q[5]]
-    corridor_check(ctrl, folded, q)
+    corridor_check(ctrl, folded, q, safe_end=not on_way)
     _move(ctrl, cfg, folded, checked=False)
     ctrl.io.sleep(0.5)
     return ctrl.q()

@@ -45,6 +45,15 @@ check("fault: no automatic park", np.degrees(np.abs(io.read()[:5] - q1[:5])).max
 rest.finish(ctrl, cfg, KeyboardInterrupt(), ask=False)
 check("Ctrl-C: parked", near(io.read()))
 
+# 3b. the real arm at park, elbow sagged 5.4 deg (rest_test 2026-12-06): safe with the 1.5 cm floor, and parks
+sag = np.radians([-0.2, -88.7, 91.3, 45.4, 2.3, -8.0])
+io, _ = make_sim_raw_io(cfg, start=sag); ctrl = Controller(io, cfg)
+try: ctrl.safety.check(io.read()); check(f"sagged park pose safe (tip_z_min {cfg['safety']['tip_z_min']})", True)
+except SafetyError as e: check(f"sagged park pose safe: {e}", False)
+P0 = np.array(__import__("json").loads((HW / "config" / "calib_poses.json").read_text())["poses_sim_rad"][0])
+check(f"path sagged park -> calib pose 0: {ctrl.path_why(P0) or 'OK'}", ctrl.path_ok(P0))
+rest.park(ctrl, cfg); check("sagged park pose: parked", near(io.read()))
+
 # 4. full calibrate.py collect in sim, starting from rest
 import calibrate
 a = types.SimpleNamespace(sim=True, speed=30.0, n=60, n_cand=3000, seed=0, run=None, force=False)
