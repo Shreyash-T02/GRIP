@@ -40,3 +40,21 @@ to `results/wm/w0/`.
 Memory pass, speed pass for <= 16 imagined frames, quality **fail** zero-shot. Together with the W0-lite corpus
 check (grasp + lift imagined on the model's own data), this points to fine-tuning (W5) on Alkatt-like and our own
 data as the main path, and to a non-PSNR quality metric.
+
+# W1: data adapter (`data.py`, 2026-12-07)
+```
+hardware/.venv-lr/bin/python -m unittest discover -s worldmodel/tests -p "test_*.py"   # 16 tests incl. real Alkatt checks
+hardware/.venv-lr/bin/python -I worldmodel/data.py coverage --ctx 16 --gen 10           # how many closes are usable
+hardware/.venv-lr/bin/python -I worldmodel/data.py export   --ctx 16 --gen 10           # -> datasets/wm_alkatt/*.npz (ignored)
+```
+- Sample = fixed-cam context (top, side) at 5 Hz ending exactly at t_p = t_close - 0.5 s, resized 240x320 like
+  the tokenizer (cv2 INTER_LINEAR); C+G actions with the Visionary alignment (frame k <- action at idx[k]-6),
+  converted to the model's joint convention and q01/q99-normalised.
+- Leak guard: no action after `t_close + act_end` (hard cap +15 frames = +0.5 s, PLAN 3.3); later steps are
+  filled (`hold` = repeat the last allowed action, or `zero`); `act_real` marks real steps. With the default
+  cutoff and G = 10, future frames 1-6 get real actions and 7-10 the filled one.
+- Real future frames only under `eval_future` (C1 ceiling / video metrics), never a model input.
+  `assert_causal` runs on every sample; labels are never read by the adapter.
+- Coverage (ctx 16, G 10): 1,400 closes with folds, 1,397 usable (3 lack 3.2 s of context; all 1,400 with ctx 4).
+  Converted actions: 0.2 % of entries outside q01/q99 (shoulder_pan, elbow; 173 closes, slightly).
+- Open for W2: rule for the 3 short-context closes, the fill policy, act_end, G.

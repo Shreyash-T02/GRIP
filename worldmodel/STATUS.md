@@ -39,7 +39,14 @@
   as the quality metric. Zero-shot gate: memory 3.4 GB pass, 3.8 s (G16) / 11.5 s (G32) per rollout, quality FAIL
   (arm re-rendered light/white and smeared, cube lost; actions only +0.3-0.5 dB over zero for 3 s).
 
-## Resume here (old steps 1-3 done, W0 done)
+## 2026-12-07: W1 done (owner chose: W1 -> W2 prereg -> W5 fine-tune before zero-shot W3)
+- `worldmodel/data.py` + `worldmodel/tests/test_data.py` (16 tests pass, incl. real Alkatt spot checks). See README W1.
+
+## Resume here (W0, W1 done)
+Next: W2 pre-registration `splits/protocol_wm.json` (draft -> owner approves -> commit before any W3/W5 run).
+Must fix: ctx (16), G (10), act_end (+15) + fill (hold), the 3 short-context closes, fine-tune data rule
+(W5 trains only on each fold's training closes, never test), metrics (no PSNR as quality metric), K samples.
+Old list:
 1. After the reboot: `nvidia-smi`, then check JAX sees the GPU from `~/ext/visionary/.venv`.
 2. Rerun the missing sweep settings: `--ctx 16 --variants convert,zero` and `--ctx 8 --sample_steps 16 --variants convert`
    (on GPU, drop `JAX_PLATFORMS=cpu`; pin `CUDA_VISIBLE_DEVICES`).
