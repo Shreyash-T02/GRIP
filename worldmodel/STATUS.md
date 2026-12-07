@@ -42,7 +42,14 @@
 ## 2026-12-07: W1 done (owner chose: W1 -> W2 prereg -> W5 fine-tune before zero-shot W3)
 - `worldmodel/data.py` + `worldmodel/tests/test_data.py` (16 tests pass, incl. real Alkatt spot checks). See README W1.
 
-## Resume here (W0, W1 done)
+## 2026-12-07: W2 registered (`splits/protocol_wm.json`)
+Owner decisions: W5 fine-tune on external Alkatt video only (act100S + smolU, act19 = validation, no labels, no
+Megamix); primary M3 vs M4 (AUROC, paired cluster bootstrap); K = 4; ctx 16, G 10, cutoff t_close + 0.5 s, hold.
+
+## Resume here (W0, W1, W2 done)
+Next: W5 feasibility (fine-tune memory/speed on 16 GB, full vs partial/LoRA) -> amendment with method + script
+hashes -> fine-tune -> act19 LPIPS gate. Then the imagination + evaluator scripts (amendment with hashes) -> W3.
+Previous notes:
 Next: W2 pre-registration `splits/protocol_wm.json` (draft -> owner approves -> commit before any W3/W5 run).
 Must fix: ctx (16), G (10), act_end (+15) + fill (hold), the 3 short-context closes, fine-tune data rule
 (W5 trains only on each fold's training closes, never test), metrics (no PSNR as quality metric), K samples.

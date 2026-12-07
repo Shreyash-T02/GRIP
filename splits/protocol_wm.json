@@ -1,0 +1,92 @@
+{
+ "id": "GRIP-WM-PROTOCOL (Part B, W2)",
+ "status": "REGISTERED before any W3/W5 run: no internal close has been imagined by the world model except the 20 W0 spike clips (zero-shot, video metrics only, no evaluator, no outcome analysis).",
+ "written": "2026-12-07 13:20:50 PST",
+ "question": "Do imagined futures from an action-conditioned world model (Visionary SO-101) improve grasp-outcome prediction over a direct model that sees the same fixed-camera observation and the same proposed actions?",
+ "scope": "Development study on the 1,400 internal Alkatt closes (5-fold grouped CV). The PRIMARY test of the proposal stays on held-out own-robot sessions (W6), registered separately before that data exists.",
+ "target": "held (labels_v2_auto.csv, frozen in splits/labels_v2_freeze.json); uncertain dropped. Unchanged from Part A.",
+ "folds": {
+  "file": "splits/folds_v2.csv",
+  "sha256": "d9091f50bec5538a3116e8aa26f8b023249331cdcfae19db224d7ff33510dc31",
+  "note": "same folds, same groups as Part A"
+ },
+ "labels_sha256": {
+  "labels_v2_auto.csv": "b69b294e2a0c961f05db0a023c67a2307a5eb73a08fbcbf0c3fdde33562b4f51",
+  "labels_v2_freeze.json": "87abc2413538c1712e3cd114c8160a8ebbf01898b8a33594a9e2dd709c575b2a"
+ },
+ "inputs": {
+  "adapter": "worldmodel/data.py, assert_causal on every sample",
+  "prediction_time": "t_p = t_close - 0.5 s",
+  "cameras": "fixed cameras only: top (camera1) and side (camera2). The wrist camera is never an input to M0-M4 or C1-C3.",
+  "context": "16 frames at 5 Hz ending at t_p (3.2 s). The 3 closes with less history use all available 5 Hz frames (>= 4); no close is dropped.",
+  "actions": "6-D commanded joint positions, Visionary alignment (frame k <- action of frame k-1), converted to the model's joint convention, q01/q99-normalised. Actions after t_close + 0.5 s are never used (cap in code); later steps repeat the last allowed action ('hold').",
+  "horizon": "G = 10 imagined frames (2.0 s). Frames 1-6 have real actions, 7-10 the held one.",
+  "frame_size": "All models (direct and imagined) compute features on 240x320 frames (the tokenizer's resize), so resolution is not a confound."
+ },
+ "world_model": {
+  "zero_shot": "hyeonsjung/so101-world-model-v1 as downloaded (sha256 of tokenizer + dynamics safetensors filled at registration). ctx 16, shift 0, 4 sampler steps, context_tau 0.9, decoder in 16-frame windows (W0 finding).",
+  "fine_tuned_W5": {
+   "data": "ONLY video + actions of the 3 external Alkatt sets (act100S, smolU, act19; 310 episodes, same scene/cameras, no episode shared with the 1,400 internal closes). No labels are used. No internal Alkatt episode is ever used for fine-tuning, so imagined futures for training and test closes come from the same model (no stacking bias).",
+   "validation": "act19 (50 episodes) held out from fine-tuning; checkpoint and steps chosen only by the video metrics on act19. act100S + smolU = fine-tuning set.",
+   "method": "decided in a W5 feasibility step (full fine-tune vs partial/LoRA, by GPU memory); recorded as an amendment before the fine-tuned model imagines any internal close.",
+   "caveat": "the external sets use the same cube-position families as the internal folds; the fine-tuned world model has seen unlabeled video of those positions. This is the method's use of unlabeled in-domain video, stated as a caveat; the direct models get no equivalent."
+  },
+  "samples": "K = 4 imagined futures per close and condition (seeds 0-3); features averaged over K for M2, M3 runs on each sample and probabilities are averaged.",
+  "conditions": [
+   "real actions (main)",
+   "zero actions (C2)",
+   "actions shuffled across closes within the same training fold (C2b)"
+  ]
+ },
+ "features": "DINOv2-B [CLS; mean patch] (1536-D), frozen, same encoder as Part A, per camera per frame.",
+ "models": {
+  "M0": "majority class",
+  "M1": "direct: DINOv2 of the 2 fixed-cam frames at t_p + joint state at t_p + the 6 real actions t_p ... t_close + 0.5 s at 5 Hz (6x6 = 36-D, exactly the actions the world model gets) -> MLP (the proposal baseline)",
+  "M2": "M1 inputs + mean over the 10 imagined frames (and K) of imagined DINOv2, both cams -> MLP",
+  "M3": "M1 inputs + GRU over the imagined DINOv2 sequence (both cams) -> MLP head",
+  "M4": "M1 with M3's parameter count (capacity-matched direct)",
+  "C1": "M3 with the REAL future frames instead of imagined (evaluation-only ceiling: a perfect world model)",
+  "C2": "M3 with imagination from zero actions; C2b from shuffled actions (does the model use the actions?)",
+  "C3": "the frozen automatic labeller (vision rule) applied to imagined top/side frames, no training (exploratory, it was built for the wrist cam)",
+  "R1": "Part A tmv, fixed cams only (reference)",
+  "R2": "Part A tmv, all cams incl. wrist (reference, from results/v2)"
+ },
+ "runs": "each of M2, M3, C2, C2b with the zero-shot and with the fine-tuned world model; M0, M1, M4, C1, R1 once (they don't use the world model)",
+ "training": "fixed hyperparameters (in the script, hashed at registration); early stopping on 1/5 of the training groups by val BCE; 3 seeds averaged. Evaluator hyperparameters are not tuned on test folds.",
+ "primary": {
+  "metric": "AUROC of out-of-fold predictions, all 1,400 closes",
+  "hypothesis": "M3 (fine-tuned WM) > M4 (capacity-matched direct): paired cluster-bootstrap 95% CI of the AUROC difference excludes 0",
+  "ci": "cluster bootstrap over cube-position groups, 2000 resamples, percentile 95% (as Part A)"
+ },
+ "secondary": [
+  "M2 vs M1 (the proposal's exact method vs baseline)",
+  "the same comparisons with the zero-shot world model",
+  "balanced accuracy at a threshold chosen on the training folds, success-class F1, Brier, confusion matrix (proposal metrics)",
+  "C1 - M3 (headroom of a better world model); C1 vs M1 (does even perfect future fixed-cam video help?)",
+  "C2/C2b vs M3 (action use)",
+  "the same OOF predictions on the human real-attempt subset (n=144, Part A)",
+  "latency per prediction (GPU seconds, world model + evaluator) vs GRIP",
+  "video quality of imagined vs real future frames: LPIPS (AlexNet) and DINOv2 cosine distance, per future step; zero-shot vs fine-tuned. PSNR reported but not used for any decision (W0: PSNR rewards blur)."
+ ],
+ "controls": [
+  "shuffled-label run of M3 (expect AUROC ~0.5)"
+ ],
+ "reading": "M3 > M4 and M2 > M1 -> imagination adds value. C1 ~ M1 -> even perfect fixed-cam futures don't help (outcome decided where the fixed cams can't see). C2 ~ M3 -> the world model ignores the actions. Negative results are reported as such.",
+ "gates": [
+  "W5 is used for the fine-tuned runs only if it improves LPIPS on act19 over zero-shot; otherwise the fine-tuned rows are reported as 'not run (gate failed)'.",
+  "No internal close is imagined by any model before this protocol is committed."
+ ],
+ "registration_hashes": {
+  "worldmodel/data.py": "b79cd963c11c44e99412d895cdf51132433ddf33809f550cfdca9407f77ca3f8",
+  "tokenizer/model.safetensors": "c4548576a8aa0171096aec189127b986d85d9d0a89f751e34095473ffd881402",
+  "dynamics/model.safetensors": "fbca5daa99599ad99483b17c0d8ff9eebc10de26f5e37641662f169fc77dfb0f",
+  "normalizers/so101_action_stats.json": "5364b7bba63d8e43c00fdd5a63a806d65e1b824d73c192ede56362f2cffd6244",
+  "note": "the imagination and evaluator scripts are written after registration; their hashes go into an amendment committed before they touch any internal close"
+ },
+ "owner_decisions": {
+  "W5 data": "external sets only (act100S + smolU fine-tune, act19 validation); no Megamix",
+  "primary": "M3 vs M4",
+  "K": 4
+ },
+ "disclosure": "W0 spike (before registration) imagined 20 internal closes (10 held / 10 not, top+side) zero-shot for video metrics only; W0-lite used 4 more. No evaluator was trained and no outcome-vs-imagination analysis was done."
+}
