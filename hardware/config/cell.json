@@ -34,8 +34,16 @@
   "cameras": {
     "d415": {
       "serial": "916512061966",
-      "nominal_pos": [0.288, -0.385, 0.41],
-      "nominal_target": [0.229, 0.0, 0.0],
+      "nominal_pos": [
+        0.288,
+        -0.385,
+        0.41
+      ],
+      "nominal_target": [
+        0.229,
+        0.0,
+        0.0
+      ],
       "_doc_nominal_20261206": "New arm / new table spot 2026-12-06: laptop_diag/cam_from_marker.py at rest (marker 30/30 frames, PnP 0.14 px): camera at (0.288, -0.385) in the base frame, 41.4 cm above the table plane (FK z 0.38), tilt down 47 deg, optical axis hits the table at x 0.229 on the centre line. viewer.py all green (marker 39 px at 49 cm). Supersedes the 2026-12-01 values below.",
       "_doc_nominal": "2026-12-01 final D415 spot. Estimated from one marker view (arm FK + ArUco PnP + depth table plane: 42 cm above table, tilt 42 deg); tape said 20.5 fwd / 52 right / 42 up (+-3 cm) but depth puts the marker 54 cm away, which matches this estimate. Used by calibrate.py plan only; calibrate.py solve measures the real pose.",
       "width": 640,
@@ -87,7 +95,16 @@
       0.6,
       0.0,
       1.2
-    ]
+    ],
+    "rest_down": [
+      0.129,
+      -1.82972,
+      1.73152,
+      0.91601,
+      0.19563,
+      -0.14036
+    ],
+    "_doc_rest_down": "Folded rest (arm lying on itself, torque off), measured 2026-12-06 16:23 with tools/laptop_diag/record_rest.py. Every real run starts here and parks back here (grip_live/rest.py); 'rest' is the safe park pose just above it."
   },
   "grasp": {
     "_doc": "grip_live/grasp.py label thresholds. Vision: object pixels 8 mm..edge above the table near the cube's spot after the lift (sim: held <= 191, not held >= 418). Stall: gripper (sim rad) at end of hold above grip_empty_max = something in the jaws; TUNE ON HARDWARE (sim jaws close fully either way).",
