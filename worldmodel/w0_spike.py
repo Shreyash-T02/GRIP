@@ -53,6 +53,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("clips"); ap.add_argument("--out", required=True)
     ap.add_argument("--sample_steps", type=int, default=4); ap.add_argument("--context_tau", type=float, default=0.9)
     ap.add_argument("--max_clips", type=int, default=99); ap.add_argument("--cams", default="0,1")
+    ap.add_argument("--ctx", type=int, default=0, help="use only the last N context frames of each clip (0 = all)")
+    ap.add_argument("--shift", type=int, default=0, help="action alignment: 0 = frame k gets action k-1 (Visionary), +1 = action k, -1 = action k-2")
+    ap.add_argument("--variants", default="real,zero,convert")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     print("devices", jax.devices(), flush=True)
 
@@ -80,11 +83,14 @@ def main():
     z = np.load(a.clips); ks = sorted({k.split("/")[0] for k in z.files}, key=int)[: a.max_clips]
     rows, summary = [], []
     for k in ks:
-        fr, C = z[f"{k}/frames"], int(z[f"{k}/n_ctx"]); acts = z[f"{k}/actions"]
-        aligned = acts[:-1]                                            # frame t conditioned on the action of frame t-1
+        fr, C = z[f"{k}/frames"], int(z[f"{k}/n_ctx"]); acts = z[f"{k}/actions"]   # acts[0] = one step before frame 0
+        if a.ctx and a.ctx < C:                                        # drop the oldest context frames
+            d = C - a.ctx; fr, acts, C = fr[:, d:], acts[d:], a.ctx
+        aligned = {0: acts[:-1], 1: acts[1:], -1: np.concatenate([acts[:1], acts[:-2]])}[a.shift]
         variants = {"real": np.clip(2 * (aligned - q01) / (q99 - q01) - 1, -1, 1),
                     "zero": np.zeros_like(aligned),
                     "convert": np.clip(2 * (to_wm_convention(aligned) - q01) / (q99 - q01) - 1, -1, 1)}
+        variants = {n: variants[n] for n in a.variants.split(",")}
         clipped = float(np.mean(np.abs(2 * (aligned - q01) / (q99 - q01) - 1) > 1))
         clipped_conv = float(np.mean(np.abs(2 * (to_wm_convention(aligned) - q01) / (q99 - q01) - 1) > 1))
         for c in map(int, a.cams.split(",")):
@@ -92,7 +98,7 @@ def main():
             gt = np.asarray(pre.patches_to_images(jnp.asarray(patches)))[0]       # 240x320 uint8 reference
             t0 = time.time(); lat = enc(tvars, jnp.asarray(patches)); rec = np.asarray(dec(tvars, lat))[0]
             rec8 = np.clip(np.rint(rec * 255), 0, 255).astype(np.uint8); t_tok = time.time() - t0
-            res = dict(attempt=str(z[f"{k}/attempt_id"]), label=str(z[f"{k}/label"]), cam=["top", "side"][c],
+            res = dict(ctx=C, shift=a.shift, steps=a.sample_steps, attempt=str(z[f"{k}/attempt_id"]), label=str(z[f"{k}/label"]), cam=["top", "side"][c],
                        frac_clipped_raw=round(clipped, 3), frac_clipped_convert=round(clipped_conv, 3), psnr_recon=float(psnr(rec8, gt).mean()), sec_tok=round(t_tok, 1))
             gens = {}
             for name, v in variants.items():
@@ -102,7 +108,7 @@ def main():
                 res[f"psnr_{name}"] = float(p.mean()); res[f"psnr_{name}_last"] = float(p[-1]); res[f"sec_{name}"] = round(time.time() - t0, 1)
             print(json.dumps(res), flush=True); summary.append(res)
             cols = [0, C - 1, C + 1, C + 4, C + 7, len(gt) - 1]           # last context, +0.4 s, +1.0 s, +1.6 s, +2.0 s
-            grid = np.concatenate([np.concatenate([im[i] for i in cols], 1) for im in [gt, rec8, gens["real"], gens["zero"], gens["convert"]]], 0)
+            grid = np.concatenate([np.concatenate([im[i] for i in cols], 1) for im in [gt, rec8, *gens.values()]], 0)
             rows.append((f"{k}_{c}", grid))
     from PIL import Image
     for name, g in rows: Image.fromarray(g).save(out / f"grid_{name}.jpg", quality=85)
