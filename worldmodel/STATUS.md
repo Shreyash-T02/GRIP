@@ -33,10 +33,16 @@
   Alkatt the arm still dissolves after ~1 s (grid rows: real / recon / convert / zero). Only n=4 clips, spike only.
 - Defaults for W0: ctx 16, shift 0, 4 steps.
 
-## Resume here (old steps 1-2 done)
+## 2026-12-07: W0 done (see README.md)
+- `w0.py` (+ `w0_summary.py`): 20 closes x 2 cams, ctx 16, G 10/16/32, convert vs zero; results/wm/w0/.
+- Decoder breaks past 16 frames -> decode in 16-frame windows (default). PSNR rewards blur, so it is not usable
+  as the quality metric. Zero-shot gate: memory 3.4 GB pass, 3.8 s (G16) / 11.5 s (G32) per rollout, quality FAIL
+  (arm re-rendered light/white and smeared, cube lost; actions only +0.3-0.5 dB over zero for 3 s).
+
+## Resume here (old steps 1-3 done, W0 done)
 1. After the reboot: `nvidia-smi`, then check JAX sees the GPU from `~/ext/visionary/.venv`.
 2. Rerun the missing sweep settings: `--ctx 16 --variants convert,zero` and `--ctx 8 --sample_steps 16 --variants convert`
    (on GPU, drop `JAX_PLATFORMS=cpu`; pin `CUDA_VISIBLE_DEVICES`).
 3. Summarize the sweep (best shift / context / steps), show the grids to the owner.
-4. Then: full W0 on GPU (20 clips, timing, memory), the W1 adapter + tests, the W2 pre-registration
+4. Next: owner decision on the W0 verdict (fine-tune W5 earlier? metric?), then the W1 adapter + tests, the W2 pre-registration
    (`splits/protocol_wm.json`). See PLAN.md section 5.
