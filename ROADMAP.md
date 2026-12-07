@@ -210,6 +210,11 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     agrees with the collect-3 solve to ~1.5 cm): ALL OK, 246 calib poses visible (was 11), roll +2.3 deg (was -8.7),
     grasp area in view. Collect 4 planned with `plan --cam-model runs/calib_20261206_170447 --cam-pose tilt_cam.json`:
     60 poses from 205 candidates (tip >= 8 cm, 50 px margin); sim path check 60/60, parks OK.
+    Collect 4 (`runs/calib_20261206_182406`): 60/60 detected, solve rms 1.95 px FAIL (held-out 1.43 px, ~1.25 mm).
+    Poses 0-27 fit to ~0.5 px (first 30 alone: held-out 0.60 px); from pose 28 on errors jump to 2-7 px, marker
+    ~3-4 px lower than predicted. The camera did not move (static background shifts < 1 px over the run), and no single
+    step (base / marker / joint zero) explains the late poses -> something on the arm side loosened or crept during the
+    run (base clamp, wrist/gripper screws, marker). More gripper voltage dips (down to 5.7 V, floor 5.5 V).
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
