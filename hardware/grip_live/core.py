@@ -85,12 +85,17 @@ class Controller:
 
     def path_ok(self, q6, q0=None):
         """True if the straight joint-space path from the current (or given) pose to q6 passes the safety check."""
+        return self.path_why(q6, q0) is None
+
+    def path_why(self, q6, q0=None):
+        """None if the straight path from the current (or given) pose to q6 is safe, else the reason (str)."""
         q0 = self.io.read() if q0 is None else np.asarray(q0)
-        try:
-            for w in min_jerk(q0, np.asarray(q6, float), 40): self.safety.check(w)
-            return True
-        except SafetyError:
-            return False
+        path = min_jerk(q0, np.asarray(q6, float), 40)
+        for k, w in enumerate(path):
+            try: self.safety.check(w)
+            except SafetyError as e:
+                return f"{'START pose' if k == 0 else f'waypoint {k}/40'}: {e}"
+        return None
 
     def move_to(self, q6, duration=None, settle_tol=np.radians(2.5), settle_s=1.5, log=None):
         q0 = self.io.read(); q6 = np.asarray(q6, float)

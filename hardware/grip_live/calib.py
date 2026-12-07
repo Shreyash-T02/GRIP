@@ -16,6 +16,7 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Rot
 
 from .kin import Arm
+from .core import SafetyError
 
 EST_J = [1, 2, 3]          # indices of joints whose zero offsets are estimated
 
@@ -98,7 +99,12 @@ def _visit(ctrl, cam, det, mk, poses, out_dir, n_frames, settle, verbose, hub, Q
     for i, q in enumerate(poses):
         if not ctrl.path_ok(q):
             if not (ctrl.path_ok(hub) and ctrl.path_ok(q, q0=hub)):
-                print(f"pose {i:2d}: no safe path, skipped"); Q.append(q); C.append(np.full((4, 2), np.nan)); ok.append(False); continue
+                why = ctrl.path_why(q) or ctrl.path_why(hub) or ctrl.path_why(q, q0=hub)
+                print(f"pose {i:2d}: no safe path, skipped ({why})"); Q.append(q); C.append(np.full((4, 2), np.nan)); ok.append(False)
+                if why and why.startswith("START"):
+                    raise SafetyError(f"the arm's current pose is unsafe ({why}); measured "
+                                      f"{np.degrees(ctrl.q()).round(1).tolist()} deg")
+                continue
             ctrl.move_to(hub)
         ctrl.move_to(q); ctrl.io.sleep(settle)
         qs, cs = [], []

@@ -22,7 +22,8 @@ from .kin import min_jerk
 
 TOL_DEG = np.array([10.0, 8.0, 8.0, 10.0, 25.0])   # how close (per arm joint) counts as "in the rest pose"
 MAX_OVERSHOOT_DEG = 10.0                           # joint-limit overshoot tolerated at the folded end
-STOP_SHORT_DEG = 2.0                               # park stops this far short of rest_down (lift, elbow, wrist_flex)
+ARRIVE_TOL_DEG = 5.0                               # leave_rest must end this close to the park pose
+STOP_SHORT_DEG = 2.0                              # park stops this far short of rest_down (lift, elbow, wrist_flex)
 
 
 class RestError(RuntimeError):
@@ -98,7 +99,13 @@ def leave_rest(ctrl, cfg):
     except SafetyError as e:
         raise RestRefused(f"path out of rest not safe ({e}). Nothing moved.") from e
     print(f"leaving rest -> park pose at {_speed(cfg):.0f} deg/s", flush=True)
-    return _move(ctrl, cfg, target, checked=False)
+    q = _move(ctrl, cfg, target, checked=False)
+    err = np.degrees(np.abs(q[:5] - target[:5]))
+    print("  reached park pose, error per joint (deg):", err.round(1).tolist(), flush=True)
+    if err.max() > ARRIVE_TOL_DEG:
+        raise SafetyError(f"did not reach the park pose (error {err.round(1).tolist()} deg, limit {ARRIVE_TOL_DEG}); "
+                          f"measured {np.degrees(q).round(1).tolist()} deg")
+    return q
 
 
 def park(ctrl, cfg):
