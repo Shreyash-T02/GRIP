@@ -232,6 +232,18 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     2026-12-07: user re-seated the base; re-verify (collect 7 pose) unchanged: tilt 3.16 deg, offset -1.9 mm, overlay
     still on the arm (base did not shift measurably). Next: hover test (fingertip 3 cm above the table at 3 spots,
     gap measured by ruler) to tell real tilt from depth bias.
+    Hover run 1 (2026-12-07): stopped at FRONT by a ruler-input parse error ("4cm"), fault path held + parked OK;
+    FRONT model height 37.2 mm from measured joints (commanded 40), ruler ~40 mm. Input fixed (accepts mm or cm).
+    Next session plan (est. ~3-3.5 h, +30 min if the base must be re-levelled):
+      1. hover_test.py re-run, 3 ruler readings (10 min) -> level: depth bias, go on / tilt: shim base, collect +
+         solve + apply + verify (30 min)
+      2. touch test < 5 mm: tool to build + sim (30 min), run (10 min)
+      3. restore tip_z_min 0.006 / r_max 0.34 + sim regression (10 min)
+      4. re-measure the wrist_roll offset (still 5.7, old arm) (20 min)
+      5. reseat/swap the gripper cable (dips to 5.6 V) before H5 (10 min)
+      6. H4 localize --watch < 5 mm (30-45 min)
+      7. H5 grasp_executor --n 5 --no-pert --speed 15 + sync_runs (30-45 min)
+      8. commit run npz/json (no images), docs, cleanup commands (15 min)
     Next: `calibrate.py verify` (torque on, no motion: table plane + overlay), then the touch test (< 5 mm), then
     restore tip_z_min 0.006 / r_max 0.34, re-measure the wrist_roll offset (still 5.7, old arm), H4 localize --watch.
 - H4: not run.
