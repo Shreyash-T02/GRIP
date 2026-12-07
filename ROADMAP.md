@@ -221,6 +221,11 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     APPLIED: jointmap offset_deg -> [18.6, 4.76, -6.64, 0.74, 5.71], config/calib_d415.json written; rest_down
     re-recorded under the new offsets. Collect 6 planned with `--cam-model` collect 5 (corrections not re-added):
     60 poses from 239; sim paths OK. Gripper voltage dipped to 5.6 V (floor 5.5 V).
+    Collect 6 (`runs/calib_20261206_190805`, after apply): 60/60, rms 1.21 px, held-out 0.96 px (~0.83 mm), all
+    PASS; corrections lift -0.39 / elbow +0.10 / wrist -0.18 deg (+/- 0.4-0.5) -> ~0: calibration confirmed.
+    Camera (0.275, -0.473, 0.403) vs collect 5 (0.290, -0.464, 0.404). NOT applied (nothing to correct).
+    Next: `calibrate.py verify` (torque on, no motion: table plane + overlay), then the touch test (< 5 mm), then
+    restore tip_z_min 0.006 / r_max 0.34, re-measure the wrist_roll offset (still 5.7, old arm), H4 localize --watch.
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
