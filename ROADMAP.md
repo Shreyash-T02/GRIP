@@ -224,6 +224,11 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     Collect 6 (`runs/calib_20261206_190805`, after apply): 60/60, rms 1.21 px, held-out 0.96 px (~0.83 mm), all
     PASS; corrections lift -0.39 / elbow +0.10 / wrist -0.18 deg (+/- 0.4-0.5) -> ~0: calibration confirmed.
     Camera (0.275, -0.473, 0.403) vs collect 5 (0.290, -0.464, 0.404). NOT applied (nothing to correct).
+    Collect 7 (`runs/calib_20261206_192655`, user-run repeat): 60/60, rms 1.22 px, corrections -0.38 / -0.04 / -0.11,
+    camera within 2 mm of collect 6 -> repeatable. Verify (collect 6): skeleton overlay sits on the arm; table plane
+    offset -2.9 mm (OK, < 4) but tilt 3.1 deg vs the base frame (CHECK, > 1): normal (0.032, -0.043, 0.999), i.e. the
+    table drops ~8 mm per 25 cm along +x and rises ~11 mm per 25 cm toward -y relative to the robot's base plane.
+    Base not flat on the table (clamp / cable under it), or a depth-plane bias; to resolve before the touch test.
     Next: `calibrate.py verify` (torque on, no motion: table plane + overlay), then the touch test (< 5 mm), then
     restore tip_z_min 0.006 / r_max 0.34, re-measure the wrist_roll offset (still 5.7, old arm), H4 localize --watch.
 - H4: not run.
