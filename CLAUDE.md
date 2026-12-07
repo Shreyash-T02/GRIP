@@ -40,6 +40,10 @@ laptop history up to 2026-11-28).
 - Never raise speed, torque or workspace limits in `hardware/config/cell.json`. Never replay old goal
   positions. On any fault, stop. LeRobot disables torque on disconnect, so the arm will sag: ask the person
   to support it.
+- Every real run starts with the arm folded in its rest pose (`poses.rest_down`) and parks back there
+  slowly (`grip_live/rest.py`: `leave_rest` at the start, `finish` in `finally`). Ctrl-C parks; any other
+  stop holds the arm and asks the person park / torque off. New motion scripts must do the same.
+- After any servo ID or calibration write, power-cycle the servos before anything moves.
 - Do each step only after the previous gate has passed (ROADMAP Block 1, HANDOFF 5.5):
   H0 env/link → H1 calibration check → H2 `joint_check.py` → H3 `calibrate.py` plan/collect/solve/verify/apply
   (D415 clamped, not moved after) → H4 `localize.py --watch` ruler check (≤ 5 mm) → only then grasps.

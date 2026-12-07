@@ -74,11 +74,27 @@ def plan_poses(arm: Arm, safety, visible_fn, n=30, n_cand=1500, seed=0):
 
 
 # ----------------------------------------------------------------------------------- collection
-def collect(ctrl, cam, det, mk, poses, out_dir, n_frames=3, settle=0.6, verbose=True):
-    """Visit each pose, record measured joints (mean of reads) and median corners over n_frames."""
+def collect(ctrl, cam, det, mk, poses, out_dir, n_frames=3, settle=0.6, verbose=True, hub=None):
+    """Visit each pose, record measured joints (mean of reads) and median corners over n_frames.
+    hub: detour pose when the straight path to a pose is unsafe (default: pose 0).
+    If the run stops early, the poses done so far are saved to calib_data_partial.npz."""
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     Q, C, ok = [], [], []
-    hub = poses[0]
+    hub = poses[0] if hub is None else np.r_[np.asarray(hub, float)[:5], poses[0][5:]]
+    try:
+        _visit(ctrl, cam, det, mk, poses, out_dir, n_frames, settle, verbose, hub, Q, C, ok)
+    except BaseException:
+        if Q:
+            np.savez(out_dir / "calib_data_partial.npz", q=np.array(Q), corners=np.array(C), ok=np.array(ok),
+                     K=cam.K, dist=cam.dist, size=mk["size_m"])
+            print(f"stopped after {len(Q)} poses; saved them to calib_data_partial.npz", flush=True)
+        raise
+    data = dict(q=np.array(Q), corners=np.array(C), ok=np.array(ok), K=cam.K, dist=cam.dist, size=mk["size_m"])
+    np.savez(out_dir / "calib_data.npz", **data)
+    return data
+
+
+def _visit(ctrl, cam, det, mk, poses, out_dir, n_frames, settle, verbose, hub, Q, C, ok):
     for i, q in enumerate(poses):
         if not ctrl.path_ok(q):
             if not (ctrl.path_ok(hub) and ctrl.path_ok(q, q0=hub)):
@@ -94,9 +110,6 @@ def collect(ctrl, cam, det, mk, poses, out_dir, n_frames=3, settle=0.6, verbose=
         Q.append(np.mean(qs, 0)); C.append(np.median(cs, 0) if good else np.full((4, 2), np.nan)); ok.append(good)
         cv2.imwrite(str(out_dir / f"pose_{i:02d}.jpg"), cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
         if verbose: print(f"pose {i:2d}/{len(poses)}  marker {'ok ' if good else 'MISSING'}", flush=True)
-    data = dict(q=np.array(Q), corners=np.array(C), ok=np.array(ok), K=cam.K, dist=cam.dist, size=mk["size_m"])
-    np.savez(out_dir / "calib_data.npz", **data)
-    return data
 
 
 # ----------------------------------------------------------------------------------- solver

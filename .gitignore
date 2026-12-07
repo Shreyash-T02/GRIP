@@ -46,3 +46,6 @@ hardware/runs/LIVE.json
 hardware/runs/grasp_*/live*
 hardware/runs/linktest/
 hardware/runs/laptop_sim/
+
+# config backups written by tools (cell.before_*, calib_poses.before_*)
+hardware/config/*.before_*.json

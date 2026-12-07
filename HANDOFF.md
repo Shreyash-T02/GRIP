@@ -206,6 +206,12 @@ predicted failures *before* the close and retrying raises task success.
 **Hardware.**
 - **Arm:** SO-101 follower only. There is no leader arm, so no teleoperation, so a **scripted grasp
   controller** does the grasping.
+- **Start and end at rest (2026-12-06):** `calibrate.py collect`, `localize.py` and `grasp_executor.py`
+  refuse to start unless the arm is folded in `poses.rest_down` (recorded with
+  `tools/laptop_diag/record_rest.py`). They unfold slowly to the park pose `poses.rest` (10 deg/s,
+  `robot.rest_speed_deg_s`) and park back at the end. The folded rest is outside the normal safety envelope,
+  so the rest <-> park step uses a narrow check (`rest.corridor_check`). Sim test: `hardware/tests_rest_sim.py`.
+  `joint_check.py` is the exception: it verifies the joint signs before any absolute move.
 - **D415:** fixed scene camera, RGB + depth.
 - **D435:** wrist camera on the printed mount (RGB; its depth is useless closer than ~0.2 m).
 - **Laptop:** Windows, RTX 4060 8 GB. It runs the robot, the cameras and live inference.

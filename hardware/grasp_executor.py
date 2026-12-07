@@ -11,7 +11,8 @@ Each session writes runs/grasp_<time>/ (sim: runs/sim/...):
                  (time, measured q, commanded q), labels (vision / stall / agree)
   session.json   settings + summary
   live.json, live_<cam>.jpg   current state + newest image, for watching (grip_live/live.py; sync_runs.py streams them)
-Ctrl-C stops after holding the arm; the arm is then parked at 'rest' before torque goes off.
+Real runs start with the arm folded in its rest pose and end parked back in it (grip_live/rest.py).
+Ctrl-C: the arm parks slowly. A safety stop (tracking error, voltage, ...): the arm holds and you choose park / torque off.
 """
 import argparse, json, sys, time
 from pathlib import Path
@@ -23,6 +24,7 @@ from grip_live.core import load_cfg, Controller, SafetyError  # noqa: E402
 from grip_live.grasp import Trials, PlanError, NeedReset  # noqa: E402
 from grip_live.record import Recorder  # noqa: E402
 from grip_live.live import LiveStatus  # noqa: E402
+from grip_live import rest  # noqa: E402
 import twin  # noqa: E402  (perturbation / placement samplers; pure numpy)
 
 CALIB = HW / "config" / "calib_d415.json"
@@ -115,11 +117,14 @@ def main():
                 started=time.strftime("%Y-%m-%d %H:%M:%S"), cfg=cfg, T_cam_base=T,
                 cameras={k: (c.info() if hasattr(c, "info") else {}) for k, c in rec_cams.items()}, recorded=not a.no_record)
     recs = []; n_reset = 0; rng_reset = np.random.default_rng(a.seed + 7)
+    moved, exc = False, None
     try:
         if not a.sim:
             print(f"{a.n} grasp trials at <= {cfg['robot']['max_speed_deg_s']:.0f} deg/s, {'NO' if a.no_pert else 'with'} perturbations.")
+            print("The arm starts FOLDED IN ITS REST POSE and parks back in it at the end.")
             print("Workspace clear except the cube? Hand near the power switch?")
             if wait("waiting for 'go' at the laptop", "Type 'go' to start: ").strip() != "go": sys.exit("aborted, nothing moved")
+            moved = True; rest.leave_rest(ctrl, cfg)
         if live is not None: live.set(state="running")
         i = 0
         while i < a.n:
@@ -150,14 +155,18 @@ def main():
                 live.set(state="running", phase=None, trials_done=len(recs), last_trial=line, resets=n_reset,
                          held_vision=sum(bool(r["label"]["vision_held"]) for r in recs), last_rec_ms_p99=rec.get("recording", {}).get("tick_ms_p99"))
             i += 1
+    except rest.RestRefused:
+        moved = False; raise                                          # refused before any motion: do not park
     except (KeyboardInterrupt, SafetyError) as e:
-        import traceback; traceback.print_exc(limit=4); print("stopped:", repr(e)); ctrl.hold()
+        import traceback; traceback.print_exc(limit=4); print("stopped:", repr(e)); ctrl.hold(); exc = e
         if live is not None: live.set(state="stopped", message=repr(e)[:300])
+    except BaseException as e:
+        exc = e; raise
     finally:
         try:
-            if not a.sim: ctrl.move_to(np.array(cfg["poses"]["rest"]))
-        except Exception as e:
-            print("could not park the arm:", e)
+            if moved: rest.finish(ctrl, cfg, exc)
+        except BaseException as e:
+            print("could not park the arm:", repr(e))
         L = [r["label"] for r in recs]
         summ = dict(trials=len(recs), human_resets=n_reset, held_vision=sum(bool(l["vision_held"]) for l in L),
                     agree=sum(l["agree"] for l in L), vision_none=sum(l["vision_held"] is None for l in L))

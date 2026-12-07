@@ -22,7 +22,7 @@ import cv2
 HW = Path(__file__).resolve().parent
 sys.path.insert(0, str(HW))
 from grip_live.core import load_cfg, save_cfg, Controller, CFG  # noqa: E402
-from grip_live import calib  # noqa: E402
+from grip_live import calib, rest  # noqa: E402
 
 POSES = HW / "config" / "calib_poses.json"
 RESULT = HW / "config" / "calib_d415.json"
@@ -45,11 +45,11 @@ def latest_run(sim=False):
     return runs[-1]
 
 
-def open_hw(cfg, sim, need_arm=True):
-    """-> (io, ctrl, cam). Sim: twin with injected joint-zero errors and the twin's D415."""
+def open_hw(cfg, sim, need_arm=True, start=None):
+    """-> (io, ctrl, cam). Sim: twin with injected joint-zero errors and the twin's D415 (arm placed at `start`)."""
     if sim:
         from sim_harness import make_sim_raw_io
-        io, cam = make_sim_raw_io(cfg, true_offset_deg=SIM_TRUE_OFFSET_DEG)
+        io, cam = make_sim_raw_io(cfg, true_offset_deg=SIM_TRUE_OFFSET_DEG, start=start)
         return io, Controller(io, cfg), cam
     from grip_live.io_real import RealIO, RSCamera
     c = cfg["cameras"]["d415"]
@@ -85,26 +85,38 @@ def cmd_collect(a, cfg):
     P = json.loads(POSES.read_text()); poses = np.array(P["poses_sim_rad"])
     if P["marker"] != cfg["marker"]: sys.exit("marker settings changed since `plan`; re-run plan")
     out = run_root(a.sim) / time.strftime("calib_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
-    io, ctrl, cam = open_hw(cfg, a.sim)
+    start = np.array(cfg["poses"]["rest_down"]) if a.sim and "rest_down" in cfg["poses"] else None
+    io, ctrl, cam = open_hw(cfg, a.sim, start=start)
     cfg_run = json.loads(json.dumps(cfg)); cfg_run["robot"]["max_speed_deg_s"] = min(cfg["robot"]["max_speed_deg_s"], a.speed)
     ctrl.cfg = cfg_run; ctrl.vmax = np.radians(cfg_run["robot"]["max_speed_deg_s"])
+    moved, exc = False, None
     try:
         if not a.sim:
-            print(f"The arm will visit {len(poses)} poses at <= {a.speed:.0f} deg/s (about {len(poses) * 8 // 60 + 1} min).")
+            print(f"The arm starts FOLDED IN ITS REST POSE, unfolds slowly, visits {len(poses)} poses at <= {a.speed:.0f} deg/s "
+                  f"(about {len(poses) * 8 // 60 + 1} min) and parks back in rest.")
             print("Workspace clear? Hand near the power switch? D415 clamped? Marker glued flat?")
             if input("Type 'go' to start: ").strip() != "go": sys.exit("aborted, nothing moved")
-        data = calib.collect(ctrl, cam, calib.detector(cfg["marker"]), cfg["marker"], poses, out)
+        if not a.sim or start is not None:
+            moved = True; rest.leave_rest(ctrl, cfg_run)
+        data = calib.collect(ctrl, cam, calib.detector(cfg["marker"]), cfg["marker"], poses, out,
+                             hub=np.array(cfg["poses"]["ready"]))
         rgb, dep = cam.read()
         np.save(out / "depth_last.npy", dep.astype(np.float32)); cv2.imwrite(str(out / "rgb_last.jpg"), cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
-        if not a.sim: ctrl.move_to(np.array(cfg["poses"]["ready"]))
         info = cam.info() if hasattr(cam, "info") else dict(K=cam.K.tolist(), dist=cam.dist.tolist())
         json.dump(dict(sim=a.sim, camera=info, cell=cfg, n_detected=int(data["ok"].sum()), n_poses=len(poses)),
                   open(out / "collect_info.json", "w"), indent=1)
         print(f"detected marker in {int(data['ok'].sum())}/{len(poses)} poses -> {out}")
         if data["ok"].sum() < GATES["min_poses"]:
             print("!! too few detections: is the marker on the D415-facing side? is the camera where plan assumed?")
+    except rest.RestRefused:
+        moved = False; raise                                          # refused before any motion: do not park
+    except BaseException as e:
+        exc = e; raise
     finally:
-        io.close(); cam.close()
+        try:
+            if moved: rest.finish(ctrl, cfg_run, exc, ask=not a.sim)
+        finally:
+            io.close(); cam.close()
 
 
 # ------------------------------------------------------------------------------------------------ solve

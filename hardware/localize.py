@@ -18,7 +18,7 @@ import cv2
 HW = Path(__file__).resolve().parent
 sys.path.insert(0, str(HW))
 from grip_live.core import load_cfg, Controller  # noqa: E402
-from grip_live import cube  # noqa: E402
+from grip_live import cube, rest  # noqa: E402
 
 CALIB = HW / "config" / "calib_d415.json"
 
@@ -74,10 +74,14 @@ def main():
     a = ap.parse_args(); cfg = load_cfg()
     io, ctrl, cam, T, truth = open_all(a, cfg)
     out = (HW / "runs" / ("sim" if a.sim else "")) / time.strftime("cube_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
+    moved, exc = False, None
     try:
         if ctrl is not None:
-            if not a.sim and input("Arm moves to the 'observe' pose (pans 90 deg to its left). Clear? type 'go': ").strip() != "go":
+            if not a.sim and input("Arm unfolds from its rest pose and moves to 'observe' (pans 90 deg to its left); "
+                                   "it parks back in rest at the end. Clear? type 'go': ").strip() != "go":
                 sys.exit("aborted, nothing moved")
+            if not a.sim:
+                moved = True; rest.leave_rest(ctrl, cfg)
             go_observe(ctrl, cfg)
         while True:
             det, rgb = detect_once(cam, T, cfg, io, a.frames, a.color)
@@ -98,9 +102,16 @@ def main():
             cv2.imshow("cube (q quits)", img)
             if cv2.waitKey(1000) & 0xFF == ord("q"): break
         print("wrote", out)
+    except rest.RestRefused:
+        moved = False; raise                                          # refused before any motion: do not park
+    except BaseException as e:
+        exc = e; raise
     finally:
-        if io is not None: io.close()
-        cam.close()
+        try:
+            if moved: rest.finish(ctrl, cfg, exc)
+        finally:
+            if io is not None: io.close()
+            cam.close()
 
 
 if __name__ == "__main__":
