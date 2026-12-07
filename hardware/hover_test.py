@@ -72,8 +72,13 @@ try:
         print(f"\n{name}: model gripper point at {tip[0] * 100:.1f}, {tip[1] * 100:.1f} cm, {tip[2] * 1000:.1f} mm above the base plane "
               f"(measured joints; commanded {a.hover * 1000:.0f} mm)")
         if not a.sim:
-            r_ = input(f"  measure table -> lowest gripper point, type it in mm (or Enter to skip): ").strip()
-            res[name]["ruler_mm"] = float(r_) if r_ else None
+            while True:   # accepts "40", "40mm", "4cm", "4.0 cm"; asks again on anything else
+                r_ = input("  measure table -> lowest gripper point (e.g. 38 or 3.8cm; Enter = skip): ").strip().lower().replace(" ", "")
+                try:
+                    res[name]["ruler_mm"] = (None if not r_ else float(r_[:-2]) * 10 if r_.endswith("cm")
+                                             else float(r_[:-2]) if r_.endswith("mm") else float(r_)); break
+                except ValueError:
+                    print("  not a number; type e.g. 38 (mm) or 3.8cm")
         ctrl.move_to(hi)
 except rest.RestRefused:
     moved = False; raise
