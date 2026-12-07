@@ -198,6 +198,14 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     Then: marker re-stuck (viewer all green, 37 px at 52 cm), D415 moved and re-estimated (0.378, -0.365, 44 cm up,
     tilt 52 deg), new rest_down recorded; plan re-run -> 60 poses from 145 candidates (margin 50 px), NN-ordered.
     Sim collect 60/60 + solve all PASS. Next: real collect 3 at 10 deg/s.
+    Collect 3 (`runs/calib_20261206_170447`): 47/60 detected, solve rms 1.51 px (FAIL by 0.01). Cause: the
+    single-view camera estimate was ~10 cm off, so the marker sat on the top image edge; the 3 worst poses (4 px)
+    had corners 4-5 px from the edge. Fix: `solve` drops detections < 10 px from the edge (`--edge-min`) ->
+    39 poses, rms 1.03 px, held-out 0.92 px (~0.7 mm), all PASS; offsets lift 3.1 / elbow -7.3 / wrist 1.1 deg.
+    The sim look-at camera disagrees with the real view by 50-70 px (real camera rolled ~10 deg + joint
+    corrections), so `plan --cam-model RUN` now predicts visibility with the solved real model
+    (`calib.RealModel`, matches detections to ~1 px). With the camera where it is, only ~17 poses have tip >= 8 cm
+    and a 35 px margin; tip >= 6 cm gives 60. Voltage: isolated gripper dips to 5.8 V during collect 3 (median 7.1 V).
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 

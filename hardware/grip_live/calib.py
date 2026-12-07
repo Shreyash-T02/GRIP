@@ -47,6 +47,34 @@ def to_rv_t(T):
     return Rot.from_matrix(T[:3, :3]).as_rotvec(), T[:3, 3].copy()
 
 
+class RealModel:
+    """Predicts the marker corners in the REAL camera image for a commanded pose, from a solved real run
+    (calib_result.json + calib_data.npz). Used to plan poses that are visible to the real D415: the sim twin's
+    look-at camera has no roll and the twin's arm lacks the solved joint corrections (2026-12-06: 50-70 px off)."""
+
+    def __init__(self, arm: Arm, run_dir):
+        run = Path(run_dir); R = json.loads((run / "calib_result.json").read_text()); data = np.load(run / "calib_data.npz")
+        self.arm, self.run = arm, run.name
+        self.K, self.dist = data["K"], data["dist"]; self.obj = marker_obj(R["marker_size_fit_m"])
+        self.Tcb, self.Tgm = np.array(R["T_cam_base"]), np.array(R["T_gripper_marker"])
+        self.dq = np.zeros(5); self.dq[EST_J] = np.radians([R["joint_offset_deg"][k] for k in ("shoulder_lift", "elbow_flex", "wrist_flex")])
+        self.w, self.h = 640, 480
+
+    def T_cam_marker(self, q):
+        p, Rm = self.arm.fk(np.asarray(q[:5]) + self.dq, body="gripper"); T = np.eye(4); T[:3, :3] = Rm; T[:3, 3] = p
+        return self.Tcb @ T @ self.Tgm
+
+    def predict(self, q):
+        """-> (corners 4x2 or None, side px, margin px from the image edge, view angle deg: 0 = marker faces the camera)."""
+        Tcm = self.T_cam_marker(q); t = Tcm[:3, 3]
+        if t[2] <= 0.05: return None, 0.0, -999.0, 180.0
+        ang = float(np.degrees(np.arccos(np.clip(-Tcm[:3, 2] @ t / np.linalg.norm(t), -1, 1))))
+        uv, _ = cv2.projectPoints(self.obj, cv2.Rodrigues(Tcm[:3, :3])[0], t, self.K, self.dist); c = uv.reshape(4, 2)
+        side = float(np.linalg.norm(c[0] - c[1]))
+        m = float(min(c[:, 0].min(), c[:, 1].min(), self.w - c[:, 0].max(), self.h - c[:, 1].max()))
+        return c, side, m, ang
+
+
 # ----------------------------------------------------------------------------------- pose generation
 def plan_poses(arm: Arm, safety, visible_fn, n=30, n_cand=1500, seed=0):
     """Random arm configurations that are safe (with 3 cm extra table clearance) and in which visible_fn(q6)

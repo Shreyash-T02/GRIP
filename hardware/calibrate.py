@@ -79,18 +79,25 @@ def cmd_plan(a, cfg):
         tau = np.abs(gd.qfrc_bias[dofs])
         return tau[0] <= a.lift_tau_max and tau[1] <= a.elbow_tau_max
 
+    real = calib.RealModel(garm, a.cam_model) if a.cam_model else None
+
     def visible(q6):
         if not load_ok(q6): return False
+        if real is not None:   # measured camera + marker + joint corrections from a solved real run
+            c, side, margin, ang = real.predict(q6)
+            return c is not None and side > a.side_min and margin > a.margin and ang <= a.max_view_angle
         io.set_q(q6); c = calib.detect(det, cam.read()[0], cfg["marker"]["id"])
         if c is None: return False
         side = np.linalg.norm(c[0] - c[1]); margin = min(c[:, 0].min(), c[:, 1].min(), cam.w - c[:, 0].max(), cam.h - c[:, 1].max())
         return side > a.side_min and margin > a.margin   # big enough and away from the image border (real camera pose differs)
     print(f"plan limits: tip z >= {a.z_min * 100:.0f} cm, reach <= {a.r_max * 100:.0f} cm, gravity load lift <= {a.lift_tau_max} "
           f"/ elbow <= {a.elbow_tau_max} N m, marker >= {a.side_min} px, >= {a.margin} px from the image edge")
+    print(f"visibility: {'REAL camera model from ' + real.run + f' (view angle <= {a.max_view_angle} deg)' if real else 'sim render, nominal camera'}")
     t0 = time.time()
     poses, ncand = calib.plan_poses(ctrl.arm, ctrl.safety, visible, n=a.n, n_cand=a.n_cand, seed=a.seed)
     limits = dict(z_min=a.z_min, r_max=a.r_max, lift_tau_max=a.lift_tau_max, elbow_tau_max=a.elbow_tau_max,
-                  side_min=a.side_min, margin=a.margin)
+                  side_min=a.side_min, margin=a.margin, cam_model=real.run if real else None,
+                  max_view_angle=a.max_view_angle if real else None)
     POSES.write_text(json.dumps(dict(created=time.strftime("%Y-%m-%d %H:%M:%S"), nominal_cam_pos=pos, nominal_cam_target=tgt,
                                      marker=cfg["marker"], n_candidates_visible=ncand, plan_limits=limits,
                                      poses_sim_rad=poses.round(5).tolist()), indent=1))
@@ -142,6 +149,14 @@ def cmd_collect(a, cfg):
 def cmd_solve(a, cfg):
     run = Path(a.run) if a.run else latest_run(a.sim)
     data = dict(np.load(run / "calib_data.npz"))
+    # Detections whose corners touch the image border are biased (corner refinement clipped; collect 3 on 2026-12-06:
+    # the 3 worst poses, 4 px each, all had corners 4-5 px from the edge). Drop them.
+    c = data["corners"]; W, H = cfg["cameras"]["d415"]["width"], cfg["cameras"]["d415"]["height"]
+    edge = np.minimum.reduce([c[:, :, 0].min(1), c[:, :, 1].min(1), W - c[:, :, 0].max(1), H - c[:, :, 1].max(1)])
+    near = data["ok"] & (edge < a.edge_min)
+    if near.any():
+        print(f"dropping {int(near.sum())} detections < {a.edge_min:.0f} px from the image edge: poses {np.where(near)[0].tolist()}")
+        data["ok"] = data["ok"] & ~near
     from grip_live.kin import Arm, load_model
     arm = Arm(*load_model())
     out, per_pose = calib.solve(arm, data, fit_size=True)
@@ -243,6 +258,10 @@ def main():
     g.add_argument("--elbow-tau-max", type=float, default=0.46, help="max gravity load on elbow_flex [N m]")
     g.add_argument("--side-min", type=float, default=26.0, help="min marker side in the planned image [px]")
     g.add_argument("--margin", type=float, default=50.0, help="min marker distance from the image edge [px]")
+    g.add_argument("--cam-model", default=None, help="solved REAL run dir: plan visibility with its measured camera/marker/"
+                                                     "joint corrections instead of the sim render")
+    ap.add_argument("--edge-min", type=float, default=10.0, help="solve: drop detections closer than this to the image edge [px]")
+    g.add_argument("--max-view-angle", type=float, default=60.0, help="with --cam-model: max marker tilt from the view ray [deg]")
     a = ap.parse_args(); cfg = load_cfg()
     dict(plan=cmd_plan, collect=cmd_collect, solve=cmd_solve, verify=cmd_verify, apply=cmd_apply)[a.cmd](a, cfg)
 
