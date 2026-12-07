@@ -79,7 +79,10 @@ def cmd_plan(a, cfg):
         tau = np.abs(gd.qfrc_bias[dofs])
         return tau[0] <= a.lift_tau_max and tau[1] <= a.elbow_tau_max
 
-    real = calib.RealModel(garm, a.cam_model) if a.cam_model else None
+    Tcb_over = np.array(json.loads(Path(a.cam_pose).read_text())["T_cam_base"]) if a.cam_pose else None
+    if a.cam_pose and not a.cam_model: raise SystemExit("--cam-pose needs --cam-model RUN (marker placement + joint corrections)")
+    real = calib.RealModel(garm, a.cam_model, Tcb_over) if a.cam_model else None
+    if real is not None and a.cam_pose: real.run += f" + camera from {Path(a.cam_pose).name}"
 
     def visible(q6):
         if not load_ok(q6): return False
@@ -261,6 +264,8 @@ def main():
     g.add_argument("--cam-model", default=None, help="solved REAL run dir: plan visibility with its measured camera/marker/"
                                                      "joint corrections instead of the sim render")
     ap.add_argument("--edge-min", type=float, default=10.0, help="solve: drop detections closer than this to the image edge [px]")
+    g.add_argument("--cam-pose", default=None, help="with --cam-model: JSON with T_cam_base overriding the run's camera "
+                                                    "(tools/laptop_diag/tilt_cam.json after re-aiming the D415)")
     g.add_argument("--max-view-angle", type=float, default=60.0, help="with --cam-model: max marker tilt from the view ray [deg]")
     a = ap.parse_args(); cfg = load_cfg()
     dict(plan=cmd_plan, collect=cmd_collect, solve=cmd_solve, verify=cmd_verify, apply=cmd_apply)[a.cmd](a, cfg)

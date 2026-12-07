@@ -11,7 +11,8 @@ pose in the robot base frame and shows:
   marker seen           last 30 frames                                                              target >= 80 %
 Overlay: green/red dots = marker centre of each calibration pose (visible / not), blue box = grasp area,
 cross = robot base, arrow = which way to aim. Frame turns green with ALL OK.
-Saves tilt_last.jpg every 2 s and prints one status line per second.
+Saves tilt_last.jpg and tilt_cam.json (camera pose estimate, for calibrate.py plan --cam-pose) every 2 s and prints
+one status line per second.
 Usage: python tilt_viewer.py [--run RUN_DIR] [--no-arm] [--test N]
   --no-arm  use config poses.rest_down instead of reading the joints (if the bus is busy/off)"""
 import sys, time, json, argparse
@@ -209,7 +210,11 @@ try:
                      (f"cam at {100 * cam[0]:.0f}, {100 * cam[1]:.0f}, {100 * cam[2]:.0f} cm" + ("" if up is not None else "  (no table plane)"),
                       (220, 220, 220))]
             allok = all(c_ == (0, 200, 0) for _, c_ in lines[:4])
-            if not hint and not allok: hint = ["almost: small moves"]
+            if allok: hint = []
+            elif not hint: hint = ["almost: small moves"]
+            est = dict(T_cam_base=Tcb.round(5).tolist(), cam_pos_in_base=cam.round(4).tolist(), roll_deg=round(roll, 2),
+                       calib_poses_visible=n_ok, all_ok=allok, run=rm.run, rest_q=q_rest.round(4).tolist(),
+                       time=time.strftime("%Y-%m-%d %H:%M:%S"))
         else:
             lines = [(f"marker not seen ({rate:.0f}%) - arm folded at rest? marker clean and in view?", (0, 0, 255))]; hint = []
         disp = cv2.resize(disp, (960, 720))
@@ -228,6 +233,7 @@ try:
             t_print = now; print(" | ".join(s for s, _ in lines), "|", "ALL OK" if allok else " ; ".join(hint), flush=True)
         if now - t_save > 2:
             t_save = now; cv2.imwrite(str(HERE / "tilt_last.jpg"), disp)
+            if hist: (HERE / "tilt_cam.json").write_text(json.dumps(est, indent=1))   # used by calibrate.py plan --cam-pose
         if root:
             ph = tk.PhotoImage(data=cv2.imencode(".ppm", disp)[1].tobytes()); lab.configure(image=ph); lab.image = ph; root.update()
 finally:

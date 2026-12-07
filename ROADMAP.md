@@ -206,6 +206,10 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     corrections), so `plan --cam-model RUN` now predicts visibility with the solved real model
     (`calib.RealModel`, matches detections to ~1 px). With the camera where it is, only ~17 poses have tip >= 8 cm
     and a 35 px margin; tip >= 6 cm gives 60. Voltage: isolated gripper dips to 5.8 V during collect 3 (median 7.1 V).
+    Instead the D415 was re-aimed with `tools/laptop_diag/tilt_viewer.py` (live camera pose from the marker at rest;
+    agrees with the collect-3 solve to ~1.5 cm): ALL OK, 246 calib poses visible (was 11), roll +2.3 deg (was -8.7),
+    grasp area in view. Collect 4 planned with `plan --cam-model runs/calib_20261206_170447 --cam-pose tilt_cam.json`:
+    60 poses from 205 candidates (tip >= 8 cm, 50 px margin); sim path check 60/60, parks OK.
 - H4: not run.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 

@@ -35,16 +35,17 @@
     "d415": {
       "serial": "916512061966",
       "nominal_pos": [
-        0.267,
-        -0.407,
-        0.425
+        0.262,
+        -0.477,
+        0.422
       ],
       "nominal_target": [
-        0.115,
-        -0.097,
+        0.176,
+        0.033,
         0.0
       ],
-      "_doc_nominal_20261206c": "From calibrate.py solve of collect 3 (runs/calib_20261206_170447, 39 poses after dropping 8 edge detections, PASS): camera at (0.267, -0.407, 0.425) in the base frame, tilt ~48 deg, rolled ~10 deg, optical axis hits the table at (0.115, -0.097). The single-view estimate below was ~10 cm off (marker on the top image edge in collect 3). The sim look-at camera has no roll, so plan with --cam-model RUN for the real view.",
+      "_doc_nominal_20261206d": "D415 re-aimed with tools/laptop_diag/tilt_viewer.py (ALL OK: 246 calib poses visible, roll +2.3 deg, grasp area 129 px inside): live estimate from the marker at rest + collect-3 marker placement/joint corrections: camera at (0.262, -0.477, 0.422), tilt 39 deg, optical axis hits the table at (0.176, 0.033). Full pose in tilt_cam.json (not committed); collect 4 planned with --cam-model runs/calib_20261206_170447 --cam-pose tilt_cam.json.",
+      "_doc_nominal_20261206c": "(superseded) From calibrate.py solve of collect 3 (runs/calib_20261206_170447, 39 poses after dropping 8 edge detections, PASS): camera at (0.267, -0.407, 0.425) in the base frame, tilt ~48 deg, rolled ~10 deg, optical axis hits the table at (0.115, -0.097). The single-view estimate below was ~10 cm off (marker on the top image edge in collect 3). The sim look-at camera has no roll, so plan with --cam-model RUN for the real view.",
       "_doc_nominal_20261206b": "(superseded) Camera moved again 2026-12-06 (after collect 2):cam_from_marker.py at the new rest pose (marker 30/30, PnP 0.17 px): camera at (0.378, -0.365) in the base frame, 44.3 cm above the table plane (FK z 0.395), tilt 52 deg, optical axis hits the table at (0.147, -0.106). viewer.py all green (marker 37 px at 52 cm). Supersedes the values below.",
       "_doc_nominal_20261206": "Earlier 2026-12-06 spot (superseded):laptop_diag/cam_from_marker.py at rest (marker 30/30 frames, PnP 0.14 px): camera at (0.288, -0.385) in the base frame, 41.4 cm above the table plane (FK z 0.38), tilt down 47 deg, optical axis hits the table at x 0.229 on the centre line. viewer.py all green (marker 39 px at 49 cm). Supersedes the 2026-12-01 values below.",
       "_doc_nominal": "2026-12-01 final D415 spot. Estimated from one marker view (arm FK + ArUco PnP + depth table plane: 42 cm above table, tilt 42 deg); tape said 20.5 fwd / 52 right / 42 up (+-3 cm) but depth puts the marker 54 cm away, which matches this estimate. Used by calibrate.py plan only; calibrate.py solve measures the real pose.",
