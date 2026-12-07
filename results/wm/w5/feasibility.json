@@ -1,0 +1,92 @@
+[
+ {
+  "B": 1,
+  "L": 48,
+  "remat": "none",
+  "train": "all",
+  "ok": false,
+  "err": "OOM"
+ },
+ {
+  "B": 1,
+  "L": 48,
+  "remat": "nothing_saveable",
+  "train": "all",
+  "bootstrap_rows": 0,
+  "ok": true,
+  "peak_GB": 6.21,
+  "compile_s": 43.0,
+  "step_s": 0.584,
+  "frames_per_s": 82.2,
+  "loss": 0.008156274445354939
+ },
+ {
+  "B": 2,
+  "L": 48,
+  "remat": "nothing_saveable",
+  "train": "all",
+  "bootstrap_rows": 0,
+  "ok": true,
+  "peak_GB": 7.1,
+  "compile_s": 48.4,
+  "step_s": 0.94,
+  "frames_per_s": 102.1,
+  "loss": 0.009800725616514683
+ },
+ {
+  "B": 4,
+  "L": 48,
+  "remat": "nothing_saveable",
+  "train": "all",
+  "ok": false,
+  "err": "OOM"
+ },
+ {
+  "B": 8,
+  "L": 48,
+  "remat": "nothing_saveable",
+  "train": "all",
+  "ok": false,
+  "err": "OOM"
+ },
+ {
+  "B": 12,
+  "L": 48,
+  "remat": "nothing_saveable",
+  "train": "all",
+  "ok": false,
+  "err": "OOM"
+ },
+ {
+  "B": 4,
+  "L": 48,
+  "remat": "dots_with_no_batch_dims_saveable",
+  "train": "all",
+  "ok": false,
+  "err": "OOM"
+ },
+ {
+  "B": 8,
+  "L": 48,
+  "remat": "dots_with_no_batch_dims_saveable",
+  "train": "all",
+  "ok": false,
+  "err": "OOM"
+ },
+ {
+  "B": 4,
+  "L": 48,
+  "remat": "none",
+  "train": "4",
+  "ok": false,
+  "err": "OOM"
+ },
+ {
+  "B": 8,
+  "L": 48,
+  "remat": "nothing_saveable",
+  "train": "4",
+  "ok": false,
+  "err": "OOM"
+ }
+]
