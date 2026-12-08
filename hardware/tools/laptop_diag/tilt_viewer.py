@@ -131,7 +131,7 @@ def table_up(dep):
         A, B, C = P[rng.choice(len(P), 3, replace=False)]; n = np.cross(B - A, C - A); nn = np.linalg.norm(n)
         if nn < 1e-6: continue
         n /= nn; n = -n if n[1] > 0 else n
-        if -n[1] < 0.35: continue
+        if -n[1] < 0.35 or n[2] > 0: continue          # table: up in the image AND towards the camera (not the bed side)
         inl = np.abs((P - A) @ n) < 0.01
         if inl.sum() > best[0]: best = (inl.sum(), inl)
     if best[1] is None or best[0] < 150: return None
@@ -146,8 +146,18 @@ def cam_from_marker(uv, up):
         Tcm = np.eye(4); Tcm[:3, :3] = cv2.Rodrigues(rv)[0]; Tcm[:3, 3] = t.ravel()
         Tcb = Tcm @ np.linalg.inv(Tbm_rest)
         score = np.degrees(np.arccos(np.clip(Tcb[:3, 2] @ up, -1, 1))) if up is not None else float(e)
-        if best is None or score < best[0]: best = (score, Tcb)
-    return best[1], best[0]
+        if best is None or score < best[0]: best = (score, Tcb, Tcm)
+    score, Tcb, Tcm = best
+    if up is not None:
+        # 2026-12-08: one 36 mm marker seen steeply gives a poor PnP ROTATION (camera estimated 28 cm below the
+        # table, roll -30 deg) while its TRANSLATION stays good. Tilt/roll come from the depth table plane instead:
+        # rotate minimally so the base z axis equals the table normal, keep the marker centre where PnP put it.
+        a_, b_ = Tcb[:3, 2], np.asarray(up, float); v = np.cross(a_, b_); s, c = np.linalg.norm(v), float(a_ @ b_)
+        if s > 1e-9:
+            Rc = Rot.from_rotvec(v / s * np.arctan2(s, c)).as_matrix()
+            R2 = Rc @ Tcb[:3, :3]; T2 = np.eye(4); T2[:3, :3] = R2
+            T2[:3, 3] = Tcm[:3, 3] - R2 @ Tbm_rest[:3, 3]; Tcb = T2
+    return Tcb, score
 
 
 def col(ok, warn=False): return (0, 200, 0) if ok else ((0, 200, 255) if warn else (0, 0, 255))
