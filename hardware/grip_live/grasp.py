@@ -52,6 +52,14 @@ def hover_pose(arm, q_pre, tgt, dh=None):
     return q if np.linalg.norm(goal - arm.fk(q)[0]) < 3e-3 else None
 
 
+def grasp_tip_min(cfg):
+    """Lowest planned fixed-jaw tip height for grasp / place = safety.tip_z_min + grasp.tip_margin_m (3 mm). Real arm
+    2026-12-08 (roll_check): planned at tip_z_min + 1 mm = 7 mm, the arm sagged ~2 mm to 5 mm, and from there every
+    move (lift, park) was refused by the tip_z_min check on the path start; torque had to go off by hand. 3 mm keeps
+    a ~2 mm sag above the limit."""
+    return cfg["safety"]["tip_z_min"] + float(cfg.get("grasp", {}).get("tip_margin_m", 0.003))
+
+
 def wrap(a):
     return (a + np.pi) % (2 * np.pi) - np.pi
 
@@ -133,7 +141,7 @@ class Trials:
         det = self.det
         if det is None or not det.ok: raise NeedReset(f"cube not found / not ok: {None if det is None else det.why}")
         rec["det"] = det.as_dict()
-        zmin = self.cfg["safety"]["tip_z_min"] + 0.001
+        zmin = grasp_tip_min(self.cfg)
         # 1) nominal grasp picks which of the four cube-yaw representatives to use; 2) the perturbation is applied in
         # THAT grasp frame: dx along the closing axis (towards the fixed jaw = +), dy across it, dz up, dyaw about z.
         # If the perturbed grasp is not reachable/safe, a new perturbation is drawn (logged as n_redraw).
@@ -207,7 +215,7 @@ class Trials:
             (x, y), yaw = self.sample_place(self.rng)
             try:
                 p = plan_grasp(self.ctrl, np.array([x, y, self.edge / 2 + 0.003]), yaw, self.io.read(),
-                               self.cfg["safety"]["tip_z_min"] + 0.001)
+                               grasp_tip_min(self.cfg))
                 break
             except PlanError:
                 continue

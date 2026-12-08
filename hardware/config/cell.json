@@ -113,6 +113,8 @@
   },
   "grasp": {
     "_doc": "grip_live/grasp.py label thresholds. Vision: object pixels 8 mm..edge above the table near the cube's spot after the lift (sim: held <= 191, not held >= 418). Stall: gripper (sim rad) at end of hold above grip_empty_max = something in the jaws; TUNE ON HARDWARE (sim jaws close fully either way).",
+    "tip_margin_m": 0.003,
+    "_doc_tip_margin": "grasp/place tip height = safety.tip_z_min + this (9 mm). 2026-12-08: at +1 mm the real arm sagged ~2 mm below tip_z_min and could not lift or park (path start refused). User chose this over relaxing the safety check.",
     "table_px_min": 300,
     "held_px_max": 250,
     "label_radius_m": 0.12,

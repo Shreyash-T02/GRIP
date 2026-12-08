@@ -22,7 +22,7 @@ HW = Path(__file__).resolve().parent
 sys.path.insert(0, str(HW))
 from grip_live.core import load_cfg, Controller  # noqa: E402
 from grip_live import rest  # noqa: E402
-from grip_live.grasp import plan_grasp, PlanError, GRIP_OPEN, GRIP_CLOSED  # noqa: E402
+from grip_live.grasp import plan_grasp, grasp_tip_min, PlanError, GRIP_OPEN, GRIP_CLOSED  # noqa: E402
 import localize as L  # noqa: E402
 
 
@@ -45,7 +45,7 @@ def main():
     io, ctrl, cam, T, truth = L.open_all(a, cfg)
     if a.sim and a.true_roll:
         io.off[4] = np.radians(a.true_roll); io.set_q(np.array(cfg["poses"]["ready"]))
-    arm = ctrl.arm; edge = L.edge_of(cfg); zmin = cfg["safety"]["tip_z_min"] + 0.001
+    arm = ctrl.arm; edge = L.edge_of(cfg); zmin = max(grasp_tip_min(cfg), 0.015)   # straddle at mid-cube: the arm holds here while you square the cube and sags (2026-12-08: 7 -> 3 mm)
     out = HW / "runs" / ("sim" if a.sim else "") / time.strftime("roll_%Y%m%d_%H%M%S.json"); out.parent.mkdir(parents=True, exist_ok=True)
     res = dict(offset_deg_now=cfg["jointmap"]["offset_deg"][4], rounds=[], sim=a.sim, true_roll=a.true_roll)
     moved, exc = False, None

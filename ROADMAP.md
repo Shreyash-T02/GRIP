@@ -322,6 +322,12 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   sagged park pose), 8 perturbed sim grasps held 6 (fails: dx -20 / dyaw +42, and dx -3 dy -3 dz +3), vision
   label = truth 7/8; roll_check sim +3 -> +2.7; trim test OK. Next: gripper cable reseat (you), roll_check.py on the
   real arm (first real run of the pan trim), then H5.
+  roll_check real 2026-12-08: tries 1-2 cube out of reach (r 33 / 31 cm; now waits at observe). Try 3 at the C mark:
+  pan trim worked (pan error 0.0 at the cube; lift/elbow/wrist/roll 0.3/0.8/1.1/1.7 deg), jaw yaw -16.3 vs planned
+  -18.0. Then STOPPED: planned tip 7 mm (tip_z_min + 1), the arm sagged to 5 mm (3 mm after the hold), so the lift
+  and the park were refused (path start below tip_z_min); torque off with the user holding the arm. No roll value.
+  Fix (user chose option 2, safety check unchanged): grasp.tip_margin_m 0.003 -> grasp/place tip >= 9 mm;
+  roll_check straddles at 15 mm. Sim: 8 grasps held 6 (same as before), roll_check +3 -> +3.0, rest tests PASS.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
