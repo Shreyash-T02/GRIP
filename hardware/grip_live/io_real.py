@@ -112,6 +112,17 @@ class RealIO:
     def read(self):
         deg, g = self.read_raw(); return self.jm.to_sim(deg, g)
 
+    def range_why(self, q6):
+        """None if every arm joint target lies inside its servo's calibrated range, else the reason. Outside it the
+        servo stops at its position limit and LeRobot clamps every command (2026-12-08: observe pan past the limit)."""
+        deg, _ = self.jm.to_real(q6)
+        for m, v in zip(ARM, deg):
+            c = self.robot.bus.calibration[m]; mid = (c.range_min + c.range_max) / 2
+            lo, hi = (c.range_min - mid) * 360 / 4095, (c.range_max - mid) * 360 / 4095
+            if not lo - 0.5 <= v <= hi + 0.5:
+                return f"{m} target {v:.1f} deg outside the servo's calibrated range [{lo:.1f}, {hi:.1f}]"
+        return None
+
     def write(self, q6):
         deg, g = self.jm.to_real(q6); self.write_raw(deg, g)
 

@@ -91,10 +91,12 @@ class Controller:
         """None if the straight path from the current (or given) pose to q6 is safe, else the reason (str)."""
         q0 = self.io.read() if q0 is None else np.asarray(q0)
         path = min_jerk(q0, np.asarray(q6, float), 40)
+        rw = getattr(self.io, "range_why", None)
         for k, w in enumerate(path):
             try: self.safety.check(w)
             except SafetyError as e:
                 return f"{'START pose' if k == 0 else f'waypoint {k}/40'}: {e}"
+        if rw is not None and rw(path[-1]): return f"end pose: {rw(path[-1])}"
         return None
 
     def move_to(self, q6, duration=None, settle_tol=np.radians(2.5), settle_s=1.5, log=None):
@@ -105,6 +107,8 @@ class Controller:
         traj = min_jerk(q0, q6, n)
         if self.check_safety:
             for w in traj[:: max(1, n // 20)].tolist() + [q6]: self.safety.check(w)   # whole path first
+            rw = getattr(self.io, "range_why", None)
+            if rw is not None and rw(q6): raise SafetyError(rw(q6))                  # servo limits (real arm)
         trk = np.radians(self.cfg["safety"]["max_track_err_deg"])
         try:
             for w in traj:

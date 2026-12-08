@@ -75,7 +75,7 @@
     "max_track_err_deg": 20.0
   },
   "poses": {
-    "_doc": "sim radians, 5 arm joints + gripper. observe = ready panned 90 deg to the robot's left, away from the D415 (right side): arm occludes none of the workspace for cube localization (sim/test_cube.py)",
+    "_doc": "sim radians, 5 arm joints + gripper. observe = ready panned 90 deg to the robot's left, away from the D415 (right side): arm occludes none of the workspace for cube localization (sim/test_cube.py). 2026-12-08: observe pan -90 -> -78 deg: with the new arm's pan offset (18.6) -90 sim = -108.6 lerobot deg, past the pan servo's calibrated limit (range_min 1269 = -101.1 deg = -82.5 sim); the servo sat at ~-81 and LeRobot clamped every command. -78 leaves 4.5 deg margin; the arm stays at the image's left edge (H4 overlay).",
     "rest": [
       0.0,
       -1.55,
@@ -93,7 +93,7 @@
       1.2
     ],
     "observe": [
-      -1.571,
+      -1.3614,
       -1.2,
       1.2,
       0.6,

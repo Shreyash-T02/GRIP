@@ -66,6 +66,29 @@ def detect_once(cam, T, cfg, io, n_frames, color):
     return det, frames[-1][0]
 
 
+class _Window:
+    """Live overlay in a Tk window; q or closing the window quits."""
+    def __init__(self):
+        import tkinter as tk
+        self.tk, self.open = tk, True
+        self.root = tk.Tk(); self.root.title("cube (q or close the window to quit)")
+        self.lab = tk.Label(self.root); self.lab.pack()
+        self.root.protocol("WM_DELETE_WINDOW", self._close); self.root.bind("q", lambda e: self._close())
+
+    def _close(self):
+        self.open = False
+
+    def show(self, bgr, wait_s):
+        """Shows the image, keeps the window responsive for wait_s seconds; False once the user quit."""
+        if not self.open: return False
+        ph = self.tk.PhotoImage(data=cv2.imencode(".ppm", bgr)[1].tobytes()); self.lab.configure(image=ph); self.lab.image = ph
+        t_end = time.time() + wait_s
+        while time.time() < t_end and self.open:
+            self.root.update(); time.sleep(0.03)
+        if not self.open: self.root.destroy()
+        return self.open
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sim", action="store_true"); ap.add_argument("--seed", type=int, default=0)
@@ -77,7 +100,7 @@ def main():
     cfg["robot"]["max_speed_deg_s"] = min(cfg["robot"]["max_speed_deg_s"], a.speed)   # Controller reads it at init
     io, ctrl, cam, T, truth = open_all(a, cfg)
     out = (HW / "runs" / ("sim" if a.sim else "")) / time.strftime("cube_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
-    moved, exc = False, None
+    moved, exc, win = False, None, None
     try:
         if ctrl is not None:
             if not a.sim and input("Arm unfolds from its rest pose and moves to 'observe' (pans 90 deg to its left); "
@@ -102,8 +125,8 @@ def main():
                 print(f"sim truth x {cx * 1000:.1f} y {cy * 1000:.1f} yaw {np.degrees(cyaw):+.1f} -> error {rec['err_xy_mm']:.1f} mm, {np.degrees(abs(dy)):.1f} deg")
             with open(out / "det.json", "a") as f: f.write(json.dumps(rec) + "\n")
             if not a.watch: break
-            cv2.imshow("cube (q quits)", img)
-            if cv2.waitKey(1000) & 0xFF == ord("q"): break
+            if win is None: win = _Window()          # Tk: this laptop's OpenCV build has no GUI (imshow fails)
+            if not win.show(img, 1.0): break
         print("wrote", out)
     except rest.RestRefused:
         moved = False; raise                                          # refused before any motion: do not park
