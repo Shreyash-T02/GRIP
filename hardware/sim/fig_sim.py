@@ -1,6 +1,6 @@
 """Report figure for Appendix 'Learned-Policy Rollouts in Simulation': four ACT closes from the MuJoCo twin.
 
-  MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/fig_sim.py   # -> report/final/figs/fig_sim_examples.pdf
+  MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/fig_sim.py   # -> results/figures/fig_sim_examples.pdf
 
 Rows: a held grasp, a clear miss, a false positive the geometry oracle gets right, one it gets wrong (decided at
 contact). Columns: 3D view at t_p, the two GRIP inputs at t_p (wrist, scene), 3D view 1.3 s after the close.
@@ -18,7 +18,7 @@ import twin  # noqa: E402
 from grip_live.kin import Arm  # noqa: E402
 
 ROOT = Path.home() / "grip"; RES = ROOT / "results/v2/sim_policy"; ROLL = ROOT / "datasets/sim_policy/rollouts"
-OUT = ROOT / "report/final/figs/fig_sim_examples.pdf"
+OUT = ROOT / "results/figures/fig_sim_examples.pdf"; OUT.parent.mkdir(parents=True, exist_ok=True)
 ROWS = [("act100_c20000_s2_e004_k0", "Held, predicted held"),
         ("act100_c20000_s2_e010_k0", "Miss, predicted fail"),
         ("act100_c20000_s2_e114_k0", "False positive,\nvisible in geometry"),

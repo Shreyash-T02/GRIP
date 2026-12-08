@@ -1,9 +1,0 @@
-{
-  "session_id": "ef81a4ffdaa04340a2faa80a98ce38f8",
-  "state": "stopped",
-  "pose_number": 0,
-  "accepted": false,
-  "heartbeat": 1795850996.379467,
-  "error": "voltage outside 6.5\u20137.8 V: {'shoulder_pan': 72, 'shoulder_lift': 73, 'elbow_flex': 73, 'wrist_flex': 73, 'wrist_roll': 62}",
-  "torque_off": true
-}

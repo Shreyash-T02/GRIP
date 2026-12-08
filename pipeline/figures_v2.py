@@ -1,4 +1,4 @@
-"""Figures for the final report (round v2). python -I pipeline/figures_v2.py -> report/figs_v2/*.pdf + *.png
+"""Figures for the final report (round v2). python -I pipeline/figures_v2.py -> results/figures/*.pdf + *.png
 
 Palette: reference categorical order (blue, orange, aqua) + neutral gray for baselines; text in text inks.
 """
@@ -12,7 +12,7 @@ from sklearn.metrics import roc_curve, roc_auc_score
 sys.path.insert(0, str(Path(__file__).parent))
 import train_v2 as T
 
-ROOT = Path.home() / "grip"; RES = ROOT / "results" / "v2"; OUT = ROOT / "report" / "figs_v2"
+ROOT = Path.home() / "grip"; RES = ROOT / "results" / "v2"; OUT = ROOT / "results" / "figures"; OUT.mkdir(parents=True, exist_ok=True)
 INK, INK2, GRID, BASE = "#191919", "#666666", "#e6e6e6", "#9c9c9c"
 C = {"tmv": "#257de0", "logreg_mv": "#f47230", "logreg_mid": "#00b894"}
 NAME = {"tmv": "Temporal multi-view (ours)", "logreg_mv": "Multi-view LogReg", "logreg_mid": "Midterm LogReg (causal)",

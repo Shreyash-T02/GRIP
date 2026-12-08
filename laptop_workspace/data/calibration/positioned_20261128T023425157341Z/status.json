@@ -1,9 +1,0 @@
-{
-  "session_id": "a941ae7e34d5451ebed0f15cd0a315d4",
-  "state": "stopped",
-  "pose_number": 0,
-  "accepted": false,
-  "heartbeat": 1795833287.5116317,
-  "error": "Failed to open RealSenseCamera(916512061966).Run `lerobot-find-cameras realsense` to find available cameras.",
-  "torque_off": null
-}

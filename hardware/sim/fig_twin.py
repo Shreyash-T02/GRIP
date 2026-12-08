@@ -1,6 +1,6 @@
 """Report figure: the MuJoCo twin of the GRIP-Live cell, rendered from a free 3D camera.
 
-  MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/fig_twin.py   -> report/final/figs/fig_twin.pdf
+  MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/fig_twin.py   -> results/figures/fig_twin.pdf
 
 Left: overview of the cell (SO-101 follower, cube, scene camera D415 marked) at the start of a trial.
 Right: close-ups of two scripted grasps (twin.grasp_trial, the controller the hardware pipeline mirrors) at the end
@@ -70,8 +70,8 @@ def main():
             if row == 0: a.set_title(PHASES[j], fontsize=10)
             if j == 0: a.text(0.03, 0.05, f"{name}: {'held' if held else 'not held'}", transform=a.transAxes, fontsize=8, color="w",
                               bbox=dict(facecolor="k", alpha=0.6, pad=2))
-    out = ROOT / "report/final/figs/fig_twin.pdf"
-    fig.savefig(out, bbox_inches="tight"); fig.savefig(out.with_suffix(".png"), dpi=75, bbox_inches="tight"); print("wrote", out)
+    out = ROOT / "results/figures/fig_twin.pdf"
+    out.parent.mkdir(parents=True, exist_ok=True); fig.savefig(out, bbox_inches="tight"); fig.savefig(out.with_suffix(".png"), dpi=75, bbox_inches="tight"); print("wrote", out)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,0 @@
-{
-  "session_id": "9b31f064d0db40fb9091b7c8a5a73484",
-  "state": "stopped",
-  "pose_number": 0,
-  "accepted": false,
-  "heartbeat": 1795837533.3916676,
-  "error": "Startup worsens model joint limit: {'shoulder_lift': {'actual_deg': -103.86813186813187, 'min_deg': -103.80439560439561, 'max_deg': 95.94725274725315}}; all_arm_degrees=[20.52747252747253, -103.86813186813187, 96.61538461538461, 73.71428571428571, -0.3956043956043956]",
-  "torque_off": true
-}

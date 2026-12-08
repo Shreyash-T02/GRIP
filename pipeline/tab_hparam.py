@@ -1,10 +1,10 @@
-"""Write report/final/tab_hparam.tex from results/v2/addendum2 (dev grid marginals, top configs, nested result)."""
+"""Write results/figures/tab_hparam.tex from results/v2/addendum2 (dev grid marginals, top configs, nested result)."""
 import json
 from pathlib import Path
 import pandas as pd
 
 R = Path.home() / "grip" / "results" / "v2" / "addendum2"
-OUT = Path.home() / "grip" / "report" / "final" / "tab_hparam.tex"
+OUT = Path.home() / "grip" / "results" / "figures" / "tab_hparam.tex"; OUT.parent.mkdir(parents=True, exist_ok=True)
 dev = pd.read_csv(R / "dev_scores.csv"); ns = json.load(open(R / "nested_summary.json"))
 KEYS = ["d", "layers", "dropout", "lr"]
 t = dev.groupby(KEYS).dev_auc.mean().reset_index().sort_values("dev_auc", ascending=False).reset_index(drop=True)

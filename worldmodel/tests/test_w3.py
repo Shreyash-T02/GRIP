@@ -93,7 +93,8 @@ class TestGuard(unittest.TestCase):
     def test_internal_needs_registered_hash(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t) / "x.py"; p.write_text("print(1)\n")
-            with self.assertRaises(SystemExit): guard.require_registered({"actS"}, HERE / "imagine.py", )  # noqa
+            guard.require_registered({"actS"}, HERE / "imagine.py")                   # registered (amendment 3)
+            with self.assertRaises(SystemExit): guard.require_registered({"actS"}, HERE / "fig_wm.py")   # not registered
             # a script outside the repo can never be registered
             with self.assertRaises(Exception): guard.require_registered({"actS"}, p)
 

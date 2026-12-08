@@ -1,4 +1,4 @@
-"""Automated checks for the v2 offline study (ROADMAP T2-T7). Plain Python, no pytest needed.
+"""Automated checks for the v2 offline study (checks T2-T7). Plain Python, no pytest needed.
 
   ~/lerobot-env/bin/python tests/run_tests.py                  # checks ~/grip
   ~/lerobot-env/bin/python tests/run_tests.py --root DIR/grip  # checks a reproduction clone (repro/reproduce.sh)
@@ -12,7 +12,7 @@
   T5 metrics    AUROC / AUPRC / Brier / balanced accuracy vs sklearn and by hand; bootstrap CI sane and paired
                 diff of a model with itself = 0; ECE by hand
   T6 controls   shuffled-label runs ~ chance; constant model has bacc 0.5
-  T7 reported   the numbers quoted in HANDOFF.md / the report equal the result files
+  T7 reported   the numbers quoted in the report equal the result files
 Exit code 0 only if every check passes.
 """
 import argparse, hashlib, json, os, sys

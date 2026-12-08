@@ -206,7 +206,7 @@ def main():
     RUNS.mkdir(exist_ok=True); state = load_state()
     t0 = time.time(); r = subprocess.run(["ssh", *opts, a.host, "true"], capture_output=True, text=True)
     if r.returncode != 0:
-        sys.exit(f"cannot reach the server without a password ({r.stderr.strip()[:200]}). Set up an SSH key first (see hardware/WORKFLOW.md).")
+        sys.exit(f"cannot reach the server without a password ({r.stderr.strip()[:200]}). Set up an SSH key for the server first.")
     print(f"server reachable (first login {time.time() - t0:.1f} s; from now on the connections stay open)")
     if a.selftest: selftest(a.host, opts); return
     bulk, kick, live = Bulk(a.host, opts), threading.Event(), None

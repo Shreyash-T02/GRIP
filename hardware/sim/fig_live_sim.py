@@ -1,7 +1,7 @@
 """Report figure for Appendix 'GRIP-Live': two scripted grasp trials of the hardware pipeline run in the MuJoCo twin.
 
   hardware/.venv-lr/bin/python -I hardware/sim/fig_live_sim.py SESSION_DIR HELD_IDX FAIL_IDX
-  -> report/final/figs/fig_live_sim.pdf
+  -> results/figures/fig_live_sim.pdf
 
 Rows: scene camera (D415) and wrist camera (D435) of a held trial, then of a failed (perturbed) trial.
 Columns: the last frame of each controller phase (hover, pregrasp, descend, close, lift, hold).
@@ -47,7 +47,7 @@ def main():
                f"stall {'held' if lab['stall_held'] else 'not held'}  |  sim truth: {held}")
         ax[row0, 0].annotate(txt, (0, 1.02 if row0 else 1.22), xycoords="axes fraction", fontsize=10, ha="left", va="bottom")
     plt.tight_layout(h_pad=1.6)
-    out = ROOT / "report/final/figs/fig_live_sim.pdf"; fig.savefig(out, bbox_inches="tight"); fig.savefig(out.with_suffix(".png"), dpi=80, bbox_inches="tight")
+    out = ROOT / "results/figures/fig_live_sim.pdf"; out.parent.mkdir(parents=True, exist_ok=True); fig.savefig(out, bbox_inches="tight"); fig.savefig(out.with_suffix(".png"), dpi=80, bbox_inches="tight")
     print("wrote", out)
 
 

@@ -1,4 +1,4 @@
-"""W0 feasibility spike for Part B (worldmodel/PLAN.md): Visionary on Alkatt closes. Runs in Visionary's own env.
+"""W0 feasibility spike for the world-model study: Visionary on Alkatt closes. Runs in Visionary's own env.
 
   JAX_PLATFORMS=cpu nice ~/ext/visionary/.venv/bin/python -I worldmodel/w0_spike.py worldmodel/cache/w0_clips.npz \
       --out worldmodel/cache/w0            # CPU works (slow); on GPU drop JAX_PLATFORMS

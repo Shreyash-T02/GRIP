@@ -1,6 +1,6 @@
 """Report figure for the world-model section: real vs imagined future (zero-shot Visionary, interim K=1 run).
 
-  hardware/.venv-lr/bin/python -I worldmodel/fig_wm.py [RUN=zs_real_k1]   -> report/final/figs/fig_wm_examples.pdf
+  hardware/.venv-lr/bin/python -I worldmodel/fig_wm.py [RUN=zs_real_k1]   -> results/figures/fig_wm_examples.pdf
 Two closes picked at random (seed 467) among held and not-held closes. Rows per close: real and imagined
 top camera. Columns: the frame at t_p, then future steps +0.4 ... +2.0 s.
 """
@@ -37,5 +37,5 @@ for b, aid in enumerate(picks):
 for j, t in enumerate(["$t_p$"] + [f"+{0.2 * (k + 1):.1f} s" for k in steps]): ax[0, j].set_title(t, fontsize=10)
 for a in ax.ravel(): a.set_xticks([]); a.set_yticks([])
 plt.subplots_adjust(wspace=0.03, hspace=0.06)
-out = ROOT / "report/final/figs/fig_wm_examples.pdf"; fig.savefig(out, bbox_inches="tight"); fig.savefig(out.with_suffix(".png"), dpi=70, bbox_inches="tight")
+out = ROOT / "results/figures/fig_wm_examples.pdf"; out.parent.mkdir(parents=True, exist_ok=True); fig.savefig(out, bbox_inches="tight"); fig.savefig(out.with_suffix(".png"), dpi=70, bbox_inches="tight")
 print("wrote", out, picks)

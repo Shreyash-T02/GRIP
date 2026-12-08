@@ -1,9 +1,0 @@
-{
-  "session_id": "2dfbcc795d7143ef9226d58ba6c9543b",
-  "state": "stopped",
-  "pose_number": 0,
-  "accepted": false,
-  "heartbeat": 1795836215.059771,
-  "error": "Current rest differs from saved rest; refresh the read-only rest reference",
-  "torque_off": true
-}

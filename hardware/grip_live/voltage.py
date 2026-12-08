@@ -3,7 +3,7 @@
 Why not a plain threshold: wrist_roll (ID 5) reports isolated 6.2-6.4 V samples while the other servos read
 7.2-7.3 V, with torque off and zero current. In 15k logged samples every low value was a single sample that
 cleared within ~2 ms, and the gripper (downstream on the power chain) read normal in the same sync read, so it
-is a sensing glitch, not a rail drop (laptop_workspace/docs/voltage-dip-investigation.md). A one-sample cutoff
+is a sensing glitch, not a rail drop. A one-sample cutoff
 stops every run; lowering the cutoff would also hide real sags. This guard aborts on:
 
   1. supply sag    median over all servos < low_v                        (immediate)

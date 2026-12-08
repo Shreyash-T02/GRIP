@@ -1,6 +1,0 @@
-# Windows laptop environment. Install CUDA torch/torchvision first from the cu126 index.
-lerobot[core-scripts,feetech,intelrealsense]==0.6.1
-torch==2.11.0+cu126
-torchvision==0.26.0+cu126
-torchcodec==0.11.1
--r repos/grip/hardware/requirements-laptop.txt

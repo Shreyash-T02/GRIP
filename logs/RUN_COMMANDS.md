@@ -28,9 +28,7 @@ Env: `source ~/lerobot-env/bin/activate; cd ~/grip; export CUDA_VISIBLE_DEVICES=
 | error review | `nice -n 10 python -I pipeline/error_review.py serve` (tmux grip_midterm:label, 127.0.0.1:8765) -> runs/core/error_review.{jsonl,csv,md} | started 21:3x; owner reviewing 30 clips |
 | export | `nice -n 10 python -I pipeline/export_core.py` -> exports/core/ (rerun after error review) | first bundle 21:3x |
 | error review draft | Claude pass in runs/core/claude_draft/ at owner request; owner answers in runs/core/error_review.* unchanged | done; owner to verify |
-| report draft | ~/grip/report/grip_midterm_draft.tex + zip; not compiled, no pdflatex on server | draft written; owner to review |
 
-# Tue Nov  3 10:17:35 PM PST 2026 rebuilt report/grip_midterm_draft.zip to include exports/core as grip_core_export/
 
 ## Final report — labeling round v2 (started 2026-11-20)
 # midterm label log backed up: backups/label_log_midterm_final.jsonl (sha256 cca96f23...), labels_final.csv sha256 26b8f50e...
@@ -56,7 +54,7 @@ tmux new-session -d -s grip_final -n train "cd ~/grip && CUDA_VISIBLE_DEVICES=0 
 python -I pipeline/train_v2.py metrics    # results/v2/{metrics,gold,paired}.csv
 # exploratory label-source ablation -> results/v2/exploratory/ (label_source_ablation.csv); train_v2.py run ... --labels gripper|vision
 python -I pipeline/error_analysis_v2.py   # -> results/v2/errors/
-python -I pipeline/figures_v2.py          # -> report/figs_v2/*.pdf|png (main, horizon, ablation, roc_calibration, label_audit, errors)
+python -I pipeline/figures_v2.py          # -> results/figures/*.pdf|png (main, horizon, ablation, roc_calibration, label_audit, errors)
 tmux ... python -I pipeline/attempt_detector.py; python -I pipeline/extras_v2.py all   # addendum A1-A7 -> results/v2/addendum/
 
 # Final report additions (2026-12-02)
@@ -66,7 +64,7 @@ python -I pipeline/hparam_v2.py nested    # per-fold selection on dev AUROC -> r
 python -I pipeline/hparam_v2.py summary   # -> results/v2/addendum2/{dev_table,dev_marginals}.csv, nested_summary.json
 # Manual error analysis round 2 (sampling rule in the script docstring, committed before viewing)
 python -I pipeline/error_round2.py        # -> results/v2/errors_round2/{key,sample}.csv + blind sheets; blind_notes.csv = categories written before joining key.csv; analysis.csv = joined
-# Report: report/final/main.tex (+ main.bib, figs/, tab_hparam.tex); compile in the course Overleaf template (pdfLaTeX + BibTeX)
+# Report figures and tables: results/figures/ (written by the figure scripts below); the report itself is submitted separately.
 
 ## Addendum 3: ACT policy rollouts in sim (2026-12-03; protocol splits/protocol_v2_addendum3.json, committed cbadbe1 before running)
 ```

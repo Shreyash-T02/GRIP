@@ -1,8 +1,0 @@
-{
-  "joint": "wrist_flex",
-  "passed": false,
-  "samples": [],
-  "error": "Start outside calibration",
-  "torque_off_verified": true,
-  "settings_restored": true
-}

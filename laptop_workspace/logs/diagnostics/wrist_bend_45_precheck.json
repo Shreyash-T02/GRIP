@@ -1,8 +1,0 @@
-{
-  "start": 2796,
-  "target": 2284,
-  "delta_ticks": -512,
-  "voltage_V": 7.3,
-  "min_predicted_tip_height_cm": 6.929566803260795,
-  "note": "Nominal model clearance only; user must keep physical sweep clear and support other joints."
-}
