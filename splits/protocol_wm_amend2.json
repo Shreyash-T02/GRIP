@@ -1,0 +1,15 @@
+{
+ "id": "GRIP-WM-PROTOCOL amendment 2 (Part B, W5 metric fix)",
+ "status": "REGISTERED (owner-approved 2026-12-07); committed before the restarted fine-tune run",
+ "written": "2026-12-07 18:00:05 PST",
+ "amends": "splits/protocol_wm_amend1.json",
+ "issue": "w5_finetune.py fed decoder images in [0, 1] to the AlexNet LPIPS, which expects [-1, 1] (Visionary converts with x*2-1 in scripts/train_tokenizer.py). Checkpoint choice and the act19 gate would have used a miscalibrated LPIPS instead of the 'LPIPS (AlexNet)' the protocol names.",
+ "found": "while writing the W3 video-metric script, at step 500 of 6000 of run1.",
+ "what_had_been_seen": "only the step-0 (zero-shot) validation under the wrong scale (select 0.1035, gate half 0.1142) and training losses. No fine-tuned checkpoint had been validated, so nothing about the fine-tune's effect on LPIPS was known when the run was stopped.",
+ "action": "run stopped (kept as ~/ext/ckpt/w5/run1_aborted_lpips01 and logs/wm/w5_run1_aborted_lpips01.log, not used for anything); LPIPS inputs now scaled 2x-1; run restarted from the pretrained weights with otherwise identical settings and seeds.",
+ "unchanged": "everything else in amendment 1 (data, recipe, LR, batch, steps, validation clips, select/gate split, gate rule).",
+ "launch_command": "CUDA_VISIBLE_DEVICES=0,1 XLA_PYTHON_CLIENT_PREALLOCATE=false nice ~/ext/visionary/.venv/bin/python -I worldmodel/w5_finetune.py --out ~/ext/ckpt/w5/run1 --batch 4 --steps 6000",
+ "script_sha256": {
+  "worldmodel/w5_finetune.py": "5fb71129ea43fdf8ff7dd28d345c9cdefc45bb2d8c065720ba34c66de595bfdb"
+ }
+}

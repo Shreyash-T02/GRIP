@@ -128,7 +128,8 @@ def main():
                            method=DynamicsModel.generate_rollout)
         return denormalize_latents(gen, dyn.latent_mean, dyn.latent_std)
     roll = jax.jit(roll)
-    lp = LPIPS("alexnet"); lpips = jax.jit(lambda x, y: lp(x, y).reshape(-1))
+    lp = LPIPS("alexnet")                     # AlexNet LPIPS takes images in [-1, 1]; the decoder gives [0, 1]
+    lpips = jax.jit(lambda x, y: lp(2 * x - 1, 2 * y - 1).reshape(-1))     # (as Visionary scripts/train_tokenizer.py)
 
     def validate(step):
         key = jax.random.key(1234); mse = []
