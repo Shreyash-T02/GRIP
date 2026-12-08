@@ -12,11 +12,11 @@
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 % Use the course ICML 2021 style if its files are in the project; otherwise fall back to a plain two-column
 % layout with the same macros, so the report always compiles.
-\IfFileExists{icml2021.sty}{\usepackage[accepted]{icml2021}\newcommand{\bibstyle}{icml2021}}{%
+\IfFileExists{icml2021.sty}{\usepackage[accepted]{icml2021}\newcommand{\gripbibstyle}{icml2021}}{%
   \usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}
   \usepackage[round,authoryear]{natbib}
   \usepackage{times}
-  \newcommand{\bibstyle}{plainnat}
+  \newcommand{\gripbibstyle}{plainnat}
   \newcommand{\icmltitle}[1]{{\centering\LARGE\bfseries #1\par}\vskip 0.15in}
   \newenvironment{icmlauthorlist}{\begin{center}\large}{\end{center}}
   \newcommand{\icmlauthor}[2]{#1}
@@ -220,7 +220,7 @@ Grasp-outcome prediction from policy rollouts went from chance at the midterm to
 \textbf{AI use.} We used Claude (Anthropic) as a coding and writing assistant: it wrote most of the data, labeling, training and evaluation code under our direction, and it drafted this report. The first-pass manual error categories were assigned by the assistant from extracted video frames, following the blind protocol above, and were then checked by the author. Study design decisions, pre-registrations and final checks of all numbers and text were done by the author, who takes responsibility for the content. % TODO(owner): confirm.
 
 \bibliography{main}
-\bibliographystyle{\bibstyle}
+\bibliographystyle{\gripbibstyle}
 
 \clearpage
 \appendix
