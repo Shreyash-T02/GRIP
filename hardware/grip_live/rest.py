@@ -151,6 +151,13 @@ def finish(ctrl, cfg, exc=None, ask=True):
     fault = exc is not None and not isinstance(exc, KeyboardInterrupt)
     if fault:
         ctrl.hold()
+        if isinstance(exc, ConnectionError) or "status packet" in str(exc).lower():
+            # 2026-12-07: all servos stopped answering mid-move and came back rebooted (goal == present, torque off):
+            # they are LIMP, nothing can hold or park them, and a park "succeeds" without moving anything.
+            print(f"\n!! stopped by: {exc!r}\n   LOST CONTACT with the servos: they may have rebooted and be LIMP."
+                  "\n   Support the arm now. Not parking. Fold it into rest by hand, check power/cables, then rerun.",
+                  flush=True)
+            return
         print(f"\n!! stopped by: {exc!r}\n   the arm is HOLDING its position.", flush=True)
         if not ask or not sys.stdin or not sys.stdin.isatty():
             print("   (no prompt available: not parking; torque goes off now - support the arm)"); return

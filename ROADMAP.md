@@ -279,7 +279,11 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
       8. commit run npz/json (no images), docs, cleanup commands (15 min)
     Next: `calibrate.py verify` (torque on, no motion: table plane + overlay), then the touch test (< 5 mm), then
     restore tip_z_min 0.006 / r_max 0.34, re-measure the wrist_roll offset (still 5.7, old arm), H4 localize --watch.
-- H4: not run.
+- H3 ACCEPTED 2026-12-08 (user): evidence = calib held-out 0.88 px (~0.75 mm), collects 6/7 corrections ~0,
+  hover within 2 mm, touch geometry ~2.5 mm rms with a fitted marking offset. Still open before H5: servo power
+  reset (supply/connectors), intermittent pan undershoot at +y, restore tip_z_min 0.006 / r_max 0.34 (user's call),
+  wrist_roll offset re-measure. rest.finish now says LIMP (not HOLDING) when the bus is lost and does not park.
+- H4: localize.py got --speed (default 10 deg/s; observe path from park sim-checked). Not run on hardware yet.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)

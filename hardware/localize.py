@@ -6,6 +6,7 @@ Prerequisites: calibrate.py apply done (config/calib_d415.json), cube edge in co
   python localize.py --no-arm        # arm not connected / already out of view (e.g. just checking the camera)
   python localize.py --watch         # repeat every second with a live window (move the cube around; q quits)
   python localize.py --sim           # twin: random cube, reports the error against ground truth
+  --speed 10 (default): arm speed cap in deg/s
 
 Writes runs/cube_<time>/{overlay.jpg, det.json} (sim: runs/sim/...). The detection is only trusted if 'ok'
 (top face size and height match the cube); grasp code must refuse otherwise.
@@ -70,8 +71,10 @@ def main():
     ap.add_argument("--sim", action="store_true"); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-arm", action="store_true"); ap.add_argument("--watch", action="store_true")
     ap.add_argument("--frames", type=int, default=5)
+    ap.add_argument("--speed", type=float, default=10.0, help="max joint speed deg/s (capped by robot.max_speed_deg_s)")
     ap.add_argument("--color", type=int, nargs="*", help="optional HSV gate: h_lo h_hi [s_min v_min] (OpenCV hue 0-180)")
     a = ap.parse_args(); cfg = load_cfg()
+    cfg["robot"]["max_speed_deg_s"] = min(cfg["robot"]["max_speed_deg_s"], a.speed)   # Controller reads it at init
     io, ctrl, cam, T, truth = open_all(a, cfg)
     out = (HW / "runs" / ("sim" if a.sim else "")) / time.strftime("cube_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
     moved, exc = False, None
