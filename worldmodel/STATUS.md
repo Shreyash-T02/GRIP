@@ -60,3 +60,10 @@ Old list:
 3. Summarize the sweep (best shift / context / steps), show the grids to the owner.
 4. Next: owner decision on the W0 verdict (fine-tune W5 earlier? metric?), then the W1 adapter + tests, the W2 pre-registration
    (`splits/protocol_wm.json`). See PLAN.md section 5.
+
+## 2026-12-07 evening: W5 + W3 interim (course report)
+- W5 fine-tune (amend. 1, 2 = LPIPS [-1,1] fix, 5 = stopped at step 4850): act19 LPIPS best at step 500 (0.124 vs 0.125 zero-shot), worse at every later check (0.193 at 4500) -> gate declared FAILED; zero-shot WM used.
+- W3 scripts registered (amend. 3; C3 dropped). Interim run (amend. 4, 6): zero-shot WM, K=1, real actions (+ zero-action control).
+  Results (results/wm/w3/interim_k1.json): M1 0.788, M4 0.774, M2 0.779, M3 0.775, C1 0.986; M3-M4 +0.001 [-0.051, 0.058]; M2-M1 -0.009 [-0.051, 0.035]; C1-M1 +0.198 [0.131, 0.280].
+  Imagined frames: DINOv2 dist to real future 0.28-0.34 vs copy-last-frame 0.02-0.21; LPIPS 0.13 -> 0.21; real scene change separates outcomes (AUROC 0.76), imagined change does not (0.40). 4.0 s per close (K=1, 2 cams).
+- NEXT: full registered W3 (K=4, zs only since the gate failed; real/zero/shuffle; shuffled-label control): bash worldmodel/run_w3.sh "zs" (move cache/imag/zs_*_k1 aside first; they are already renamed).
