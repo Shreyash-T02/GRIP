@@ -1,0 +1,155 @@
+{
+ "name": "M3_zs_real_k1",
+ "model": "M3",
+ "imag": "zs_real_k1",
+ "shuffle_labels": false,
+ "n": 1400,
+ "hp": {
+  "h": 128,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "wd": 0.01,
+  "bs": 64,
+  "max_ep": 200,
+  "patience": 20
+ },
+ "seeds": 3,
+ "seconds": 28.5,
+ "log": [
+  {
+   "model": "M3",
+   "fold": 0,
+   "seed": 0,
+   "best_val_bce": 0.9605,
+   "epochs": 22,
+   "n_train": 894,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 0,
+   "seed": 1,
+   "best_val_bce": 0.9989,
+   "epochs": 21,
+   "n_train": 894,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 0,
+   "seed": 2,
+   "best_val_bce": 1.111,
+   "epochs": 21,
+   "n_train": 894,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 1,
+   "seed": 0,
+   "best_val_bce": 1.8639,
+   "epochs": 21,
+   "n_train": 899,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 1,
+   "seed": 1,
+   "best_val_bce": 1.9042,
+   "epochs": 21,
+   "n_train": 899,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 1,
+   "seed": 2,
+   "best_val_bce": 1.9815,
+   "epochs": 21,
+   "n_train": 899,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 2,
+   "seed": 0,
+   "best_val_bce": 1.382,
+   "epochs": 21,
+   "n_train": 874,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 2,
+   "seed": 1,
+   "best_val_bce": 1.2672,
+   "epochs": 21,
+   "n_train": 874,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 2,
+   "seed": 2,
+   "best_val_bce": 1.2933,
+   "epochs": 21,
+   "n_train": 874,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 3,
+   "seed": 0,
+   "best_val_bce": 0.8459,
+   "epochs": 21,
+   "n_train": 897,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 3,
+   "seed": 1,
+   "best_val_bce": 0.933,
+   "epochs": 22,
+   "n_train": 897,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 3,
+   "seed": 2,
+   "best_val_bce": 0.9064,
+   "epochs": 22,
+   "n_train": 897,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 4,
+   "seed": 0,
+   "best_val_bce": 1.5695,
+   "epochs": 21,
+   "n_train": 905,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 4,
+   "seed": 1,
+   "best_val_bce": 1.9874,
+   "epochs": 21,
+   "n_train": 905,
+   "params": 891393
+  },
+  {
+   "model": "M3",
+   "fold": 4,
+   "seed": 2,
+   "best_val_bce": 1.5045,
+   "epochs": 21,
+   "n_train": 905,
+   "params": 891393
+  }
+ ]
+}

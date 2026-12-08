@@ -1,0 +1,19 @@
+{
+ "name": "M0",
+ "model": "M0",
+ "imag": "",
+ "shuffle_labels": false,
+ "n": 1400,
+ "hp": {
+  "h": 128,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "wd": 0.01,
+  "bs": 64,
+  "max_ep": 200,
+  "patience": 20
+ },
+ "seeds": 3,
+ "seconds": 1.6,
+ "log": []
+}
