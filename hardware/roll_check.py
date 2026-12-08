@@ -22,7 +22,7 @@ HW = Path(__file__).resolve().parent
 sys.path.insert(0, str(HW))
 from grip_live.core import load_cfg, Controller  # noqa: E402
 from grip_live import rest  # noqa: E402
-from grip_live.grasp import plan_grasp, GRIP_OPEN, GRIP_CLOSED  # noqa: E402
+from grip_live.grasp import plan_grasp, PlanError, GRIP_OPEN, GRIP_CLOSED  # noqa: E402
 import localize as L  # noqa: E402
 
 
@@ -68,9 +68,17 @@ def main():
             moved = True; rest.leave_rest(ctrl, cfg)
         L.go_observe(ctrl, cfg)
         for k in range(a.rounds):
-            det = detect()
-            print(f"round {k + 1}: cube x {det.x * 1000:.1f} y {det.y * 1000:.1f} yaw {np.degrees(det.yaw):+.1f}")
-            p = plan_grasp(ctrl, np.array([det.x, det.y, det.z]), det.yaw, io.read(), zmin)
+            for _try in range(5):                                       # arm waits at 'observe' while the cube is moved
+                det = detect(); r = np.hypot(det.x, det.y)
+                print(f"round {k + 1}: cube x {det.x * 1000:.1f} y {det.y * 1000:.1f} (r {r * 100:.1f} cm) yaw {np.degrees(det.yaw):+.1f}")
+                try:
+                    p = plan_grasp(ctrl, np.array([det.x, det.y, det.z]), det.yaw, io.read(), zmin); break
+                except PlanError as e:
+                    print(f"   no grasp for this cube spot ({e})")
+                    if a.sim or input("   Move the cube closer: ~15-20 cm in front of the base. The arm stays at 'observe'. "
+                                      "Enter to look again, 'q' to stop and park: ").strip() == "q": raise
+            else:
+                raise PlanError("no reachable cube spot in 5 tries")
             goto(p["q_hover"]); ctrl.move_to(np.r_[p["q_pre"][:5], GRIP_CLOSED], duration=0.8)
             ctrl.move_to(p["q_pre"], duration=0.5)
             ctrl.move_to(p["q_grasp"], duration=1.5)
