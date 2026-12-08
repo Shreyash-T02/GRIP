@@ -169,25 +169,16 @@ Shuffled training labels & 0.497 & -- \\
 
 \textbf{Ablations} (Table~\ref{tab:abl}). The wrist view carries almost all of the signal: alone it gives 0.928, and without it the model drops to 0.696. DINOv2 beats ResNet-18 slightly. Proprioception and temporal history add nothing measurable at $h=0.5$\,s: a single frame is as good as eight. The learning curve is flat above 50\% of the training groups. Shuffled labels give chance, so the pipeline does not leak.
 
-\textbf{Prediction horizon} (Figure~\ref{fig:horizon}). \auc{} falls smoothly from 0.953 at $h=0.25$\,s to 0.834 at $h=2$\,s. At $h=2$\,s the multi-view LogReg catches up with the transformer (0.847), but the midterm recipe stays near 0.72 at every horizon.
-
-\begin{figure}[t]
-\begin{center}
-\centerline{\includegraphics[width=0.9\columnwidth]{figs/fig_horizon.pdf}}
-\caption{\auc{} vs.\ prediction lead time $h$ (bands: 95\% group-bootstrap CI). $h=2$\,s is closest to the midterm setting.}
-\label{fig:horizon}
-\end{center}
-\vskip -0.35in
-\end{figure}
+\textbf{Prediction horizon} (Appendix Figure~\ref{fig:horizon}). \auc{} falls smoothly from 0.953 at $h=0.25$\,s to 0.834 at $h=2$\,s. At $h=2$\,s the multi-view LogReg catches up with the transformer (0.847), but the midterm recipe stays near 0.72 at every horizon.
 
 \textbf{Dev-set hyperparameter search.}\label{sec:hparam} \input{tab_hparam.tex}
 
-\textbf{Calibration and robustness.} The positive-class weight makes raw probabilities over-confident (ECE 0.138). Platt scaling \citep{platt1999} fit only on the dev split lowers ECE to 0.039 (0.060 on real attempts) without changing \auc{}. With 20\% of training labels flipped at random, the transformer keeps 0.936 \auc{}, while the multi-view LogReg drops to 0.798. This robustness to label noise is the clearest advantage of the transformer over the linear model. Training on human labels instead of automatic labels for the same 346 clips gives similar test scores on real attempts (0.79 vs.\ 0.85), so the automatic labels cost no accuracy. To check that the model does not just copy the vision labeler, which also uses the wrist camera, we trained on gripper-rule labels only: real-attempt \auc{} is 0.80 (0.83 for wrist-only), so the result does not depend on a shared camera.
+\textbf{Calibration and robustness} (Appendix~\ref{app:add}). Platt scaling lowers ECE from 0.138 to 0.039 without changing \auc{}. With 20\% of training labels flipped, the transformer keeps 0.936. Training on gripper-rule labels only still gives 0.80 on real attempts, so the model does not just copy the wrist-based vision labeler.
 
 \input{sec_worldmodel.tex}
 
 \section{Discussion}\label{sec:disc}
-\textbf{Manual error analysis of the final model.} Before looking at any clip, we fixed a random sample (seed 4672) of 15 false positives and 10 false negatives of the transformer at threshold 0.5, plus 5 true positives and 5 true negatives, out of 175 FP / 15 FN overall. For each, we viewed the wrist and top frames from $t_p-1$\,s to $t_{\text{close}}+1.5$\,s with the label and prediction hidden, wrote down the outcome we saw and a category, and only then joined the key (Table~\ref{tab:err}, Figure~\ref{fig:err}).
+\textbf{Manual error analysis of the final model.} Before looking at any clip, we fixed a random sample (seed 4672) of 15 false positives and 10 false negatives of the transformer at threshold 0.5, plus 5 true positives and 5 true negatives, out of 175 FP / 15 FN overall. For each, we viewed the wrist and top frames from $t_p-1$\,s to $t_{\text{close}}+1.5$\,s with the label and prediction hidden, wrote down the outcome we saw and a category, and only then joined the key (Table~\ref{tab:err}, Appendix Figure~\ref{fig:err}).
 
 \begin{table}[t]
 \caption{Second-round manual error analysis (random sample, categories assigned blind to label and prediction).}
@@ -209,15 +200,6 @@ Ambiguous & 1 & -- \\
 \vskip -0.2in
 \end{table}
 
-\begin{figure}[t]
-\begin{center}
-\centerline{\includegraphics[width=\columnwidth]{figs/fig_error_examples.pdf}}
-\caption{Wrist-camera frames of four sampled errors. Column 2 is the last input frame. Row 1: cube centred at $t_p$ but squeezed out at the close. Row 2: the cube is still ahead of the fingertips when the gripper closes. Row 3: a confident miss. Row 4: a rotated cube that the fingers align and hold, scored low.}
-\label{fig:err}
-\end{center}
-\vskip -0.35in
-\end{figure}
-
 Three patterns emerge. \emph{(1) Most false positives are not visible at $t_p$.} In 9 of 15, the cube sits between the fingers 0.5\,s before the close and is squeezed out as the fingers close. These are mostly ACT rollouts with off-centre or rotated cubes. Much of the outcome is decided by contact after the prediction time. Shorter horizons help only a little (0.953 at 0.25\,s), and touch or force sensing would likely help \citep{calandra2017}. A simulation check qualifies this, though (Appendix~\ref{app:simpol}). On closes from an ACT policy in a MuJoCo twin, with physics-truth labels, 43 of the transformer's 73 false positives (59\%) were predictable from the \emph{exact} cube pose relative to the jaws at $t_p$ (an oracle reaches \auc{} 0.93 vs.\ 0.85 for GRIP). So part of what looks like an unpredictable slip may be fine geometry that frozen global image features do not resolve. \emph{(2) The wrist view has a depth ambiguity.} In two early-close errors, the cube looks centred but is still ahead of the fingertips. The three confident misses (up to $p=0.97$) show cubes just beside the finger, where a single 2D view is ambiguous. Occlusion saliency (Appendix, Figure~\ref{fig:sal}) confirms that the model attends to the cube in the finger gap. \emph{(3) False negatives are mostly a threshold problem.} 9 of 10 are clean grasps that we would call easy, scored 0.14--0.49, and 6 of 10 are SmolVLA rollouts, so the decision threshold is not well placed. After Platt scaling, a threshold chosen on dev data would fix many of them. Only 1 of 34 clear clips looks like a label error (the label says held, but no cube is visible after the close). This agrees with the 0.983 label accuracy and suggests that label noise no longer limits the model, unlike at the midterm.
 
 \textbf{Performance vs.\ expectations.} We expected that better labels and a wrist view would help. We did not expect the jump to be this large, or that a linear model on the same features would get within 0.025 \auc{}. The headline number is optimistic, though. Many eligible closes happen far from the cube and are easy to reject. On closes that an attempt detector (trained on dev human labels) calls real attempts, the transformer scores 0.822 and the multi-view LogReg 0.819. We regard 0.82--0.85 as the honest number for real grasp attempts. Generalization across policies is good (ACT$\rightarrow$SmolVLA 0.86, SmolVLA$\rightarrow$ACT 0.90). Training only on unseen positions and testing on seen ones drops to 0.84, while LogReg keeps 0.92, so neither model is better in every split.
@@ -227,7 +209,7 @@ Three patterns emerge. \emph{(1) Most false positives are not visible at $t_p$.}
 \section{Conclusion}
 Grasp-outcome prediction from policy rollouts went from chance at the midterm to 0.94 \auc{} (0.85 on real attempts, 0.91 on untouched external data). What changed most was the data, not the model. Validated automatic labels made 10$\times$ more training examples usable. The wrist camera and frozen DINOv2 features made the outcome visible. With these, even a linear model does well. The transformer adds a small, consistent gain and clear robustness to label noise. The remaining errors are mostly slips that happen at contact, after the last input frame. A simulation study suggests that a part of them is still predictable from precise pre-close geometry, which our frozen features miss. The proposal's world-model idea did not pay off yet: imagined futures from a pre-trained SO-101 world model carried no outcome information, because the model does not imagine the lift that real future frames show; a perfect world model would raise fixed-camera \auc{} from 0.79 to 0.99, so better world models, not the idea, are the bottleneck. We also learned that careful evaluation (grouped folds, pre-registration, a one-shot label holdout, an untouched external test) changed our conclusions more than once: it exposed easy negatives inflating the headline, and a label drift at the midterm.
 
-\textbf{Code and data.} All code, frozen splits, labels, pre-registrations, result files and the exact command for every number: \url{https://github.com/Shreyash-T02/GRIP} (\texttt{logs/RUN\_COMMANDS.md}; a clean-clone rerun reproduces all v2 numbers bit-exactly). Raw videos are the public Alkatt datasets \citep{alkatt}, downloaded by \texttt{pipeline/download\_sources.py}. % TODO(owner): make the repository public (or share it with course staff) before submitting.
+\textbf{Code and data.} All code, frozen splits, labels, pre-registrations, result files and the exact command for every number: \url{https://github.com/Shreyash-T02/GRIP} (\texttt{logs/RUN\_COMMANDS.md}; the world-model study is on branch \texttt{wm/w0}, folder \texttt{worldmodel/}; a clean-clone rerun reproduces all v2 numbers bit-exactly). Raw videos are the public Alkatt datasets \citep{alkatt}, downloaded by \texttt{pipeline/download\_sources.py}. % TODO(owner): make the repository public (or share it with course staff) before submitting.
 
 \textbf{AI use.} We used Claude (Anthropic) as a coding and writing assistant: it wrote most of the data, labeling, training and evaluation code under our direction, and it drafted this report. The first-pass manual error categories were assigned by the assistant from extracted video frames, following the blind protocol above, and were then checked by the author. Study design decisions, pre-registrations and final checks of all numbers and text were done by the author, who takes responsibility for the content. % TODO(owner): confirm.
 
@@ -236,7 +218,36 @@ Grasp-outcome prediction from policy rollouts went from chance at the midterm to
 
 \clearpage
 \appendix
-\section{Additional Results}
+\section{Additional Results}\label{app:add}
+\textbf{Calibration and robustness.} The positive-class weight makes raw probabilities over-confident (ECE 0.138). Platt scaling \citep{platt1999} fit only on the dev split lowers ECE to 0.039 (0.060 on real attempts) without changing \auc{}. With 20\% of training labels flipped at random, the transformer keeps 0.936 \auc{}, while the multi-view LogReg drops to 0.798. This robustness to label noise is the clearest advantage of the transformer over the linear model. Training on human labels instead of automatic labels for the same 346 clips gives similar test scores on real attempts (0.79 vs.\ 0.85), so the automatic labels cost no accuracy. To check that the model does not just copy the vision labeler, which also uses the wrist camera, we trained on gripper-rule labels only: real-attempt \auc{} is 0.80 (0.83 for wrist-only), so the result does not depend on a shared camera.
+
+\begin{figure}[h]
+\begin{center}
+\centerline{\includegraphics[width=0.9\columnwidth]{figs/fig_horizon.pdf}}
+\caption{\auc{} vs.\ prediction lead time $h$ (bands: 95\% group-bootstrap CI). $h=2$\,s is closest to the midterm setting.}
+\label{fig:horizon}
+\end{center}
+\vskip -0.35in
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+\centerline{\includegraphics[width=\columnwidth]{figs/fig_error_examples.pdf}}
+\caption{Wrist-camera frames of four sampled errors. Column 2 is the last input frame. Row 1: cube centred at $t_p$ but squeezed out at the close. Row 2: the cube is still ahead of the fingertips when the gripper closes. Row 3: a confident miss. Row 4: a rotated cube that the fingers align and hold, scored low.}
+\label{fig:err}
+\end{center}
+\vskip -0.35in
+\end{figure}
+
+\begin{figure*}[t]
+\begin{center}
+\centerline{\includegraphics[width=0.92\textwidth]{figs/fig_wm_examples.pdf}}
+\caption{Real vs.\ imagined future (top camera, zero-shot Visionary, one random held and one random not-held close). In the held close, the real arm lifts the cube and swings it toward the bowl within 2\,s; the imagined arm stays near its pose at $t_p$. The imagined future looks the same whether the grasp will hold or not, so it carries no outcome information.}
+\label{fig:wm}
+\end{center}
+\vskip -0.25in
+\end{figure*}
+
 
 \begin{figure}[h]
 \begin{center}

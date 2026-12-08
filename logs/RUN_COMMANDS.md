@@ -89,3 +89,24 @@ Watch live: DISPLAY=:3 MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/si
 
 ### Report figure: sim examples (Appendix app:simpol)
     MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/fig_sim.py
+
+## Part B: world-model study (report Section "Do imagined futures help?"; branch wm/w0, protocol splits/protocol_wm*.json)
+```
+# W5 fine-tune on external sets only (gate failed; amendments 1, 2, 5)
+CUDA_VISIBLE_DEVICES=0,1 XLA_PYTHON_CLIENT_PREALLOCATE=false ~/ext/visionary/.venv/bin/python -I worldmodel/w5_data.py
+CUDA_VISIBLE_DEVICES=0,1 XLA_PYTHON_CLIENT_PREALLOCATE=false ~/ext/visionary/.venv/bin/python -I worldmodel/w5_finetune.py --out ~/ext/ckpt/w5/run1 --batch 4 --steps 6000
+# W3 interim (amendments 4, 6): real-frame features, zero-shot imagination K=1 (real and zero actions), features, LPIPS, evaluators
+hardware/.venv-lr/bin/python -I worldmodel/wm_features.py real
+for c in real zero; do for g in 0 1; do CUDA_VISIBLE_DEVICES=$g ~/ext/visionary/.venv/bin/python -I worldmodel/imagine.py --wm zs --cond $c --K 1 --shard $g/2 & done; wait; mv worldmodel/cache/imag/zs_$c worldmodel/cache/imag/zs_${c}_k1; done
+for r in zs_real_k1 zs_zero_k1; do hardware/.venv-lr/bin/python -I worldmodel/wm_features.py imag --run $r; ~/ext/visionary/.venv/bin/python -I worldmodel/video_metrics.py --run $r; done
+for m in M0 M1 M4 C1; do hardware/.venv-lr/bin/python -I worldmodel/evaluate.py run --model $m; done
+hardware/.venv-lr/bin/python -I worldmodel/evaluate.py run --model M3 --imag zs_real_k1
+hardware/.venv-lr/bin/python -I worldmodel/evaluate.py run --model M2 --imag zs_real_k1
+hardware/.venv-lr/bin/python -I worldmodel/evaluate.py run --model M3 --imag zs_zero_k1
+hardware/.venv-lr/bin/python -I worldmodel/interim_report.py --wms zs        # -> results/wm/w3/interim_k1.json (all numbers in the section)
+hardware/.venv-lr/bin/python -I worldmodel/fig_wm.py zs_real_k1               # world-model example figure
+# simulation figures (GRIP-Live appendix)
+MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/sim/fig_twin.py
+MUJOCO_GL=egl hardware/.venv-lr/bin/python -I hardware/grasp_executor.py --sim --n 3 --sim-wrist --no-live --seed 0
+hardware/.venv-lr/bin/python -I hardware/sim/fig_live_sim.py hardware/runs/sim/grasp_20261207_203403 1 2
+```
