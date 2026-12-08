@@ -234,6 +234,11 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     gap measured by ruler) to tell real tilt from depth bias.
     Hover run 1 (2026-12-07): stopped at FRONT by a ruler-input parse error ("4cm"), fault path held + parked OK;
     FRONT model height 37.2 mm from measured joints (commanded 40), ruler ~40 mm. Input fixed (accepts mm or cm).
+    Hover run 2 (2026-12-07, runs/hover_20261207_175338.json): ruler FRONT 40 / LEFT 38 / RIGHT 40 mm (commanded 40).
+    Ruler minus FRONT: LEFT -2.0, RIGHT 0.0; level-table prediction -5.3 / -1.9, depth-tilt-real prediction -10.5 /
+    +0.8 -> the table is level vs the base (RSS 14.5 vs 73 mm^2); the 3.1 deg verify tilt is a D415 depth-plane bias.
+    No shim. Real tip landed within 2 mm of the commanded 40 mm at all 3 spots; the measured-joint model reads 2-6 mm
+    low (37.8 / 32.4 / 35.9), worst at LEFT. Ruler resolution ~1 mm. Gripper dipped to 5.8 V once (known).
     Next session plan (est. ~3-3.5 h, +30 min if the base must be re-levelled):
       1. hover_test.py re-run, 3 ruler readings (10 min) -> level: depth bias, go on / tilt: shim base, collect +
          solve + apply + verify (30 min)
