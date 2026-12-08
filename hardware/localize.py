@@ -54,11 +54,14 @@ def open_all(a, cfg):
     return io, (Controller(io, cfg) if io else None), cam, np.array(json.loads(CALIB.read_text())["T_cam_base"]), None
 
 
-def detect_once(cam, T, cfg, io, n_frames, color):
+def detect_once(cam, T, cfg, io, n_frames, color, save=None):
     frames = []
     for _ in range(n_frames):
         frames.append(cam.read()); time.sleep(0.0 if getattr(io, "simulated", False) else 0.04)
     q5 = io.read()[:5] if io is not None else None
+    if save is not None:
+        np.savez_compressed(save, rgb=np.stack([f[0] for f in frames]), depth=np.stack([f[1] for f in frames]),
+                            K=cam.K, T=T, q5=np.zeros(0) if q5 is None else q5)
     from grip_live.kin import Arm, load_model
     arm = Arm(*load_model()) if q5 is not None else None
     cm = cube.hsv_mask(frames[-1][0], tuple(color[:2]), *color[2:]) if color else None
@@ -94,23 +97,25 @@ def main():
     ap.add_argument("--sim", action="store_true"); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-arm", action="store_true"); ap.add_argument("--watch", action="store_true")
     ap.add_argument("--frames", type=int, default=5)
+    ap.add_argument("--save-frames", action="store_true", help="save rgb+depth of each detection to frames_<n>.npz (debug; never commit)")
     ap.add_argument("--speed", type=float, default=10.0, help="max joint speed deg/s (capped by robot.max_speed_deg_s)")
     ap.add_argument("--color", type=int, nargs="*", help="optional HSV gate: h_lo h_hi [s_min v_min] (OpenCV hue 0-180)")
     a = ap.parse_args(); cfg = load_cfg()
     cfg["robot"]["max_speed_deg_s"] = min(cfg["robot"]["max_speed_deg_s"], a.speed)   # Controller reads it at init
     io, ctrl, cam, T, truth = open_all(a, cfg)
     out = (HW / "runs" / ("sim" if a.sim else "")) / time.strftime("cube_%Y%m%d_%H%M%S"); out.mkdir(parents=True)
-    moved, exc, win = False, None, None
+    moved, exc, win, nsave = False, None, None, 0
     try:
         if ctrl is not None:
-            if not a.sim and input("Arm unfolds from its rest pose and moves to 'observe' (pans 90 deg to its left); "
+            if not a.sim and input("Arm unfolds from its rest pose and moves to 'observe' (pans ~80 deg to its left); "
                                    "it parks back in rest at the end. Clear? type 'go': ").strip() != "go":
                 sys.exit("aborted, nothing moved")
             if not a.sim:
                 moved = True; rest.leave_rest(ctrl, cfg)
             go_observe(ctrl, cfg)
         while True:
-            det, rgb = detect_once(cam, T, cfg, io, a.frames, a.color)
+            nsave += 1
+            det, rgb = detect_once(cam, T, cfg, io, a.frames, a.color, save=(out / f"frames_{nsave:03d}.npz") if a.save_frames else None)
             img = cube.draw(rgb, det, cam.K, T, edge_of(cfg))
             cv2.imwrite(str(out / "overlay.jpg"), img)
             rec = dict(time=time.strftime("%H:%M:%S"), det=det.as_dict() if det else None, edge_m=edge_of(cfg))

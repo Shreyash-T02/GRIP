@@ -56,7 +56,8 @@
       "depth": true
     },
     "d435": {
-      "serial": "",
+      "serial": "927522073127",
+      "_doc_serial": "2026-12-08: wrist camera on the printed mount, found with pyrealsense2 query_devices (USB 2.1 like the D415; use USB 3 ports/cables before streaming both during grasps). First runs with it: slow, watch the mount near the shoulder (collision model margin).",
       "width": 640,
       "height": 480,
       "fps": 30,

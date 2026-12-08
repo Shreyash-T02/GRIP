@@ -49,3 +49,4 @@ hardware/runs/laptop_sim/
 
 # config backups written by tools (cell.before_*, calib_poses.before_*)
 hardware/config/*.before_*.json
+hardware/runs/cube_*/frames_*.npz
