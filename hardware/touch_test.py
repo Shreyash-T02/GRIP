@@ -124,10 +124,19 @@ try:
         if input("Type 'go' to start: ").strip() != "go": sys.exit("aborted, nothing moved")
     moved = True; rest.leave_rest(ctrl, cfg_run)
     for name, (hi, lo) in plan.items():
-        ctrl.move_to(hi); ctrl.move_to(lo); ctrl.io.sleep(1.0)
+        ctrl.move_to(hi); q_hi = np.mean([ctrl.q() for _ in range(5)], 0)
+        ctrl.move_to(lo); ctrl.io.sleep(1.0)
         qm = np.mean([ctrl.q() for _ in range(10)], 0)
         tip = arm.fk(qm[:5])[0]
-        res[name] = dict(cmd=[*POINTS[name], a.hover], tip=tip.tolist(), q_deg=np.degrees(qm).round(2).tolist())
+        e_hi, e_lo = np.degrees(q_hi[:5] - hi[:5]), np.degrees(qm[:5] - lo[:5])
+        load = None
+        if not a.sim:    # pan servo load at the low pose (pan undershoot diagnosis; read-only)
+            try: load = int(io.robot.bus.read("Present_Load", "shoulder_pan", normalize=False))
+            except Exception as e_: load = f"ERR {type(e_).__name__}"
+        res[name] = dict(cmd=[*POINTS[name], a.hover], tip=tip.tolist(), q_deg=np.degrees(qm).round(2).tolist(),
+                         err_hi_deg=e_hi.round(2).tolist(), err_lo_deg=e_lo.round(2).tolist(), pan_load_lo=load)
+        print(f"\n{name}: joint error (deg) at 7 cm {e_hi.round(1).tolist()} | at {a.hover * 100:.0f} cm {e_lo.round(1).tolist()}"
+              f" | pan load {load}")
         dxy = (tip[:2] - np.array(POINTS[name])) * 1000
         print(f"\n{name}: model gripper point at {tip[0] * 100:.1f}, {tip[1] * 100:.1f} cm, {tip[2] * 1000:.1f} mm up "
               f"(measured joints; off the command by {dxy[0]:+.1f}, {dxy[1]:+.1f} mm in x, y)")
