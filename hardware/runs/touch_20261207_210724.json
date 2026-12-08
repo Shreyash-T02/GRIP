@@ -112,7 +112,7 @@
    "pair": "C-R",
    "cmd_mm": 104.4,
    "model_mm": 101.7,
-   "ruler_mm": 106.0
+   "ruler_mm": 110.0
   },
   {
    "pair": "C-FL",
@@ -141,5 +141,5 @@
  ],
  "tol_mm": 5.0,
  "hover_m": 0.02,
- "passed": true
+ "passed": false
 }

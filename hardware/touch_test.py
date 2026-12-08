@@ -3,7 +3,7 @@
 MOVES THE ARM. Starts folded in rest, unfolds, and holds the gripper pointing down 2 cm (model) above the table at
 5 points (base frame, cm): L (14, +10), R (14, -10), C (17, 0), FL (19, +6), FR (19, -6), each
 approached from 7 cm above (reach <= ~20 cm: the 0.40 N m shoulder_lift load limit). At each point it waits while
-you MARK THE TABLE directly under the lowest gripper point (tape on the table, pen dot, look straight down). Then it parks back in rest. <= 10 deg/s. Ctrl+C parks slowly.
+you MARK THE PAPER directly under the FIXED-jaw tip (the model point; tape a toothpick on that jaw as a pointer). Then it parks back in rest. <= 10 deg/s. Ctrl+C parks slowly.
 
 With the arm parked you measure 6 distances between the pen dots with a ruler (C-L, C-R, C-FL, C-FR, L-R, FL-FR).
 The base-frame origin is not on the table, so distances are what a ruler can check: they test the arm's geometry
@@ -132,7 +132,7 @@ try:
         print(f"\n{name}: model gripper point at {tip[0] * 100:.1f}, {tip[1] * 100:.1f} cm, {tip[2] * 1000:.1f} mm up "
               f"(measured joints; off the command by {dxy[0]:+.1f}, {dxy[1]:+.1f} mm in x, y)")
         if not a.sim:
-            input(f"  dot the table directly under the lowest gripper point (look straight down), write '{name}' next to it, then Enter: ")
+            input(f"  dot the paper directly under the FIXED-jaw tip (pointer, or look straight down from 2 sides), write '{name}' next to it, then Enter: ")
         ctrl.move_to(hi)
 except rest.RestRefused:
     moved = False; raise
