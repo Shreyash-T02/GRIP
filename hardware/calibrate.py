@@ -164,7 +164,7 @@ def cmd_solve(a, cfg):
         data["ok"] = data["ok"] & ~near
     from grip_live.kin import Arm, load_model
     arm = Arm(*load_model())
-    out, per_pose = calib.solve(arm, data, fit_size=True)
+    out, per_pose = calib.solve(arm, data, fit_size=True, fix_joints=a.fix_joints)
     out["run"] = run.name
     size_cfg = float(data["size"]); size_fit = out["marker_size_fit_m"]
     checks = {
@@ -256,6 +256,7 @@ def main():
     ap.add_argument("--n", type=int, default=60); ap.add_argument("--n-cand", type=int, default=3000); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--speed", type=float, default=20.0, help="max joint speed during collect [deg/s]")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--fix-joints", action="store_true", help="solve: camera + marker only, keep the configured joint zeros")
     g = ap.add_argument_group("plan limits (defaults from the new arm, 2026-12-06)")
     g.add_argument("--z-min", type=float, default=0.08, help="min fingertip height [m]")
     g.add_argument("--r-max", type=float, default=0.25, help="max fingertip reach from the base axis [m]")

@@ -152,8 +152,8 @@ def _visit(ctrl, cam, det, mk, poses, out_dir, n_frames, settle, verbose, hub, Q
 
 # ----------------------------------------------------------------------------------- solver
 class Problem:
-    def __init__(self, arm: Arm, data, fit_size=False):
-        k = data["ok"]; self.arm = arm; self.fit_size = fit_size
+    def __init__(self, arm: Arm, data, fit_size=False, fix_joints=False):
+        k = data["ok"]; self.arm = arm; self.fit_size = fit_size; self.fix_joints = fix_joints
         self.q = data["q"][k]; self.uv = data["corners"][k]; self.K = data["K"]; self.dist = data["dist"]
         self.obj = marker_obj(float(data["size"])); self.n = len(self.q)
 
@@ -195,19 +195,31 @@ class Problem:
     def fit(self, idx=None):
         idx = np.arange(self.n) if idx is None else np.asarray(idx)
         x0 = self.init(idx)
+        if self.fix_joints:   # camera + marker only; joint zeros stay as configured (x[12:15] = 0)
+            keep = np.r_[0:12, 15:len(x0)]
+            full = lambda z: np.r_[z[:12], 0.0, 0.0, 0.0, z[12:]]
+            r = least_squares(lambda z: self.resid(full(z), idx), x0[keep], loss="soft_l1", f_scale=1.0, x_scale="jac", max_nfev=400)
+            J = np.zeros((r.jac.shape[0], len(x0))); J[:, keep] = r.jac; r.jac = J; r.x = full(r.x)
+            return r
         r = least_squares(self.resid, x0, args=(idx,), loss="soft_l1", f_scale=1.0, x_scale="jac", max_nfev=400)
         return r
 
 
-def solve(arm, data, folds=5, seed=0, fit_size=False):
-    """fit_size=True also estimates the printed marker's true size (a check on the configured size_m)."""
-    pr = Problem(arm, data, fit_size)
+def solve(arm, data, folds=5, seed=0, fit_size=False, fix_joints=False):
+    """fit_size=True also estimates the printed marker's true size (a check on the configured size_m).
+    fix_joints=True: solve camera + marker only, joint zero corrections stay 0 (2026-12-07: collect 8 asked for
+    shoulder_lift -4.16 deg that a ruler hover test refuted; the joint zeros were already verified)."""
+    pr = Problem(arm, data, fit_size, fix_joints)
     r = pr.fit(); x = r.x
     res = pr.resid(x, np.arange(pr.n)).reshape(pr.n, 4, 2)
     per_pose = np.sqrt((res ** 2).sum(-1).mean(-1))
     J = r.jac; dof = max(1, r.fun.size - x.size); s2 = (r.fun ** 2).sum() / dof
     try:
-        cov = np.linalg.inv(J.T @ J) * s2; sd = np.sqrt(np.diag(cov))
+        if fix_joints:
+            keep = np.r_[0:12, 15:x.size]; sd = np.zeros(x.size)
+            sd[keep] = np.sqrt(np.diag(np.linalg.inv(J[:, keep].T @ J[:, keep]) * s2))
+        else:
+            cov = np.linalg.inv(J.T @ J) * s2; sd = np.sqrt(np.diag(cov))
     except np.linalg.LinAlgError:
         sd = np.full(x.size, np.nan)
     rng = np.random.default_rng(seed); perm = rng.permutation(pr.n); cv = []
@@ -227,7 +239,7 @@ def solve(arm, data, folds=5, seed=0, fit_size=False):
                marker_size_fit_m=float(data["size"]) * float(pr.scale(x)),
                T_cam_base=Tcb.tolist(), T_gripper_marker=Tgm.tolist(),
                cam_pos_in_base=(-Tcb[:3, :3].T @ Tcb[:3, 3]).tolist(),
-               time=time.strftime("%Y-%m-%d %H:%M:%S"))
+               fix_joints=bool(fix_joints), time=time.strftime("%Y-%m-%d %H:%M:%S"))
     return out, per_pose
 
 
