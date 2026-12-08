@@ -1,0 +1,8 @@
+{
+ "id": "GRIP-WM-PROTOCOL amendment 6 (Part B, interim zero-action control)",
+ "status": "REGISTERED (owner-approved 2026-12-07); committed before the zero-action imagination",
+ "written": "2026-12-07 20:37:11 PST",
+ "amends": "splits/protocol_wm_amend4.json",
+ "added": "C2 in the interim run: zero-shot world model, zero actions for the imagined steps (imagine.py --cond zero), K=1; stored as zs_zero_k1; evaluator M3 --imag zs_zero_k1; paired test M3_zs_real_k1 vs M3_zs_zero_k1 (does the world model use the actions?). Scripts unchanged; interim_report.py gains only this pair.",
+ "reading": "C2 ~ M3 -> the imagined futures do not depend on the actions (as registered in protocol_wm.json 'reading')."
+}

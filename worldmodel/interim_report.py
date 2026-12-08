@@ -27,7 +27,7 @@ def main():
         out["human"].append(dict(run=k, n=len(h), auroc=float(roc_auc_score(h.y, h.p))))
     pairs = [("M4", "M1")]
     for wm in a.wms.split(","):
-        pairs += [(f"M3_{wm}_real_k1", "M4"), (f"M2_{wm}_real_k1", "M1"), (f"M3_{wm}_real_k1", "M1"), ("C1", f"M3_{wm}_real_k1")]
+        pairs += [(f"M3_{wm}_real_k1", "M4"), (f"M2_{wm}_real_k1", "M1"), (f"M3_{wm}_real_k1", "M1"), ("C1", f"M3_{wm}_real_k1"), (f"M3_{wm}_real_k1", f"M3_{wm}_zero_k1")]
     pairs += [("C1", "M1"), ("M1", "R1_partA_tmv_fixedcams")]
     for A, B in pairs:
         if A not in runs or B not in runs: continue
