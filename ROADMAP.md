@@ -283,7 +283,14 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   hover within 2 mm, touch geometry ~2.5 mm rms with a fitted marking offset. Still open before H5: servo power
   reset (supply/connectors), intermittent pan undershoot at +y, restore tip_z_min 0.006 / r_max 0.34 (user's call),
   wrist_roll offset re-measure. rest.finish now says LIMP (not HOLDING) when the bus is lost and does not park.
-- H4: localize.py got --speed (default 10 deg/s; observe path from park sim-checked). Not run on hardware yet.
+- H4: localize.py got --speed (default 10 deg/s; observe path from park sim-checked).
+  H4 runs 2026-12-08: (1) observe pan -90 was past the new arm's pan limit -> -78; (2) cv2.imshow missing -> Tk;
+  (3) real top-face blob 19-23 mm (D415 smears the near edge at ~0.6 m) -> size gate >= half an edge (centre stable
+  within 1.5 mm; static cube repeatability ~0.5 mm, yaw noisy ~8 deg std); (4) BLOCKER: the D415 has MOVED since
+  collect 7 (2026-12-06): the current view differs completely from the calibration images (table corner / bed),
+  projected touch dots land ~120 px off the pen dots, the rest-pose gripper ~150 px off. calib_d415.json no longer
+  matches -> every H4 position so far is invalid. Next: re-aim (tilt_viewer, roll <= 3 deg, grasp area covered),
+  re-plan calib poses for the new view, collect + solve + apply, verify, then H4 again.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
