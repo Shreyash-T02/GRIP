@@ -1,0 +1,23 @@
+\subsection{Do imagined futures help? (world-model study)}\label{sec:wm}
+\textbf{Question and setup.} The proposal asked whether futures imagined by an action-conditioned world model improve outcome prediction over a direct predictor that sees the same observation and the same proposed actions. We use Visionary's SO-101 world model \citep{visionary} (a Dreamer-4-style latent video model: 137M-parameter tokenizer, 312M-parameter dynamics model, trained on SO-101 data at 5\,Hz). This study uses only the two fixed cameras, because the world model was trained without a wrist view. At $t_p$ it gets the last 16 frames (3.2\,s) of the top and side cameras and the policy's commanded actions from $t_p$ to $t_{\text{close}}+0.5$\,s. Actions after that are never used, and later steps repeat the last one. It then imagines 10 future frames (2\,s). All inputs are causal and every model works on the same $240{\times}320$ frames. The design, models, metrics and the primary hypothesis were pre-registered before any internal close was imagined (\texttt{splits/protocol\_wm*.json}).
+
+\textbf{Models.} All evaluators use frozen DINOv2 features on the same 5 grouped folds as above, with early stopping on training groups only and 3 seeds. \emph{M1} (direct, the proposal's baseline): DINOv2 of the top and side frame at $t_p$, the joint state and the 6 proposed actions, fed to an MLP. \emph{M2} (the proposal's method): M1 inputs plus DINOv2 averaged over the imagined frames. \emph{M3}: M1 inputs plus a GRU over the imagined DINOv2 sequence (the GRU refinement named in the proposal). \emph{M4}: M1 widened to M3's parameter count, so that any M3 gain cannot come from capacity alone. \emph{C1} (ceiling): M3 on the \emph{real} future frames, i.e.\ a perfect world model. The pre-registered primary test is M3 vs.\ M4.
+
+\textbf{World-model quality and fine-tuning.} WMQUALITY
+
+\textbf{Results} (Table~\ref{tab:wm}). WMRESULTS
+
+\begin{table}[t]
+\caption{World-model study (fixed cameras only, $h=0.5$\,s, all 1,400 closes, out-of-fold \auc{} with 95\% group-bootstrap CIs). Imagined-future rows are an \textbf{interim} run (zero-shot world model, one imagined future per close); the registered run with 4 samples per close follows after the report. Paired differences are against the direct model named in the last column.}
+\label{tab:wm}
+\begin{center}\begin{small}
+\begin{tabular}{lccc}
+\toprule
+Model & \auc{} & Bal.\ acc. & Paired diff. \\
+\midrule
+WMTABLE
+\bottomrule
+\end{tabular}
+\end{small}\end{center}
+\vskip -0.2in
+\end{table}

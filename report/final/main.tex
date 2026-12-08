@@ -92,16 +92,16 @@ Episode timing & 0.70 & 0.693 & 0.394 \\
 \caption{Main results at $h=0.5$\,s. Out-of-fold \auc{} with 95\% group-bootstrap CIs. ``Auto'': all 1,400 eligible closes vs.\ automatic labels. ``Human'': the same predictions on the 144 human-labeled real attempts. ``External'': 606 untouched closes from three later datasets (frozen models, scored once). Balanced accuracy and Brier are on the auto set at threshold 0.5.}
 \label{tab:main}
 \begin{center}\begin{small}
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Model & Auto \auc{} & AUPRC & Bal.\ acc. & Human \auc{} & External \auc{} \\
+Model & Auto \auc{} & AUPRC & Bal.\ acc. & Brier & Human \auc{} & External \auc{} \\
 \midrule
-Constant & 0.470 [0.36, 0.58] & 0.123 & 0.500 & 0.521 & 0.500 \\
-Midterm recipe, LogReg & 0.706 [0.59, 0.80] & 0.248 & 0.644 & 0.613 & 0.574 [0.46, 0.69] \\
-Midterm recipe, MLP & 0.666 [0.56, 0.76] & 0.217 & 0.528 & 0.562 & -- \\
-Multi-view LogReg (DINOv2) & 0.916 [0.88, 0.95] & 0.608 & 0.852 & 0.813 & 0.914 [0.82, 0.97] \\
-\textbf{Temporal multi-view transformer} & \textbf{0.940 [0.91, 0.97]} & \textbf{0.714} & \textbf{0.887} & \textbf{0.845} & 0.909 [0.82, 0.97] \\
-\quad wrist camera only & 0.928 [0.89, 0.96] & 0.685 & 0.865 & 0.833 & \textbf{0.933 [0.88, 0.97]} \\
+Constant & 0.470 [0.36, 0.58] & 0.123 & 0.500 & 0.114 & 0.521 & 0.500 \\
+Midterm recipe, LogReg & 0.706 [0.59, 0.80] & 0.248 & 0.644 & 0.176 & 0.613 & 0.574 [0.46, 0.69] \\
+Midterm recipe, MLP & 0.666 [0.56, 0.76] & 0.217 & 0.528 & 0.137 & 0.562 & -- \\
+Multi-view LogReg (DINOv2) & 0.916 [0.88, 0.95] & 0.608 & 0.852 & \textbf{0.092} & 0.813 & 0.914 [0.82, 0.97] \\
+\textbf{Temporal multi-view transformer} & \textbf{0.940 [0.91, 0.97]} & \textbf{0.714} & \textbf{0.887} & 0.102 & \textbf{0.845} & 0.909 [0.82, 0.97] \\
+\quad wrist camera only & 0.928 [0.89, 0.96] & 0.685 & 0.865 & 0.100 & 0.833 & \textbf{0.933 [0.88, 0.97]} \\
 \bottomrule
 \end{tabular}
 \end{small}\end{center}
@@ -162,6 +162,8 @@ Shuffled training labels & 0.497 & -- \\
 
 \textbf{Calibration and robustness.} The positive-class weight makes raw probabilities over-confident (ECE 0.138). Platt scaling \citep{platt1999} fit only on the dev split lowers ECE to 0.039 (0.060 on real attempts) without changing \auc{}. With 20\% of training labels flipped at random, the transformer keeps 0.936 \auc{}, while the multi-view LogReg drops to 0.798. This robustness to label noise is the clearest advantage of the transformer over the linear model. Training on human labels instead of automatic labels for the same 346 clips gives similar test scores on real attempts (0.79 vs.\ 0.85), so the automatic labels cost no accuracy. To check that the model does not just copy the vision labeler, which also uses the wrist camera, we trained on gripper-rule labels only: real-attempt \auc{} is 0.80 (0.83 for wrist-only), so the result does not depend on a shared camera.
 
+\input{sec_worldmodel.tex}
+
 \section{Discussion}
 \textbf{Manual error analysis of the final model.} Before looking at any clip, we fixed a random sample (seed 4672) of 15 false positives and 10 false negatives of the transformer at threshold 0.5, plus 5 true positives and 5 true negatives, out of 175 FP / 15 FN overall. For each, we viewed the wrist and top frames from $t_p-1$\,s to $t_{\text{close}}+1.5$\,s with the label and prediction hidden, wrote down the outcome we saw and a category, and only then joined the key (Table~\ref{tab:err}, Figure~\ref{fig:err}).
 
@@ -198,7 +200,7 @@ Three patterns emerge. \emph{(1) Most false positives are not visible at $t_p$.}
 
 \textbf{Performance vs.\ expectations.} We expected that better labels and a wrist view would help. We did not expect the jump to be this large, or that a linear model on the same features would get within 0.025 \auc{}. The headline number is optimistic, though. Many eligible closes happen far from the cube and are easy to reject. On closes that an attempt detector (trained on dev human labels) calls real attempts, the transformer scores 0.822 and the multi-view LogReg 0.819. We regard 0.82--0.85 as the honest number for real grasp attempts. Generalization across policies is good (ACT$\rightarrow$SmolVLA 0.86, SmolVLA$\rightarrow$ACT 0.90). Training only on unseen positions and testing on seen ones drops to 0.84, while LogReg keeps 0.92, so neither model is better in every split.
 
-\textbf{Limitations and next steps.} All data comes from one lab, one cube and one table, and the external sets share cube positions with the development data. As a step toward broader validation, we built GRIP-Live: our own SO-101 with a fixed RealSense D415 and a wrist-mounted D435. A scripted grasp controller adds logged pose offsets so that we get controlled successes and failures, and each trial is labeled automatically and recorded. In a MuJoCo twin of the cell, the full pipeline (calibration error 1.0\,mm, cube localization 2\,mm, automatic label equal to ground truth in 150/150 trials) runs unattended (Appendix~\ref{app:live}). Next steps: (i)~zero-shot and fine-tuned transfer of the frozen transformer to own-robot data, comparing wrist and scene views; (ii)~a live abort-and-retry monitor. Offline, a calibrated threshold of 0.05 already catches 45\% of failed real attempts with 6.5\% false aborts. We have shown that failures are predictable, not that acting on the prediction raises the success rate; a closed-loop retry test in the simulation twin is the direct next experiment. A camera-only monitor is also bounded: in simulation, 41\% of GRIP's false positives were decided only at contact. (iii)~Finer geometric inputs (patch-level features, depth) and gripper current or touch for the slip cases.
+\textbf{Limitations and next steps.} All data comes from one lab, one cube and one table, and the external sets share cube positions with the development data. The proposal and midterm promised data from our own SO-101. We did not collect it: the physical bring-up reached calibration and cube localization, just before the first grasp sessions, but the planned grasp collection needed about 13 more hours of robot time than we had before the deadline. All results therefore use the public Alkatt data. As a step toward broader validation, we built GRIP-Live: our own SO-101 with a fixed RealSense D415 and a wrist-mounted D435. A scripted grasp controller adds logged pose offsets so that we get controlled successes and failures, and each trial is labeled automatically and recorded. In a MuJoCo twin of the cell, the full pipeline (calibration error 1.0\,mm, cube localization 2\,mm, automatic label equal to ground truth in 150/150 trials) runs unattended (Appendix~\ref{app:live}). Next steps: (i)~zero-shot and fine-tuned transfer of the frozen transformer to own-robot data, comparing wrist and scene views; (ii)~a live abort-and-retry monitor. Offline, a calibrated threshold of 0.05 already catches 45\% of failed real attempts with 6.5\% false aborts. We have shown that failures are predictable, not that acting on the prediction raises the success rate; a closed-loop retry test in the simulation twin is the direct next experiment. A camera-only monitor is also bounded: in simulation, 41\% of GRIP's false positives were decided only at contact. (iii)~Finer geometric inputs (patch-level features, depth) and gripper current or touch for the slip cases.
 
 \section{Conclusion}
 Grasp-outcome prediction from policy rollouts went from chance at the midterm to 0.94 \auc{} (0.85 on real attempts, 0.91 on untouched external data). What changed most was the data, not the model. Validated automatic labels made 10$\times$ more training examples usable. The wrist camera and frozen DINOv2 features made the outcome visible. With these, even a linear model does well. The transformer adds a small, consistent gain and clear robustness to label noise. The remaining errors are mostly slips that happen at contact, after the last input frame. A simulation study suggests that a part of them is still predictable from precise pre-close geometry, which our frozen features miss. We also learned that careful evaluation (grouped folds, pre-registration, a one-shot label holdout, an untouched external test) changed our conclusions more than once: it exposed easy negatives inflating the headline, and a label drift at the midterm.
