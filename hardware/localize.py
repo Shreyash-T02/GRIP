@@ -124,6 +124,10 @@ def main():
                 print(f"cube x {det.x * 1000:.1f} y {det.y * 1000:.1f} z {det.z * 1000:.1f} mm  yaw {np.degrees(det.yaw):+.1f} deg  "
                       f"face {det.edge_xy[0] * 1000:.0f}x{det.edge_xy[1] * 1000:.0f} mm  table {det.table_offset * 1000:+.1f} mm  "
                       f"{'OK' if det.ok else 'NOT OK: ' + det.why}")
+                if det.depth_xyyaw:
+                    dx, dy, dw = det.depth_xyyaw
+                    print(f"   (depth blob alone: x {dx * 1000:.1f} y {dy * 1000:.1f} yaw {np.degrees(dw):+.1f}; colour fit moved it "
+                          f"{np.hypot(det.x - dx, det.y - dy) * 1000:.1f} mm)")
             if truth is not None and det is not None:
                 cx, cy, cyaw = truth; dy = (det.yaw - cyaw + np.pi / 4) % (np.pi / 2) - np.pi / 4
                 rec["truth"] = dict(x=cx, y=cy, yaw=cyaw); rec["err_xy_mm"] = 1000 * float(np.hypot(det.x - cx, det.y - cy))

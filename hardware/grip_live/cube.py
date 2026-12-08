@@ -25,6 +25,8 @@ class CubeDet:
     table_offset: float                   # table plane height at the cube [m] (≈0 for a good calibration)
     ok: bool                              # passes the size checks
     why: str = ""
+    depth_xyyaw: tuple = None             # depth-blob (x, y, yaw) before the colour refinement
+    rgb_score: float = None               # colour square fit: mean edge gradient on its sides
 
     def as_dict(self):
         d = asdict(self); d["yaw_deg"] = float(np.degrees(self.yaw)); return d
@@ -138,13 +140,69 @@ def localize(rgb, depth, K, T_cam_base, edge=0.03, arm=None, q5=None, arm_clear=
     return CubeDet(float(cx), float(cy), float(zc), float(yaw), (float(w), float(h)), hz, int(sel.sum()), o, bool(good), why)
 
 
-def localize_multi(frames, K, T_cam_base, **kw):
-    """Median depth over several frames (D415 noise / holes), last rgb. frames: list of (rgb, depth)."""
+def top_view(rgb, K, T_cam_base, cx, cy, h, half=0.06, res=0.0005):
+    """Metric top-down view of the plane z = h around (cx, cy): grey image G[j, i] at (cx - half + i*res, cy - half + j*res)."""
+    T = np.asarray(T_cam_base, float); R, t = T[:3, :3], T[:3, 3]; n = int(round(2 * half / res))
+    A = np.array([[res, 0, cx - half], [0, res, cy - half], [0, 0, 1.0]])
+    H = K @ np.c_[R[:, 0], R[:, 1], R[:, 2] * h + t] @ A
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    return cv2.GaussianBlur(cv2.warpPerspective(g, H, (n, n), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP), (0, 0), 1.0)
+
+
+def refine_rgb(rgb, K, T_cam_base, det, edge=0.03, search=0.02, half=0.06, res=0.0005):
+    """Fit the cube's top square in the colour image -> (x, y, yaw, score, at_edge).
+
+    Real D415 at ~0.6 m (2026-12-08, runs/cube_20261207_191134): the depth top-face blob centre sits 9-14 mm too far
+    from the camera (its camera-facing edge is smeared away) and its yaw jumps 20-40 deg on a still cube. The colour
+    image is sharp and is the frame the calibration was solved in, so: warp it onto the top-face plane (height from
+    depth), where the top face is an exact edge x edge square, and search centre (+-search) and yaw (mod 90) for the
+    square whose four sides lie on the strongest edges (mean |gradient . side normal|). Side faces project outside
+    the square on the camera side, so they do not pull the fit. Coarse 2 deg / 1.5 mm, then 0.5 deg / 0.25 mm."""
+    from scipy.ndimage import map_coordinates
+    h = det.z + edge / 2
+    G = top_view(rgb, K, T_cam_base, det.x, det.y, h, half, res)
+    gx = cv2.Sobel(G, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(G, cv2.CV_32F, 0, 1, ksize=3)
+    e = edge / 2 / res; k = np.linspace(-0.85 * e, 0.85 * e, 40); c0 = half / res
+
+    def score(cx, cy, yaws):
+        best = (-1.0, 0.0, 0.0, 0.0)
+        for yd in yaws:
+            a = np.radians(yd); u = np.array([np.cos(a), np.sin(a)]); v = np.array([-u[1], u[0]])
+            sc = 0.0
+            for nrm, tan in ((u, v), (-u, v), (v, u), (-v, u)):
+                X = cx[:, None] + nrm[0] * e + tan[0] * k; Y = cy[:, None] + nrm[1] * e + tan[1] * k
+                sc = sc + np.abs(map_coordinates(gx, [Y, X], order=1) * nrm[0] + map_coordinates(gy, [Y, X], order=1) * nrm[1]).mean(1)
+            m = int(np.argmax(sc))
+            if sc[m] > best[0]: best = (float(sc[m]), cx[m], cy[m], yd)
+        return best
+
+    r = np.arange(-search / res, search / res + 1e-9, 3.0); X, Y = np.meshgrid(r + c0, r + c0)
+    sc, bx, by, yd = score(X.ravel(), Y.ravel(), np.arange(0, 90, 2.0))
+    r = np.arange(-3.0, 3.0 + 1e-9, 0.5); X, Y = np.meshgrid(r + bx, r + by)
+    sc, bx, by, yd = score(X.ravel(), Y.ravel(), yd + np.arange(-2, 2.01, 0.5))
+    at_edge = max(abs(bx - c0), abs(by - c0)) > search / res - 1.5
+    yaw = (np.radians(yd) + np.pi / 4) % (np.pi / 2) - np.pi / 4
+    return det.x - half + bx * res, det.y - half + by * res, float(yaw), sc, bool(at_edge)
+
+
+def localize_multi(frames, K, T_cam_base, refine=True, **kw):
+    """Median depth over several frames (D415 noise / holes), last rgb. frames: list of (rgb, depth).
+    refine: replace the depth blob's x, y, yaw with the colour top-square fit (refine_rgb); the depth values are kept
+    in det.depth_xyyaw. Turn off where the cube may be under the gripper (the lift check)."""
     D = np.stack([f[1] for f in frames]).astype(np.float32); D[D <= 0] = np.nan
     import warnings
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning); dm = np.nanmedian(D, 0)
-    return localize(frames[-1][0], np.nan_to_num(dm, nan=0.0), K, T_cam_base, **kw)
+    det = localize(frames[-1][0], np.nan_to_num(dm, nan=0.0), K, T_cam_base, **kw)
+    if det is None or not refine: return det
+    edge = kw.get("edge", 0.03)
+    x, y, yaw, sc, at_edge = refine_rgb(frames[-1][0], K, T_cam_base, det, edge)
+    det.depth_xyyaw = (det.x, det.y, det.yaw); det.rgb_score = sc
+    if at_edge:                                             # no square near the depth blob: keep depth, flag it
+        det.ok = False; det.why = (det.why + "; " if det.why else "") + "colour square fit hit its search limit"
+        return det
+    det.x, det.y, det.yaw = float(x), float(y), float(yaw)
+    return det
 
 
 def hsv_mask(rgb, h_range, s_min=80, v_min=60):

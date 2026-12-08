@@ -297,7 +297,12 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   -4.16 deg (collects 6/7: -0.4). Hover 3 with the old offsets: ruler FRONT 40 / LEFT 35 / RIGHT 40 mm (a real
   4 deg would read ~31 or ~49) -> artefact. Applied the camera-only solve (new --fix-joints): rms 1.14 px,
   held-out 0.95 px (~0.84 mm), camera at (0.35, -0.47, 0.41) m; joint offsets unchanged. Verify: skeleton on the
-  arm, table offset -3.7 mm, tilt 2.78 deg (the known depth bias). Next: H4 localize --watch.
+  arm, table offset -3.7 mm, tilt 2.78 deg (the known depth bias). H4 run 3 (cube_20261207_191134, --save-frames):
+  repeatability ~1.5 mm, +50 mm x step read +54.8; yaw from depth jumped 20-40 deg on a still cube. Offline on
+  the saved frames: the depth blob centre is 9-14 mm too far from the camera (smeared camera-facing edge); a colour
+  fit of the top square (image warped onto the top-face plane, cube.refine_rgb) and an independent silhouette fit
+  agree within ~1-2 mm; yaw per frame within ~1 deg. Now used by localize_multi (lift check keeps depth only).
+  Sim 5 seeds: <= 0.5 mm, <= 1.4 deg. Next: H4 rerun with ruler steps in x and y + a rotation.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)

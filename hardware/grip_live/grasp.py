@@ -172,7 +172,7 @@ class Trials:
         # With the arm lifted (jaw tips >= ~5 cm up) no part of the robot is at cube-top height, so no arm masking:
         # any cube-top surface left on the table (whole, or partly hidden under the gripper) means NOT held.
         dbg = {}
-        det2 = cubemod.localize_multi(frames, self.cam.K, self.T, edge=self.edge, debug=dbg)
+        det2 = cubemod.localize_multi(frames, self.cam.K, self.T, edge=self.edge, debug=dbg, refine=False)
         n_top = int(dbg["top"].sum()) if "top" in dbg else 0
         n_obj = cubemod.object_pixels(frames, self.cam.K, self.T, (det.x, det.y), self.edge,
                                       radius=float(self.g.get("label_radius_m", 0.12)),

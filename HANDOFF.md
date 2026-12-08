@@ -292,6 +292,10 @@ The MuJoCo twin is used only as a **test bench and safety dry-run**.
     5. blob whose two fitted sides both match the cube edge; robust oriented-square fit gives centre and yaw
        (mod 90°, in [−45°, 45°)); size and height checks set `ok`. Grasp code must refuse a detection that is
        not `ok`.
+    6. (2026-12-08, real D415) `refine_rgb`: the colour image is warped onto the top-face plane (height from
+       depth) and the exact 30 mm square is fitted to the edges there (centre +-2 cm, yaw mod 90). Replaces the
+       depth blob's x, y, yaw, which were 9-14 mm off toward the far side and 20-40 deg noisy on the real camera.
+       The depth values stay in `det.depth_xyyaw`. Off for the lift check (`refine=False`).
   - **Arm pose while localizing: `poses.observe`** (= ready panned 90° to the robot's LEFT, away from the
     D415). In `ready`/`rest` the arm hides 27–35 % of the workspace from the camera; in `observe`, 0 %.
   - Test (100 random cubes, distractor box on the table, D415-like depth noise + 2 % dropout + flying
