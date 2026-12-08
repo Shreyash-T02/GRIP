@@ -239,6 +239,12 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     +0.8 -> the table is level vs the base (RSS 14.5 vs 73 mm^2); the 3.1 deg verify tilt is a D415 depth-plane bias.
     No shim. Real tip landed within 2 mm of the commanded 40 mm at all 3 spots; the measured-joint model reads 2-6 mm
     low (37.8 / 32.4 / 35.9), worst at LEFT. Ruler resolution ~1 mm. Gripper dipped to 5.8 V once (known).
+    Touch test tool `hardware/touch_test.py` (built + sim-tested 2026-12-07): gripper 2 cm above 5 points L (14, +10),
+    FL (19, +6), C (17, 0), FR (19, -6), R (14, -10) cm; user pen-marks the table under the gripper point, then
+    measures 6 dot-to-dot distances (C-L, C-R, C-FL, C-FR, L-R, FL-FR); pass = every |ruler - model| <= 5 mm.
+    Distances because the base origin is not on the table (the pan offset is absorbed by T_cam_base). Keep the tape:
+    the dots are base-frame spots for H4. Reach note: top-down at 7 cm stays under the 0.40 N m lift limit only to
+    r ~0.20 m (x 0.22 already 0.45-0.46), so H4/H5 cube spots must sit within ~20 cm of the base.
     Next session plan (est. ~3-3.5 h, +30 min if the base must be re-levelled):
       1. hover_test.py re-run, 3 ruler readings (10 min) -> level: depth bias, go on / tilt: shim base, collect +
          solve + apply + verify (30 min)
