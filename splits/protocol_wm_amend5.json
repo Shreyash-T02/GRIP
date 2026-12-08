@@ -1,0 +1,61 @@
+{
+ "id": "GRIP-WM-PROTOCOL amendment 5 (Part B, W5 stopped early; gate declared failed)",
+ "status": "REGISTERED (owner-approved 2026-12-07)",
+ "written": "2026-12-07 20:27:56 PST",
+ "amends": "splits/protocol_wm_amend1.json, splits/protocol_wm_amend2.json",
+ "action": "owner decision: fine-tune run1 stopped at step 4850 of 6000 (before the end-of-run gate test), to free the GPUs for the interim W3 run before the report deadline.",
+ "validation_history": [
+  {
+   "step": 0,
+   "lpips_select": 0.125,
+   "lpips_gate_half": 0.1363
+  },
+  {
+   "step": 500,
+   "lpips_select": 0.124,
+   "lpips_gate_half": 0.1359
+  },
+  {
+   "step": 1000,
+   "lpips_select": 0.1295,
+   "lpips_gate_half": 0.1407
+  },
+  {
+   "step": 1500,
+   "lpips_select": 0.1392,
+   "lpips_gate_half": 0.1497
+  },
+  {
+   "step": 2000,
+   "lpips_select": 0.1501,
+   "lpips_gate_half": 0.1598
+  },
+  {
+   "step": 2500,
+   "lpips_select": 0.1609,
+   "lpips_gate_half": 0.1704
+  },
+  {
+   "step": 3000,
+   "lpips_select": 0.1717,
+   "lpips_gate_half": 0.18
+  },
+  {
+   "step": 3500,
+   "lpips_select": 0.1812,
+   "lpips_gate_half": 0.1891
+  },
+  {
+   "step": 4000,
+   "lpips_select": 0.1872,
+   "lpips_gate_half": 0.195
+  },
+  {
+   "step": 4500,
+   "lpips_select": 0.1932,
+   "lpips_gate_half": 0.2006
+  }
+ ],
+ "decision": "the act19 gate is DECLARED FAILED: the best checkpoint by the select half (step 500) differs from zero-shot by -0.0004 LPIPS on the held-out gate half (0.1359 vs 0.1363), and validation LPIPS rose at every later check. Declaring failure without the bootstrap can only count against the world-model hypothesis. The fine-tuned rows are reported as 'not run (gate failed)'; all W3 results use the zero-shot world model.",
+ "kept": "~/ext/ckpt/w5/run1 (best = step 500, latest) and its log; not used for W3."
+}
