@@ -1,0 +1,15 @@
+{
+ "id": "GRIP-WM-PROTOCOL amendment 4 (Part B, W3 interim run for the course report)",
+ "status": "REGISTERED (owner-approved 2026-12-07); committed before the interim run",
+ "written": "2026-12-07 20:16:55 PST",
+ "reason": "the course report is due 2026-12-07; the full registered W3 run (K=4, zs+ft, 3 conditions) takes 10+ h.",
+ "interim_run": {
+  "scripts": "unchanged (hashes of amendment 3); no code change",
+  "imagination": "zero-shot world model, real actions, K=1 (seed 0); then the fine-tuned world model (K=1, real actions) only if the act19 gate passes and time allows",
+  "storage": "imagined into cache/imag/<wm>_real, then renamed <wm>_real_k1 before features, so the full K=4 run later starts from scratch",
+  "evaluators": "M0, M1, M4, C1 = the full registered runs (they do not use imagination). M2 and M3 on the K=1 imagination (run names M2_<wm>_real_k1, M3_<wm>_real_k1).",
+  "comparisons": "M3_<wm>_real_k1 vs M4 and M2_<wm>_real_k1 vs M1 (paired cluster bootstrap, evaluate.boot), C1 vs M1, C1 vs M3; all labelled INTERIM (K=1) in the report.",
+  "not_in_interim": "zero/shuffled-action controls (C2/C2b), shuffled-label control, K=4"
+ },
+ "full_run": "the registered W3 (amendment 3) still runs afterwards and is the result of record; the interim numbers are reported as interim and later compared with it."
+}
