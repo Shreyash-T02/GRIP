@@ -245,6 +245,14 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     Distances because the base origin is not on the table (the pan offset is absorbed by T_cam_base). Keep the tape:
     the dots are base-frame spots for H4. Reach note: top-down at 7 cm stays under the 0.40 N m lift limit only to
     r ~0.20 m (x 0.22 already 0.45-0.46), so H4/H5 cube spots must sit within ~20 cm of the base.
+    Touch run 1 (touch_20261207 first run): ruler entries mistyped (L-R > C-L + C-R, impossible), discarded; the
+    tool now saves points first, lets you re-measure a pair, flags inconsistent triangles, has --measure.
+    Touch run 2 (runs/touch_20261207_210724.json): PASS. ruler - model (mm): C-L -3.8, C-R +4.3, C-FL -1.4,
+    C-FR +2.0, L-R +2.5, FL-FR +3.1 (rms ~3 mm, max 4.3, ruler ~1-2 mm). The calibrated model matches the real arm.
+    OPEN (matters for H5): command vs achieved, from the measured joints, is NOT within 5 mm. At L (pan +35.5 deg)
+    the pan stops ~4.3 deg short: y -12.5 mm (run 1 -12.6, hover LEFT -15), repeatable; other points x -2.5..-5.7
+    mm (sag), y within 3 mm. `move_to` settles 1.5 s to 2.5 deg and then continues without an error. Next: find why
+    the pan undershoots at +y (read-only: pan servo P gain / deadband / torque limit / cable drag) before H5.
     Next session plan (est. ~3-3.5 h, +30 min if the base must be re-levelled):
       1. hover_test.py re-run, 3 ruler readings (10 min) -> level: depth bias, go on / tilt: shim base, collect +
          solve + apply + verify (30 min)
