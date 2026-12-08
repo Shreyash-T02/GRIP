@@ -134,7 +134,7 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
 | H1 `lerobot-calibrate`, COM port + D415 serial into cell.json | | A5 exporter: trials → v2 feature format (tested on sim sessions) | report outline |
 | H2 `joint_check.py` (real) | | | ✅ cube edge 30 mm (set 2026-11-27) |
 | H3 marker on the gripper, D415 clamped, `calibrate.py` collect/solve/verify/apply | | | |
-| H4 `localize.py --watch` against a ruler (target ≤ 5 mm) | | | |
+| H4 `localize.py --watch` against a ruler (target ≤ 5 mm): ✅ 2026-12-08 run 4 (colour top-square fit), user confirmed the ruler steps | | | |
 
 *Gate:* calibration verify and the ruler check pass. Without them, no grasps.
 
@@ -303,6 +303,11 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   fit of the top square (image warped onto the top-face plane, cube.refine_rgb) and an independent silhouette fit
   agree within ~1-2 mm; yaw per frame within ~1 deg. Now used by localize_multi (lift check keeps depth only).
   Sim 5 seeds: <= 0.5 mm, <= 1.4 deg. Next: H4 rerun with ruler steps in x and y + a rotation.
+  H4 run 4 (cube_20261207_195234, colour fit live): 10/10 OK; same-spot repeatability <= 1.2 mm / 0.5 deg; steps
+  read +72.0 x (y -2.2) and +78.9 y (x -10.5); rotation read 43.5 deg for ~45. The user checked these against the
+  ruler and confirmed them. The colour fit moved every reading 11-17 mm toward the camera vs the depth blob.
+  H4 PASSED. Note: spots at x 330-340 mm are past top-down reach (~20 cm); H5 cubes go closer.
+  Before H5: servo supply/connectors, pan undershoot at +y, tip_z_min/r_max restore (user's call), wrist_roll offset.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
