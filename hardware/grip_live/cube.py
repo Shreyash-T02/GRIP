@@ -128,7 +128,11 @@ def localize(rgb, depth, K, T_cam_base, edge=0.03, arm=None, q5=None, arm_clear=
     if best is None: return None
     err, sel, (cx, cy), (w, h), yaw = best
     hz = float(np.median(hgt[sel]))
-    good = (abs(w - edge) / edge < size_tol) and (abs(h - edge) / edge < size_tol) and abs(hz - edge) < 0.5 * tol + 0.004
+    # Size gate, real D415 at ~0.6 m (2026-12-08): the top face's camera-facing edge is smeared in depth (heights fall
+    # 30 -> 24 mm) and the flat-normal test drops it, so the flat blob is only ~19-23 mm a side. Its CENTRE is stable
+    # (within 1.5 mm whether those pixels are kept or not), so accept a blob of >= half an edge per side and no larger
+    # than (1 + size_tol) edges; height and both-sides checks still reject strips, hands and other objects.
+    good = (min(w, h) > 0.5 * edge) and (max(w, h) < (1 + size_tol) * edge) and abs(hz - edge) < 0.5 * tol + 0.004
     why = "" if good else f"top face {w * 1000:.0f}x{h * 1000:.0f} mm at {hz * 1000:.0f} mm (expected {edge * 1000:.0f})"
     zc = o + (hz - edge / 2)                               # table offset + half edge (nz ~ 1)
     return CubeDet(float(cx), float(cy), float(zc), float(yaw), (float(w), float(h)), hz, int(sel.sum()), o, bool(good), why)
