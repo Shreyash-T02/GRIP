@@ -252,6 +252,17 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
     ("lowest gripper point"), but the model point is the FIXED-jaw tip at ~18 mm: parallax + which point = several
     mm. Redo with a toothpick pointer taped to the fixed jaw, ending ~5 mm above the paper, steel ruler, each
     distance read twice.
+    Pan probe (runs/panprobe_20261207_212541.json): at the 7 cm poses pan reaches L/C/R within 0.3 deg, load ~20 raw.
+    Touch run 3 attempt 1: at FL (2 cm) ALL 6 servos stopped answering ("no status packet"); afterwards goal ==
+    present on every servo (= servo reboot) -> a servo power dip / connector, not USB. The fault message said
+    "HOLDING" but the servos were limp (fix the message). Gripper dipped to 5.8 V just before. Arm re-folded.
+    Touch run 3 (runs/touch_20261207_224012.json): FAIL by the raw 5 mm gate: ruler - model C-L +8.2, C-R +3.8,
+    C-FL +5.1, C-FR +1.0, L-R +10.0, FL-FR +8.2. Pan at L within 0.3 deg this time (the 4.9 deg miss is
+    intermittent). The right points use the gripper flipped 180 deg (other yaw representative), so a marked point
+    that is not the model site moves differently left vs right. Fitting one gripper-fixed marking offset (2 params)
+    leaves rms 2.6 mm / max 4.4 (run 3: 11 mm along the jaw width, 4 mm along the closing axis; run 2: 1 / 2 mm,
+    rms 2.5): runs 2 and 3 marked different points. Conclusion: pen-marking under a jaw 18 mm up limits this test
+    to ~5-10 mm; the arm geometry itself is consistent with the model to ~2.5 mm rms.
     OPEN (matters for H5): command vs achieved, from the measured joints, is NOT within 5 mm. At L (pan +35.5 deg)
     the pan stops ~4.3 deg short: y -12.5 mm (run 1 -12.6, hover LEFT -15), repeatable; other points x -2.5..-5.7
     mm (sag), y within 3 mm. `move_to` settles 1.5 s to 2.5 deg and then continues without an error. Next: find why
