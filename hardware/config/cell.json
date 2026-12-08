@@ -66,12 +66,12 @@
   },
   "safety": {
     "_doc": "Checked on EVERY streamed command via FK (sim convention). z of the fixed-jaw tip and of the wrist above the table; radial reach of the tip; joint-limit margin; abort if tracking error exceeds max_track_err_deg.",
-    "tip_z_min": 0.015,
-    "_doc_tip_z_min_TEMP": "TEMPORARY for H3 calibration (table contact 2026-11-29 when the elbow lagged): restore 0.006 after calibration. 0.03 set at the user's request 2026-12-01 (was 0.08); 0.015 at the user's request 2026-12-06: at the park pose the new arm's elbow sags ~5 deg, putting the fixed-jaw tip at 2.3 cm (model), below 3 cm, so every path from park was refused.",
+    "tip_z_min": 0.006,
+    "_doc_tip_z_min_TEMP": "RESTORED to 0.006 on 2026-12-08 at the user's go (sim grasps: 0/8 held at 0.015, 3/3 at 0.006). History: TEMPORARY for H3 calibration (table contact 2026-11-29 when the elbow lagged): restore 0.006 after calibration. 0.03 set at the user's request 2026-12-01 (was 0.08); 0.015 at the user's request 2026-12-06: at the park pose the new arm's elbow sags ~5 deg, putting the fixed-jaw tip at 2.3 cm (model), below 3 cm, so every path from park was refused.",
     "wrist_z_min": 0.04,
     "r_min": 0.1,
-    "r_max": 0.29,
-    "_doc_r_max_TEMP": "TEMPORARY for H3 calibration (elbow could not lift the stretched-out arm 2026-12-01): restore 0.34 after calibration; planned poses all <= 0.27, 0.29 only lets the hand-placed start pose pass",
+    "r_max": 0.34,
+    "_doc_r_max_TEMP": "RESTORED to 0.34 on 2026-12-08 at the user's go. History: TEMPORARY for H3 calibration (elbow could not lift the stretched-out arm 2026-12-01): restore 0.34 after calibration; planned poses all <= 0.27, 0.29 only lets the hand-placed start pose pass",
     "joint_margin_deg": 3.0,
     "max_track_err_deg": 20.0
   },

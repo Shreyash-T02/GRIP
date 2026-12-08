@@ -318,6 +318,10 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   +4.0/0.0/-5.7). Not yet run on the real arm. (d) Sim grasp regression: 0/8 held with the TEMPORARY tip_z_min
   0.015 / r_max 0.29 (jaws close 16 mm up the 30 mm cube and slip), 3/3 with 0.006 / 0.34 -> H5 needs them
   restored (user's call). Sim stall label read False on held cubes (grip -0.17): H6 tunes grip_empty_max.
+  RESTORED 2026-12-08 at the user's go: tip_z_min 0.006, r_max 0.34. Sim regression: rest tests all PASS (incl.
+  sagged park pose), 8 perturbed sim grasps held 6 (fails: dx -20 / dyaw +42, and dx -3 dy -3 dz +3), vision
+  label = truth 7/8; roll_check sim +3 -> +2.7; trim test OK. Next: gripper cable reseat (you), roll_check.py on the
+  real arm (first real run of the pan trim), then H5.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
