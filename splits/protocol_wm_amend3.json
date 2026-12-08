@@ -1,0 +1,39 @@
+{
+ "id": "GRIP-WM-PROTOCOL amendment 3 (Part B, W3 scripts)",
+ "status": "REGISTERED (owner-approved 2026-12-07); committed before any internal close is imagined or evaluated",
+ "written": "2026-12-07 18:17:23 PST",
+ "amends": "splits/protocol_wm.json (registration_hashes note: scripts registered by amendment)",
+ "pipeline": "worldmodel/run_w3.sh: wm_features real -> imagine (per world model x condition, K=4, 2 GPU shards) -> wm_features imag + video_metrics -> evaluate run (all models) -> evaluate metrics",
+ "details_fixed_here": {
+  "context": "16 frames; if the episode is too short, the longest context with >= 4 frames (the first context frame also needs the action 0.2 s before it).",
+  "sampler": "4 steps, context_tau 0.9, decoder in 16-frame windows (as W0/W5). Noise per close/sample/camera: fold_in(key(k), crc32(attempt_id)), camera; deterministic.",
+  "conditions": "only actions[ctx:] (the ones conditioning imagined frames) change. zero: set to 0 (normalised). shuffle: actions[ctx:] of another close of the same fold, fixed derangement (seed 467).",
+  "world_model_choice": "fine-tuned rows run only if the amendment-1/2 act19 gate passes; checkpoint = <run>/best/dynamics (EMA).",
+  "features": "DINOv2-B [CLS; mean patch], Part A preprocessing, on the 240x320 frames. Direct input = DINOv2 top+side at t_p (3072) + observation.state at t_p (6) + the 6 proposed actions (36, normalised as the world model gets them).",
+  "M2": "direct + mean over K and the 10 frames of imagined DINOv2 (top|side, 3072) -> MLP 128.",
+  "M3": "direct -> Linear 128 + GELU + dropout; imagined (10 steps x 3072) -> Linear 128 + GELU + dropout -> GRU 128; concat -> dropout -> Linear 1. Trained on one random sample of K per example and epoch; prediction = mean probability over K.",
+  "M4": "M1 (one hidden layer MLP) widened to M3's parameter count (within 1%).",
+  "C1": "M3 on the real future frames (K=1), on the closes whose episode covers all 10 future frames; compared with the other models on the same closes.",
+  "C2_C2b": "M3 on zero-action / shuffled-action imagination (runs M3_<wm>_zero, M3_<wm>_shuffle).",
+  "shuffled_label_control": "M3 on the last world model in the run (ft if the gate passed, else zs), labels permuted (seed 467).",
+  "training": "hidden 128, dropout 0.3, AdamW lr 1e-3 wd 1e-2, batch 64, max 200 epochs, patience 20, class-weighted BCE; inner early-stopping split = StratifiedGroupKFold(5, seed 467) of the training groups (same for all seeds/models); standardisation fit on inner-train; 3 seeds averaged.",
+  "threshold": "per fold, the threshold maximising balanced accuracy on the inner-val predictions (training folds only).",
+  "metrics": "AUROC (+ cluster bootstrap over groups, 2000, percentile 95%), AUPRC, balanced accuracy and success-class F1 at the threshold, Brier, confusion matrix; human real-attempt subset (n=144). Paired comparisons as listed in evaluate.py PAIRED; PRIMARY = M3_ft_real vs M4.",
+  "references": "R1 = results/v2/runs/tmv_h0.5_cams01.csv, R2 = results/v2/runs/tmv_h0.5.csv (Part A, threshold 0.5 as in Part A).",
+  "video_metrics": "LPIPS AlexNet (inputs scaled to [-1,1]), DINOv2 cosine distance, PSNR (reported only), per future step, imagined vs real future; closes without a full real future skipped.",
+  "C3": "DROPPED (owner decision 2026-12-07): the frozen vision rule was built for the wrist camera; applying it to top/side frames would need new labeller code. Reported as not run.",
+  "latency": "world-model seconds per close from the imagine logs (K=4 x 2 cams) + evaluator inference; reported, not tuned."
+ },
+ "tests": "worldmodel/tests/test_w3.py (synthetic only): signal recovery, shuffled-label chance, no test-fold leak (fold labels flipped -> same fold predictions and thresholds), M4 capacity match, derangement within fold, context fallback, guard.",
+ "smoke_tests": "imagine/wm_features/video_metrics on 3 external act19 closes (no internal close, no label): shapes and actions as specified; DINOv2 cosine distance imagined vs real future 0.25-0.41 per step (vs 0.02-0.19 for the real t_p frame), LPIPS 0.13 -> 0.23 over the 10 steps.",
+ "guard": "worldmodel/guard.py: the scripts refuse internal closes unless their current sha256 is in a REGISTERED amendment.",
+ "script_sha256": {
+  "worldmodel/imagine.py": "ec5b5fab7a42fdc3214139383c9333e07969c06e845b1e2865e5ffb93aed3f1f",
+  "worldmodel/wm_features.py": "274c1ada64f807c723e1cf67e17b7821455db376fb8a1870a75e16b68c143bea",
+  "worldmodel/video_metrics.py": "5a95e31a4a44827530c041ab4bc2c5dad38c7b2a219edd1055a4b5ca4922b3e0",
+  "worldmodel/evaluate.py": "1f9b1285625eca4cfc3a42062211c7391e597a6b98c319bd3c63daf51c157c15",
+  "worldmodel/guard.py": "f8d15bf94ae89420428524c52b9df515d20a5fa68a072693126e0022052e38c8",
+  "worldmodel/run_w3.sh": "c0bf84b6d2b59012954983571a245e691cd232b3553adc9f82fe8929a39d9b0d",
+  "worldmodel/data.py": "b79cd963c11c44e99412d895cdf51132433ddf33809f550cfdca9407f77ca3f8"
+ }
+}
