@@ -291,6 +291,13 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   projected touch dots land ~120 px off the pen dots, the rest-pose gripper ~150 px off. calib_d415.json no longer
   matches -> every H4 position so far is invalid. Next: re-aim (tilt_viewer, roll <= 3 deg, grasp area covered),
   re-plan calib poses for the new view, collect + solve + apply, verify, then H4 again.
+  Redo 2026-12-07 evening: tilt_viewer fixed (it fitted the bed side as the table; tilt/roll now from the table
+  plane, heading/position from the marker), camera re-aimed (roll 0.7 deg) and locked; plan 60 from 322 (needs
+  --n-cand 40000). Collect 8 (calib_20261207_183116): 60/60, joints-free solve rms 0.74 px but shoulder_lift
+  -4.16 deg (collects 6/7: -0.4). Hover 3 with the old offsets: ruler FRONT 40 / LEFT 35 / RIGHT 40 mm (a real
+  4 deg would read ~31 or ~49) -> artefact. Applied the camera-only solve (new --fix-joints): rms 1.14 px,
+  held-out 0.95 px (~0.84 mm), camera at (0.35, -0.47, 0.41) m; joint offsets unchanged. Verify: skeleton on the
+  arm, table offset -3.7 mm, tilt 2.78 deg (the known depth bias). Next: H4 localize --watch.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
