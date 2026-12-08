@@ -1,0 +1,45 @@
+{
+ "id": "GRIP-WM-PROTOCOL amendment 1 (W5 fine-tune method)",
+ "amends": "splits/protocol_wm.json, world_model.fine_tuned_W5.method (left open there: 'decided in a W5 feasibility step')",
+ "status": "REGISTERED (owner-approved 2026-12-07); committed before the full fine-tune run",
+ "feasibility": {
+  "file": "results/wm/w5/feasibility.json (+ logs/wm/w5_feasibility.log)",
+  "findings": [
+   "full fine-tune of all 312M dynamics parameters fits with full rematerialisation (nothing_saveable): 1 GPU batch 2 = 7.1 GB, 0.94 s/step",
+   "batch >= 4 on one GPU, the cheaper remat policy, and a last-4-layers partial fine-tune all OOM on one 16 GB GPU (the 25 % EMA-bootstrap row adds extra passes)",
+   "data parallel on both RTX 5080s: batch 4 (2/GPU, 1 bootstrap row) = 7.5 / 7.0 GB, 0.69 s/step; batch 8 OOM"
+  ]
+ },
+ "data": {
+  "script": "worldmodel/w5_data.py",
+  "train": "act100S + smolU, 260 episodes x 2 fixed cams x 6 stride phases = 3,120 records, 253,202 latent frames",
+  "val": "act19 phase 0, 100 records, 10,104 frames",
+  "encoding": "tokenizer in 16-frame windows, overlap 8 (as Visionary's training data); frames resized like inference (cv2 INTER_LINEAR)",
+  "no_internal_no_labels": "asserted in code"
+ },
+ "method": {
+  "script": "worldmodel/w5_finetune.py",
+  "what": "full fine-tune, all dynamics parameters; tokenizer frozen",
+  "objective": "original DynamicsModel.loss (shortcut forcing), 25 % EMA-bootstrap rows, EMA decay 0.999",
+  "optimizer": "original Muon + Adam (scripts/train_dynamics.py build_optimizer), warmup-stable-decay (5 % / 85 % / 10 %), peak LR 3e-5 (1/10 of pretraining)",
+  "batch": "4 sequences of 48 latent frames (2 per GPU, data parallel on GPU0+1), episodes packed by Visionary's PackDynamicsEpisodes",
+  "steps": 6000,
+  "seed": 0,
+  "estimated_time": "~1.2 h training (0.69 s/step) + 13 validations x ~4.5 min (rollouts ~2 s/clip); ~2.3 h on GPU0+1"
+ },
+ "validation_and_gate": {
+  "clips": "128 fixed act19 windows (seed 467; several windows per record allowed, no duplicates), context 16 + G 10 with real actions; LPIPS (AlexNet) per future frame vs the tokenizer reconstruction of the real latents; decoder in 16-frame windows",
+  "split": "act19 episodes alternately assigned to 'select' and 'gate' halves (sorted episode ids, even/odd)",
+  "checkpoint_choice": "every 500 steps (12 checkpoints); EMA weights with the lowest mean LPIPS on the 'select' half",
+  "gate": "W5 passes only if mean LPIPS(chosen checkpoint) - LPIPS(zero-shot) on the 'gate' half < 0 with the 95 % paired cluster-bootstrap CI over episodes (2000 resamples, seed 4672) entirely below 0. If it fails, the fine-tuned rows are reported as 'not run (gate failed)'.",
+  "note": "replaces the looser wording 'improves LPIPS on act19 over zero-shot' with a held-out, noise-aware test"
+ },
+ "unchanged": "everything else in protocol_wm.json; no internal close is imagined by the fine-tuned model before W3 (its scripts get their own amendment)",
+ "script_sha256": {
+  "worldmodel/w5_data.py": "d1eab7973c2a940cb43089a582952b453d9c4e73fc1cef753bc9888aa0933579",
+  "worldmodel/w5_finetune.py": "75c0fc8d3a5fdee4c5aa474476fdc7e21a1346a8ff95092f5a9e164a528a571d",
+  "worldmodel/data.py": "b79cd963c11c44e99412d895cdf51132433ddf33809f550cfdca9407f77ca3f8"
+ },
+ "smoke_tests": "final settings, 20 steps (2026-12-07): memory 7.5 / 7.0 GB, gate correctly failed (diff -0.0000, CI [-0.0002, 0.0001], 25 gate episodes)",
+ "launch_command": "CUDA_VISIBLE_DEVICES=0,1 XLA_PYTHON_CLIENT_PREALLOCATE=false nice ~/ext/visionary/.venv/bin/python -I worldmodel/w5_finetune.py --out ~/ext/ckpt/w5/run1 --batch 4 --steps 6000"
+}

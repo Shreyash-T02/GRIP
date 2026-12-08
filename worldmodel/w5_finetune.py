@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--data", default=str(Path.home() / "grip/datasets/wm_ft")); ap.add_argument("--out", required=True)
     ap.add_argument("--steps", type=int, default=3000); ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--seq", type=int, default=48); ap.add_argument("--lr", type=float, default=3e-5)
-    ap.add_argument("--remat", default="nothing_saveable"); ap.add_argument("--eval_every", type=int, default=250)
+    ap.add_argument("--remat", default="nothing_saveable"); ap.add_argument("--eval_every", type=int, default=500)
     ap.add_argument("--val_clips", type=int, default=128); ap.add_argument("--val_batches", type=int, default=16)
     ap.add_argument("--boot_frac", type=float, default=0.25, help="fraction of rows with EMA-bootstrap targets (original: 0.25)")
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--smoke", action="store_true")
@@ -89,9 +89,11 @@ def main():
     rng = np.random.default_rng(467); C, G = 16, 10
     eps = sorted({r["meta"]["episode"] for r in val}); half = {e: ("select" if i % 2 == 0 else "gate") for i, e in enumerate(eps)}
     long = [r for r in val if len(r["video"]) >= C + G]
-    clips = []
-    for j in rng.permutation(len(long))[: a.val_clips]:
-        r = long[j]; s = int(rng.integers(0, len(r["video"]) - (C + G) + 1))
+    clips, seen = [], set()
+    while len(clips) < a.val_clips:                       # several windows per record allowed, no duplicates
+        j = int(rng.integers(len(long))); r = long[j]; s = int(rng.integers(0, len(r["video"]) - (C + G) + 1))
+        if (j, s) in seen: continue
+        seen.add((j, s))
         prev = np.concatenate([r["prev_action"][None], r["actions"][:-1]])          # frame k <- action k-1
         clips.append((r["video"][s: s + C + G].astype(np.float32), prev[s: s + C + G], r["meta"]["episode"], half[r["meta"]["episode"]]))
     emit(event="val_clips", n=len(clips), select=sum(c[3] == "select" for c in clips), gate=sum(c[3] == "gate" for c in clips))
