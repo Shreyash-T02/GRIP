@@ -156,6 +156,7 @@ class Trials:
         self.phase(rec, "pregrasp"); self.ctrl.move_to(np.r_[p["q_pre"][:5], GRIP_CLOSED], duration=0.8, log=rec["log"])
         self.ctrl.move_to(p["q_pre"], duration=0.5, log=rec["log"])          # open the jaws above the cube
         self.phase(rec, "descend"); self.ctrl.move_to(p["q_grasp"], duration=self.DUR["descend"], log=rec["log"])
+        rec["trim_grasp"] = dict(getattr(self.ctrl, "last_trim", {}))     # pan residual at the grasp pose (core._trim)
         self.phase(rec, "close"); rec["t_close"] = time.time()
         self.ctrl.move_to(np.r_[p["q_grasp"][:5], GRIP_CLOSED], duration=self.DUR["close"], log=rec["log"])
         self.phase(rec, "lift"); self.ctrl.move_to(p["q_lift"], duration=self.DUR["lift"], log=rec["log"])

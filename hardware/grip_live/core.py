@@ -123,6 +123,33 @@ class Controller:
                 qm = self.io.read()
                 if np.max(np.abs(qm[:5] - q6[:5])) < settle_tol: break
                 self.io.write(q6); self.io.sleep(1 / self.fps)
+            self._trim(q6, log)
         except BaseException:
             self.hold(); raise
         return self.io.read()
+
+    def _trim(self, q6, log=None):
+        """Software integral for the trim joints (default: pan only). The servos run P-only (P 16, I 0), so friction /
+        cable drag can stall a joint short of its goal: real pan stopped ~4.3 deg short at +y (touch runs 2026-12-07,
+        12 mm at the L point) and the settle loop above accepted it. Re-command goal = target + accumulated error,
+        capped at +-trim_max_deg (5) and inside the servo range, until within trim_tol_deg. Gravity-loaded joints are left
+        alone (their load limits). Residual -> self.last_trim (the caller decides; grasp logs it)."""
+        r = self.cfg["robot"]; idx = list(r.get("trim_joints", [0]))
+        tol, cap = np.radians(r.get("trim_tol_deg", 0.5)), np.radians(r.get("trim_max_deg", 5.0))
+        n_it, wait = int(r.get("trim_iters", 6)), float(r.get("trim_wait_s", 0.3))
+        off = np.zeros(len(q6)); self.last_trim = dict(err_deg=0.0, off_deg=0.0, iters=0)
+        if not idx: return
+        rw = getattr(self.io, "range_why", None)
+        for it in range(n_it + 1):
+            qm = self.io.read(); err = q6[idx] - qm[idx]
+            self.last_trim = dict(err_deg=float(np.degrees(np.max(np.abs(err)))), off_deg=float(np.degrees(np.max(np.abs(off)))), iters=it)
+            if np.max(np.abs(err)) < tol or it == n_it: return
+            new = off.copy(); new[idx] = np.clip(off[idx] + err, -cap, cap)
+            if np.allclose(new, off): return                              # at the cap: nothing more to give
+            g = q6.copy(); g += new
+            if self.check_safety:
+                self.safety.check(g)
+                if rw is not None and rw(g): return                          # never past the servo's range
+            off = new; self.io.write(g)
+            if log is not None: log.append((time.time(), qm, g))
+            for _ in range(max(1, int(wait * self.fps))): self.io.sleep(1 / self.fps)

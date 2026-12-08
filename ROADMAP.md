@@ -308,6 +308,16 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   ruler and confirmed them. The colour fit moved every reading 11-17 mm toward the camera vs the depth blob.
   H4 PASSED. Note: spots at x 330-340 mm are past top-down reach (~20 cm); H5 cubes go closer.
   Before H5: servo supply/connectors, pan undershoot at +y, tip_z_min/r_max restore (user's call), wrist_roll offset.
+  Pre-H5 checks 2026-12-08: (a) read-only register dump (runs/regs_20261207_195718.json): all 6 answer, 7.2-7.3 V
+  idle, 30-35 C, status 0; every servo P 16 / I 0 / D 32 (no integral). (b) Pan undershoot: move_to accepted any
+  error < 2.5 deg after 1.5 s and went on silently; with P-only a stall short of the goal is expected. New
+  core._trim: pan only, re-command goal = target + accumulated error (cap 5 deg, inside the servo range), until
+  < 0.5 deg; residual in ctrl.last_trim and trial rec["trim_grasp"]. tests_trim_sim.py (fake stalling servo
+  0/1/4.3/7 deg -> 0/0/0/2 deg). Not yet run on the real arm. (c) roll_check.py: open jaws around the cube, you
+  square the cube to the pads, D415 re-reads its yaw -> wrist_roll offset correction (sim: injected +4/0/-6 ->
+  +4.0/0.0/-5.7). Not yet run on the real arm. (d) Sim grasp regression: 0/8 held with the TEMPORARY tip_z_min
+  0.015 / r_max 0.29 (jaws close 16 mm up the 30 mm cube and slip), 3/3 with 0.006 / 0.34 -> H5 needs them
+  restored (user's call). Sim stall label read False on held cubes (grip -0.17): H6 tunes grip_empty_max.
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
