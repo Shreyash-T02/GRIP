@@ -12,7 +12,8 @@ the model distance from the measured joints.
 
 Keep the tape: the dots are base-frame spots for H4 (put the cube on them, compare localize x, y with the json).
 
-Usage: python touch_test.py [--sim] [--speed 10] [--hover 0.02]"""
+Usage: python touch_test.py [--sim] [--speed 10] [--hover 0.02]
+       python touch_test.py --measure runs/touch_X.json   # re-enter the distances only, no hardware"""
 import sys, json, argparse, time
 from pathlib import Path
 import numpy as np, mujoco
@@ -26,7 +27,9 @@ POINTS = {"L": (0.14, 0.10), "FL": (0.19, 0.06), "C": (0.17, 0.0), "FR": (0.19, 
 PAIRS = [("C", "L"), ("C", "R"), ("C", "FL"), ("C", "FR"), ("L", "R"), ("FL", "FR")]
 TOL_MM = 5.0
 ap = argparse.ArgumentParser(); ap.add_argument("--sim", action="store_true"); ap.add_argument("--speed", type=float, default=10.0)
-ap.add_argument("--hover", type=float, default=0.02); a = ap.parse_args()
+ap.add_argument("--hover", type=float, default=0.02)
+ap.add_argument("--measure", metavar="JSON", help="re-enter the ruler distances of a saved run (no hardware)")
+a = ap.parse_args()
 cfg = load_cfg()
 
 
@@ -39,6 +42,48 @@ def ask_mm(prompt):
                     else float(r_[:-2]) if r_.endswith("mm") else float(r_))
         except ValueError:
             print("  not a number; type e.g. 83 (mm) or 8.3cm")
+
+
+def report(res, out, ask=True):
+    """Ask the ruler distances (correctable), print the table, save into `out`."""
+    pairs = [(p, q) for p, q in PAIRS if p in res and q in res]
+    tip = lambda k: np.array(res[k]["tip"][:2])
+    model = {f"{p}-{q}": np.linalg.norm(tip(p) - tip(q)) * 1000 for p, q in pairs}
+    cmd = {f"{p}-{q}": np.linalg.norm(np.array(POINTS[p]) - np.array(POINTS[q])) * 1000 for p, q in pairs}
+    ru = {k: None for k in model}
+    ask_one = lambda k: ask_mm(f"  {k:5s} distance (model {model[k]:.0f} mm; e.g. 83 or 8.3cm; Enter = skip): ")
+    if ask:
+        for k in ru: ru[k] = ask_one(k)
+    while True:
+        ok = True
+        print(f"\n{'pair':6s} {'command':>8s} {'model':>8s} {'ruler':>8s} {'ruler-model':>12s}")
+        for k in model:
+            dr = None if ru[k] is None else ru[k] - model[k]
+            if dr is not None and abs(dr) > TOL_MM: ok = False
+            rs = "-" if ru[k] is None else f"{ru[k]:.1f}"
+            ds = "-" if dr is None else f"{dr:+.1f}"
+            print(f"{k:6s} {cmd[k]:8.1f} {model[k]:8.1f} {rs:>8s} {ds:>12s}")
+        # sanity: C sits ~2.5 cm in front of the L-R line, so C-L + C-R must exceed L-R by about the model's excess
+        if all(ru.get(k) is not None for k in ("C-L", "C-R", "L-R")):
+            ex_r = ru["C-L"] + ru["C-R"] - ru["L-R"]; ex_m = model["C-L"] + model["C-R"] - model["L-R"]
+            if abs(ex_r - ex_m) > 2 * TOL_MM:
+                print(f"  check: C-L + C-R - L-R = {ex_r:.0f} mm by ruler, {ex_m:.0f} mm in the model: a reading is likely off")
+        if not ask: break
+        k = input("Enter = done, or type a pair to re-measure (e.g. C-R): ").strip().upper()
+        if not k: break
+        if k in ru: ru[k] = ask_one(k)
+        else: print(f"  pairs: {', '.join(ru)}")
+    rows = [dict(pair=k, cmd_mm=round(cmd[k], 1), model_mm=round(model[k], 1), ruler_mm=ru[k]) for k in model]
+    measured = [r for r in rows if r["ruler_mm"] is not None]
+    if measured:
+        print(f"\ntouch test: {'PASS' if ok else 'FAIL'} (every |ruler - model| <= {TOL_MM:.0f} mm; {len(measured)}/{len(pairs)} measured)")
+    d_ = json.loads(Path(out).read_text()) if Path(out).exists() else dict(points=res, tol_mm=TOL_MM)
+    d_.update(distances=rows, passed=(ok if measured else None)); Path(out).write_text(json.dumps(d_, indent=1))
+    print("saved", out)
+
+
+if a.measure:    # re-enter the distances of an earlier run; no hardware
+    report(json.loads(Path(a.measure).read_text())["points"], a.measure); sys.exit()
 
 
 start = np.array(cfg["poses"]["rest_down"]) if a.sim else None
@@ -87,7 +132,7 @@ try:
         print(f"\n{name}: model gripper point at {tip[0] * 100:.1f}, {tip[1] * 100:.1f} cm, {tip[2] * 1000:.1f} mm up "
               f"(measured joints; off the command by {dxy[0]:+.1f}, {dxy[1]:+.1f} mm in x, y)")
         if not a.sim:
-            input("  mark the table directly under the lowest gripper point (look straight down), then Enter: ")
+            input(f"  dot the table directly under the lowest gripper point (look straight down), write '{name}' next to it, then Enter: ")
         ctrl.move_to(hi)
 except rest.RestRefused:
     moved = False; raise
@@ -100,27 +145,10 @@ finally:
         io.close(); cam.close()
 
 if res:
-    rows, ok = [], True
-    if len(res) == len(POINTS) and not a.sim:
-        print("\nThe arm is parked. Measure between the pen-dot centres with a ruler.")
-    for p, q in PAIRS:
-        if p not in res or q not in res: continue
-        model = np.linalg.norm(np.array(res[p]["tip"][:2]) - np.array(res[q]["tip"][:2])) * 1000
-        cmd = np.linalg.norm(np.array(POINTS[p]) - np.array(POINTS[q])) * 1000
-        ru = None if a.sim else ask_mm(f"  {p}-{q} distance (model {model:.0f} mm; e.g. 83 or 8.3cm; Enter = skip): ")
-        rows.append(dict(pair=f"{p}-{q}", cmd_mm=round(cmd, 1), model_mm=round(model, 1), ruler_mm=ru))
-    print(f"\n{'pair':6s} {'command':>8s} {'model':>8s} {'ruler':>8s} {'ruler-model':>12s}")
-    for r in rows:
-        dr = None if r["ruler_mm"] is None else r["ruler_mm"] - r["model_mm"]
-        if dr is not None and abs(dr) > TOL_MM: ok = False
-        rs = "-" if r["ruler_mm"] is None else f"{r['ruler_mm']:.1f}"
-        ds = "-" if dr is None else f"{dr:+.1f}"
-        print(f"{r['pair']:6s} {r['cmd_mm']:8.1f} {r['model_mm']:8.1f} {rs:>8s} {ds:>12s}")
-    measured = [r for r in rows if r["ruler_mm"] is not None]
-    if measured:
-        print(f"\ntouch test: {'PASS' if ok else 'FAIL'} (every |ruler - model| <= {TOL_MM:.0f} mm; {len(measured)}/{len(PAIRS)} measured)")
     out = HW / "runs" / ("sim" if a.sim else "") / time.strftime("touch_%Y%m%d_%H%M%S.json")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(dict(points=res, distances=rows, tol_mm=TOL_MM, hover_m=a.hover,
-                                   passed=(ok if measured else None)), indent=1))
-    print("saved", out)
+    out.write_text(json.dumps(dict(points=res, distances=[], tol_mm=TOL_MM, hover_m=a.hover, passed=None), indent=1))
+    print("saved the points to", out, "(distances follow)")
+    if len(res) == len(POINTS) and not a.sim:
+        print("\nThe arm is parked. Measure between the pen-dot centres with a ruler.")
+    report(res, out, ask=not a.sim)
