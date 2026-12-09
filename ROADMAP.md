@@ -328,6 +328,10 @@ Each row is one block. Rows in the same block run **in parallel**. Dates are tar
   and the park were refused (path start below tip_z_min); torque off with the user holding the arm. No roll value.
   Fix (user chose option 2, safety check unchanged): grasp.tip_margin_m 0.003 -> grasp/place tip >= 9 mm;
   roll_check straddles at 15 mm. Sim: 8 grasps held 6 (same as before), roll_check +3 -> +3.0, rest tests PASS.
+  roll_check real run (runs/roll_20261207_233051.json): 2 rounds, corrections +1.39 / +1.21 deg -> wrist_roll
+  offset 5.71 -> 7.0 suggested; NOT applied (user: not now). Pan trim at the cube: residual 0.01 / 0.32 deg.
+  Exported a planning package for the Ubuntu RRT* work (URDF + meshes, motor calibration, cell.json, planner joint
+  bounds = URDF limits within the servo ranges minus 3 deg) to Downloads/so101_grip_rrt_20261208.zip (not in git).
 - The laptop now uses Claude Code (rules in `CLAUDE.md`).
 
 ### Block 2: Nov 30 – Dec 2 (first grasps, label tuning, first sessions)
